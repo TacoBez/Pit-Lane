@@ -1,5 +1,6 @@
-var CACHE = "pitlane-v1";
-var FILES = ["./", "./index.html", "./manifest.json", "./icon.svg"];
+var CACHE = "pitlane-v2";
+var FILES = ["./", "./index.html", "./manifest.json", "./icon.svg",
+  "./apple-touch-icon.png", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", function (e) {
   self.skipWaiting();

@@ -397,7 +397,9 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc)}
 <div class="sheet-bg" id="sbg"><div class="sheet" id="sheet"></div></div>
 
 <script>
-var APP_BUILD="7";
+var APP_VER="1.0.0";
+var APP_BUILD="8";
+var APP_FULL=APP_VER+" ("+APP_BUILD+")";
 if(location.search.indexOf("v=")>=0){try{history.replaceState(null,"",location.pathname);}catch(e){}}
 var SET_DEF={shop:"",defaultTab:"due",warnMi:0,warnMonths:1,
   theme:"midnight",accent:"#f0892b",currentVehicle:""};
@@ -1109,11 +1111,11 @@ function openSettings(){
         '<span class="mrow-c">\u203A</span></button>';
     }).join("")+
     '<button class="mrow" id="updBtn"><span class="mrow-t"><b>Check for updates</b>'+
-      '<span id="updSub">You\u2019re on build '+esc(APP_BUILD)+'</span></span>'+
+      '<span id="updSub">You\u2019re on '+esc(APP_FULL)+'</span></span>'+
       '<span class="mrow-c"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg></span></button>'+
     '</div>'+
-    '<div class="appname">Pit Lane<br><span style="letter-spacing:.08em;font-weight:600">build '+
-      esc(APP_BUILD)+'</span></div>'+
+    '<div class="appname">Pit Lane<br><span style="letter-spacing:.08em;font-weight:600">version '+
+      esc(APP_FULL)+'</span></div>'+
     '<div class="sheet-btns"><button class="btn btn-p" id="x">Done</button></div>');
   document.getElementById("x").onclick=close;
   document.getElementById("updBtn").onclick=function(){hardUpdate(this);};

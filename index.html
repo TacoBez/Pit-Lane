@@ -324,6 +324,11 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc)}
   font-family:inherit;padding:0 0 10px;display:block}
 .appname{text-align:center;font-size:11px;letter-spacing:.22em;text-transform:uppercase;
   color:var(--dim2);font-weight:700;margin:22px 0 2px}
+.lnkbtn{display:block;margin:10px auto 0;background:none;border:none;font-family:inherit;
+  font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:none;color:var(--acc);
+  cursor:pointer;padding:6px 10px;-webkit-tap-highlight-color:transparent}
+.lnkbtn:active{opacity:.55}
+.lnkbtn[disabled]{color:var(--dim2);opacity:.6}
 .hint{font-size:11.5px;color:var(--dim2);margin-top:7px;line-height:1.45}
 .addcard{border:1px dashed var(--line);border-radius:var(--r);padding:17px;text-align:center;
   color:var(--dim2);font-size:13.5px;font-weight:650;cursor:pointer;margin-top:14px;background:none;
@@ -392,7 +397,8 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc)}
 <div class="sheet-bg" id="sbg"><div class="sheet" id="sheet"></div></div>
 
 <script>
-var APP_BUILD="2026-12-05 · 6";
+var APP_BUILD="7";
+if(location.search.indexOf("v=")>=0){try{history.replaceState(null,"",location.pathname);}catch(e){}}
 var SET_DEF={shop:"",defaultTab:"due",warnMi:0,warnMonths:1,
   theme:"midnight",accent:"#f0892b",currentVehicle:""};
 var THEMES={
@@ -1101,11 +1107,16 @@ function openSettings(){
       return '<button class="mrow" data-set="'+r[0]+'">'+
         '<span class="mrow-t"><b>'+esc(r[1])+'</b><span>'+esc(r[2])+'</span></span>'+
         '<span class="mrow-c">\u203A</span></button>';
-    }).join("")+'</div>'+
+    }).join("")+
+    '<button class="mrow" id="updBtn"><span class="mrow-t"><b>Check for updates</b>'+
+      '<span id="updSub">You\u2019re on build '+esc(APP_BUILD)+'</span></span>'+
+      '<span class="mrow-c"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg></span></button>'+
+    '</div>'+
     '<div class="appname">Pit Lane<br><span style="letter-spacing:.08em;font-weight:600">build '+
       esc(APP_BUILD)+'</span></div>'+
     '<div class="sheet-btns"><button class="btn btn-p" id="x">Done</button></div>');
   document.getElementById("x").onclick=close;
+  document.getElementById("updBtn").onclick=function(){hardUpdate(this);};
   sheet.querySelectorAll("[data-set]").forEach(function(el){
     el.onclick=function(){
       var k=el.getAttribute("data-set");
@@ -2181,9 +2192,8 @@ function ingest(){
         try{reg.update();}catch(e){}
         setInterval(function(){try{reg.update();}catch(e){}},1800000);
       },function(){});
-      var swReloading=false;
       navigator.serviceWorker.addEventListener("controllerchange",function(){
-        if(swReloading)return; swReloading=true; location.reload();
+        if(window.__swReloading)return; window.__swReloading=true; location.reload();
       });
       document.addEventListener("visibilitychange",function(){
         if(document.visibilityState!=="visible")return;
@@ -2194,6 +2204,28 @@ function ingest(){
     }catch(e){}
   }
 })();
+
+function hardUpdate(btn){
+  var sub=document.getElementById("updSub");
+  if(sub)sub.textContent="Looking for a newer build\u2026";
+  if(btn)btn.disabled=true;
+  window.__swReloading=true;
+  var jobs=[];
+  try{
+    if(window.caches&&caches.keys)
+      jobs.push(caches.keys().then(function(ks){
+        return Promise.all(ks.map(function(k){return caches.delete(k);}));
+      })["catch"](function(){}));
+    if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations)
+      jobs.push(navigator.serviceWorker.getRegistrations().then(function(rs){
+        return Promise.all(rs.map(function(r){return r.unregister();}));
+      })["catch"](function(){}));
+  }catch(e){}
+  var go=function(){location.replace(location.pathname+"?v="+Date.now());};
+  setTimeout(go,2500);
+  if(jobs.length)Promise.all(jobs).then(function(){setTimeout(go,250);},go);
+  else setTimeout(go,250);
+}
 
 document.getElementById("vehBtn").onclick=function(){
   if(state.vehicles.length)openVehicles();

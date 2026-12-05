@@ -1,4 +1,4 @@
-var CACHE = "pitlane-v2";
+var CACHE = "pitlane-v3";
 var FILES = ["./", "./index.html", "./manifest.json", "./icon.svg",
   "./apple-touch-icon.png", "./icon-192.png", "./icon-512.png"];
 
@@ -13,23 +13,36 @@ self.addEventListener("activate", function (e) {
   }).then(function () { return self.clients.claim(); }));
 });
 
+function fresh(req) {
+  return fetch(req).then(function (res) {
+    if (res && res.ok) {
+      var copy = res.clone();
+      caches.open(CACHE).then(function (c) { c.put(req, copy); });
+    }
+    return res;
+  });
+}
+
 self.addEventListener("fetch", function (e) {
   if (e.request.method !== "GET") return;
+  var isPage = e.request.mode === "navigate" ||
+    (e.request.headers.get("accept") || "").indexOf("text/html") > -1;
+
+  if (isPage) {
+    e.respondWith(
+      fresh(e.request).catch(function () {
+        return caches.match(e.request).then(function (hit) {
+          return hit || caches.match("./index.html");
+        });
+      })
+    );
+    return;
+  }
+
   e.respondWith(
     caches.match(e.request).then(function (hit) {
-      if (hit) {
-        fetch(e.request).then(function (res) {
-          if (res && res.ok) caches.open(CACHE).then(function (c) { c.put(e.request, res.clone()); });
-        }).catch(function () {});
-        return hit;
-      }
-      return fetch(e.request).then(function (res) {
-        if (res && res.ok) {
-          var copy = res.clone();
-          caches.open(CACHE).then(function (c) { c.put(e.request, copy); });
-        }
-        return res;
-      }).catch(function () { return caches.match("./index.html"); });
+      if (hit) { fresh(e.request).catch(function () {}); return hit; }
+      return fresh(e.request).catch(function () { return hit; });
     })
   );
 });

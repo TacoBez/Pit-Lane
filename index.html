@@ -387,6 +387,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc)}
 <div class="sheet-bg" id="sbg"><div class="sheet" id="sheet"></div></div>
 
 <script>
+var APP_BUILD="2026-12-05 · 5";
 var SET_DEF={shop:"",defaultTab:"due",warnMi:0,warnMonths:1,
   theme:"midnight",accent:"#f0892b",currentVehicle:""};
 var THEMES={
@@ -1096,7 +1097,8 @@ function openSettings(){
         '<span class="mrow-t"><b>'+esc(r[1])+'</b><span>'+esc(r[2])+'</span></span>'+
         '<span class="mrow-c">\u203A</span></button>';
     }).join("")+'</div>'+
-    '<div class="appname">Pit Lane</div>'+
+    '<div class="appname">Pit Lane<br><span style="letter-spacing:.08em;font-weight:600">build '+
+      esc(APP_BUILD)+'</span></div>'+
     '<div class="sheet-btns"><button class="btn btn-p" id="x">Done</button></div>');
   document.getElementById("x").onclick=close;
   sheet.querySelectorAll("[data-set]").forEach(function(el){
@@ -2165,7 +2167,22 @@ function ingest(){
   if(!state.tabTouched&&state.settings.defaultTab){state.tab=state.settings.defaultTab;setTab();}
   render();
   if(location.protocol==="https:"&&"serviceWorker" in navigator){
-    try{navigator.serviceWorker.register("sw.js");}catch(e){}
+    try{
+      navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(function(reg){
+        try{reg.update();}catch(e){}
+        setInterval(function(){try{reg.update();}catch(e){}},1800000);
+      },function(){});
+      var swReloading=false;
+      navigator.serviceWorker.addEventListener("controllerchange",function(){
+        if(swReloading)return; swReloading=true; location.reload();
+      });
+      document.addEventListener("visibilitychange",function(){
+        if(document.visibilityState!=="visible")return;
+        try{navigator.serviceWorker.getRegistration().then(function(r){
+          if(r)try{r.update();}catch(e){}
+        },function(){});}catch(e){}
+      });
+    }catch(e){}
   }
 })();
 

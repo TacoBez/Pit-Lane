@@ -3300,7 +3300,7 @@ function renderGarage(still){
       '<h1 class="g-h1">'+(gEditing?"Edit garage":"Pick a ride")+'</h1>'+
       '<p class="g-sub">'+vs.length+" vehicle"+(vs.length>1?"s":"")+" in your garage</p>"+
       '<div class="g-list">'+vs.map(gCard).join("")+
-      (gEditing?"":'<button class="g-add" id="gAdd" style="animation-delay:'+(60+vs.length*70)+'ms"><i>+</i>Add a vehicle</button>')+'</div>';
+      (gEditing?"":'<button class="g-add" id="gAdd" style="animation-delay:'+(60+vs.length*70)+'ms"><i>'+PLUS.replace(/18/g,"16")+'</i>Add a vehicle</button>')+'</div>';
   }
   h+='<div class="g-foot"><button id="gRest">Restore from a backup</button>'+
     '<input type="file" id="gFile" accept="application/json,.json" hidden>'+

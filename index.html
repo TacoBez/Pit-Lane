@@ -16,7 +16,7 @@
 :root{
   --bg:#0d1117; --bg2:#151b23; --card:#1a2028; --card2:#20272f;
   --line:#2b333d; --txt:#e8edf3; --dim:#9aa6b4; --dim2:#6b7684;
-  --acc:#f0892b; --acc-rgb:240,137,43; --on-acc:#fff; --red:#ef4a4a; --amber:#e8a92b; --green:#36b86f; --blue:#4a9eef;
+  --acc:#e5484d; --acc-rgb:229,72,77; --on-acc:#fff; --red:#ef4a4a; --amber:#e8a92b; --green:#36b86f; --blue:#4a9eef;
   --r:14px; --fabh:84px;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -403,7 +403,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc)}
   -webkit-overflow-scrolling:touch;overscroll-behavior:contain;
   transition:opacity .32s ease,transform .42s cubic-bezier(.32,.72,0,1)}
 .garage:before{content:"";position:fixed;left:50%;top:-34vh;width:130vw;height:70vh;transform:translateX(-50%);
-  background:radial-gradient(closest-side,rgba(var(--acc-rgb),.22),rgba(var(--acc-rgb),0));
+  background:radial-gradient(closest-side,rgba(var(--acc-rgb),.24),rgba(var(--acc-rgb),0));
   pointer-events:none;z-index:0}
 .garage.hide{opacity:0;transform:scale(1.04);pointer-events:none}
 .garage.gone{display:none}
@@ -430,7 +430,7 @@ body.garaged .fab{display:none}
   transition:transform .16s cubic-bezier(.32,.72,0,1),border-color .2s ease}
 .gcar:active{transform:scale(.975)}
 .gcar:after{content:"";position:absolute;right:-50px;top:-60px;width:180px;height:180px;border-radius:50%;
-  background:radial-gradient(closest-side,rgba(var(--acc-rgb),.16),rgba(var(--acc-rgb),0));pointer-events:none}
+  background:radial-gradient(closest-side,rgba(var(--acc-rgb),.17),rgba(var(--acc-rgb),0));pointer-events:none}
 .gcar.cur{border-color:rgba(var(--acc-rgb),.55)}
 @keyframes gIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .gc-top{display:flex;align-items:flex-start;gap:10px}
@@ -466,10 +466,10 @@ body.garaged .fab{display:none}
 .g-hero{position:relative;width:132px;height:132px;margin:0 auto 26px;border-radius:38px;
   display:flex;align-items:center;justify-content:center;
   background:linear-gradient(150deg,var(--card2),var(--bg2));border:1px solid var(--line);
-  box-shadow:0 24px 60px rgba(var(--acc-rgb),.18),0 1px 0 rgba(255,255,255,.05) inset;
+  box-shadow:0 24px 60px rgba(var(--acc-rgb),.2),0 1px 0 rgba(255,255,255,.05) inset;
   animation:gFloat 5s ease-in-out infinite}
 .g-hero:before{content:"";position:absolute;inset:-26px;border-radius:50%;z-index:-1;
-  background:radial-gradient(closest-side,rgba(var(--acc-rgb),.28),rgba(var(--acc-rgb),0))}
+  background:radial-gradient(closest-side,rgba(var(--acc-rgb),.3),rgba(var(--acc-rgb),0))}
 @keyframes gFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 .g-empty .g-h1{font-size:clamp(28px,8vw,36px)}
 .g-empty .g-sub{max-width:330px;margin:12px auto 28px;line-height:1.5}
@@ -487,6 +487,14 @@ body.garaged .fab{display:none}
   cursor:pointer;padding:8px 10px}
 .g-foot button:active{color:var(--txt)}
 .g-ver{font-size:10.5px;color:var(--dim2);opacity:.6;margin-top:4px;letter-spacing:.06em}
+/* Scrollbars in the theme's colours instead of the browser's white default. */
+html{scrollbar-color:var(--line) transparent}
+*{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+::-webkit-scrollbar{width:10px;height:10px;background:transparent}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--line);border-radius:10px;border:3px solid transparent;background-clip:padding-box}
+::-webkit-scrollbar-thumb:hover{background-color:var(--dim2)}
+::-webkit-scrollbar-corner{background:transparent}
 </style>
 </head>
 <body>
@@ -522,8 +530,8 @@ body.garaged .fab{display:none}
 <div class="sheet-bg" id="sbg"><div class="sheet" id="sheet"></div></div>
 
 <script>
-var APP_VER="0.15.1";
-var APP_BUILD="25";
+var APP_VER="0.15.2";
+var APP_BUILD="26";
 var APP_FULL=APP_VER+" ("+APP_BUILD+")";
 var INBOX=(function(){
   var q={},m=/[?&](mi|d|v|scuid|scerr)=([^&]*)/g,r;
@@ -532,7 +540,7 @@ var INBOX=(function(){
 })();
 if(location.search)try{history.replaceState(null,"",location.pathname);}catch(e){}
 var SET_DEF={shop:"",defaultTab:"due",warnMi:0,warnMonths:1,
-  theme:"midnight",accent:"#f0892b",currentVehicle:""};
+  theme:"midnight",accent:"#e5484d",accentV:2,currentVehicle:""};
 var THEMES={
   midnight:{n:"Midnight",bg:"#0d1117",bg2:"#151b23",card:"#1a2028",card2:"#20272f",line:"#2b333d",
     txt:"#e8edf3",dim:"#9aa6b4",dim2:"#6b7684"},
@@ -598,11 +606,11 @@ function defaultItems(){
     return c;
   });
 }
-var ACCENTS=["#f0892b","#e5484d","#e8b52b","#36b86f","#2bb5b0","#4a9eef","#7c7cf0","#a855f7","#ec4899","#8b97a6"];
+var ACCENTS=["#e5484d","#f0892b","#e8b52b","#36b86f","#2bb5b0","#4a9eef","#7c7cf0","#a855f7","#ec4899","#8b97a6"];
 function hexRgb(h){
   h=String(h||"").replace("#","");
   if(h.length===3)h=h.charAt(0)+h.charAt(0)+h.charAt(1)+h.charAt(1)+h.charAt(2)+h.charAt(2);
-  if(h.length!==6)h="f0892b";
+  if(h.length!==6)h="e5484d";
   return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)];
 }
 function applyAppearance(){
@@ -614,7 +622,7 @@ function applyAppearance(){
   r.setProperty("--dim",t.dim); r.setProperty("--dim2",t.dim2);
   var b=hexRgb(t.bg);
   r.setProperty("--bg-t","rgba("+b[0]+","+b[1]+","+b[2]+",0)");
-  var a=state.settings.accent||"#f0892b", c=hexRgb(a);
+  var a=state.settings.accent||"#e5484d", c=hexRgb(a);
   r.setProperty("--acc",a);
   r.setProperty("--acc-rgb",c[0]+","+c[1]+","+c[2]);
   r.setProperty("--acc-soft","rgba("+c[0]+","+c[1]+","+c[2]+",.10)");
@@ -1563,7 +1571,7 @@ function setDisplay(){
 
 function setAppearance(){
   function draw(){
-    var cur=state.settings.theme||"midnight",ac=state.settings.accent||"#f0892b";
+    var cur=state.settings.theme||"midnight",ac=state.settings.accent||"#e5484d";
     var tiles=Object.keys(THEMES).map(function(k){
       var t=THEMES[k];
       return '<button class="thm'+(k===cur?" on":"")+'" data-thm="'+k+'">'+
@@ -2686,6 +2694,12 @@ function ingest(){
     String(a.name||"").localeCompare(String(b.name||""));});
   state.vehicles=veh;
   if(st)for(var k in SET_DEF)if(st[k]!==undefined)state.settings[k]=st[k];
+  /* Red became the default accent in 0.15.2. Settings saved before then hold the old
+     orange default, so move those to red once; a colour picked later is left alone. */
+  if(st&&!st.accentV){
+    if(!st.accent||st.accent==="#f0892b")state.settings.accent=SET_DEF.accent;
+    state.settings.accentV=2; saveSettings();
+  }
   applyAppearance();
 
   if(!veh.length){

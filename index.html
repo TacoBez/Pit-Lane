@@ -2133,7 +2133,7 @@ function openAddVehicle(){
     '<label>Name</label><input id="nvNm" placeholder="Vehicle name">'+
     '<label>Year, make and model</label><input id="nvYm" placeholder="Year, make, model">'+
     '<div class="grid2"><div><label>Current mileage</label><input id="nvMi" type="number" inputmode="numeric" placeholder="Miles"></div>'+
-    '<div><label>As of date</label><input id="nvAs" type="date" value="'+today()+'"></div></div>'+
+    '<div><label>As of</label><input id="nvAs" type="date" value="'+today()+'"></div></div>'+
     '<label>Start tracking from</label><input id="nvSt" type="number" inputmode="numeric" placeholder="Current mileage">'+
     '<div class="hint">Every clock starts here, so you only have to log services from today onward \u2014 '+
     'nothing reads overdue on day one. Put 0 instead if you own the full history and want to log it. '+
@@ -2206,7 +2206,7 @@ function openFirstHistory(v,mode){
 function openOdo(){
   open('<h3>Update odometer</h3>'+
     '<label>Current mileage</label><input id="fMi" type="number" inputmode="numeric" value="'+(Number(state.veh.mileage)||"")+'">'+
-    '<label>As of date</label><input id="fAs" type="date" value="'+esc(state.veh.asOf||today())+'">'+
+    '<label>As of</label><input id="fAs" type="date" value="'+esc(state.veh.asOf||today())+'">'+
     '<div class="sheet-btns"><button class="btn btn-s" id="x">Cancel</button><button class="btn btn-p" id="s">Save</button></div>');
   document.getElementById("x").onclick=close;
   document.getElementById("s").onclick=function(){
@@ -2343,24 +2343,21 @@ function openItem(id){
   h+='<div class="kv"><span>Interval</span><span>'+esc(ivText(it))+'</span></div>';
   h+='<div class="kv"><span>'+(c.fromStart?"Tracked from":"Last service")+'</span><span>'+esc(lastLabel(it))+'</span></div>';
   var dd=dueDateOf(it);
-  if(c.next!=null)h+='<div class="kv"><span>Next due · miles</span><span>'+nf(c.next)+' mi</span></div>';
-  if(dd)h+='<div class="kv"><span>Next due · time</span><span>'+esc(fdate(dd))+'</span></div>';
-  if(c.next!=null&&dd)h+='<div class="kv"><span>Comes first</span><span>'+(c.driver==="time"?"the date":"the miles")+'</span></div>';
+  var nd=[]; if(c.next!=null)nd.push(nf(c.next)+" mi"); if(dd)nd.push(fdate(dd));
+  if(nd.length)h+='<div class="kv"><span>Next due</span><span>'+esc(nd.join(" or "))+'</span></div>';
   var groups=MODORDER.concat(modsPresent()); if(it.module)groups.push(it.module);
   groups=groups.filter(function(g,i){return groups.indexOf(g)===i;});
-  h+='<div class="fhd">Details</div>'+
-     '<label>Name</label><input id="eNm" value="'+esc(it.component||"")+'">'+
+  h+='<label>Name</label><input id="eNm" value="'+esc(it.component||"")+'">'+
      '<label>Group</label><select id="eMd">'+groups.map(function(g){
        return '<option value="'+esc(g)+'"'+(g===it.module?" selected":"")+'>'+esc(modName(g))+'</option>';}).join("")+'</select>'+
      '<div class="grid2"><div><label>Part</label><input id="ePt" placeholder="Part name" value="'+esc(it.part||"")+'"></div>'+
      '<div><label>Part number</label><input id="ePn" placeholder="Part number" value="'+esc(it.partNumber||"")+'"></div></div>'+
      '<label>Price</label><input id="ePr" type="number" inputmode="decimal" placeholder="Price" value="'+
        (it.price!=null&&it.price!==""?Number(it.price).toFixed(2):"")+'">'+
-     '<label>Notes</label><textarea id="eNo" placeholder="Notes">'+esc(it.notes||"")+'</textarea>'+
-     '<div class="fhd">Last done and interval</div>';
-  h+='<label>Last done — mileage</label><input id="eLm" type="number" inputmode="numeric" value="'+(Number(it.lastMi)||"")+'">'+
-     '<label>Last done — date</label><input id="eDt" type="date" value="'+esc(it.lastDate||"")+'">'+
-     '<label>Interval — whichever comes first</label>'+ivControl("e",it)+
+     '<label>Notes</label><textarea id="eNo" placeholder="Notes">'+esc(it.notes||"")+'</textarea>';
+  h+='<div class="grid2"><div><label>Last done</label><input id="eLm" type="number" inputmode="numeric" placeholder="Miles" value="'+(Number(it.lastMi)||"")+'"></div>'+
+     '<div><label>Date</label><input id="eDt" type="date" value="'+esc(it.lastDate||"")+'"></div></div>'+
+     '<label>Interval</label>'+ivControl("e",it)+
      delRow("Delete this item")+
      '<div class="sheet-btns"><button class="btn btn-s" id="x">Close</button><button class="btn btn-p" id="s">Save</button></div>';
   open(h);
@@ -2632,13 +2629,13 @@ function openIssue(id,tabbed){
     if(r.resolution)h+='<div class="note"><b>How it was resolved</b><br>'+esc(r.resolution)+'</div>';
   }
 
-  h+='<label>What is it</label><input id="iTi" placeholder="Issue" value="'+esc(r.title||"")+'">';
+  h+='<label>Issue</label><input id="iTi" value="'+esc(r.title||"")+'">';
   if(!done)h+='<label>Status</label><select id="iSt">'+
        '<option value="open"'+(st==="open"?" selected":"")+'>Open</option>'+
        '<option value="waiting"'+(st==="waiting"?" selected":"")+'>Waiting on a part</option>'+
        '<option value="watching"'+(st==="watching"?" selected":"")+'>Watching</option></select>';
-  h+='<div class="grid2"><div><label>Opened \u2014 date</label><input id="iDt" type="date" value="'+esc(r.opened||today())+'"></div>'+
-     '<div><label>Opened \u2014 mileage</label><input id="iMi" type="number" inputmode="numeric" value="'+(Number(r.openedMi)||"")+'"></div></div>'+
+  h+='<div class="grid2"><div><label>Opened</label><input id="iDt" type="date" value="'+esc(r.opened||today())+'"></div>'+
+     '<div><label>Mileage</label><input id="iMi" type="number" inputmode="numeric" value="'+(Number(r.openedMi)||"")+'"></div></div>'+
      '<label>Notes</label><textarea id="iNo" placeholder="Notes">'+esc(r.notes||"")+'</textarea>';
 
   if(!isNew)h+='<button class="btn '+(done?"btn-s":"btn-p")+' wide" id="resBtn">'+
@@ -2840,10 +2837,10 @@ function openAdd(back){
     '<label>Name</label><input id="aNm" placeholder="Item name">'+
     '<label>Group</label><select id="aMd"><option>ENGINE</option><option>BRAKES</option><option>DRIVETRAIN</option>'+
     '<option selected>SUSPENSION</option><option>MISCELLANEOUS</option></select>'+
-    '<label>Interval — whichever comes first</label>'+ivControl("a",{})+
-    '<div class="grid2"><div><label>Last done (mi)</label><input id="aLm" type="number" inputmode="numeric"></div>'+
-    '<div><label>Last done (date)</label><input id="aLd" type="date"></div></div>'+
-    '<label>Part / part number</label><input id="aPn" placeholder="Part name or number">'+
+    '<label>Interval</label>'+ivControl("a",{})+
+    '<div class="grid2"><div><label>Last done</label><input id="aLm" type="number" inputmode="numeric" placeholder="Miles"></div>'+
+    '<div><label>Date</label><input id="aLd" type="date"></div></div>'+
+    '<label>Part</label><input id="aPn" placeholder="Part name or number">'+
     '<label>Notes</label><textarea id="aNo" placeholder="Notes"></textarea>'+
     '<div class="sheet-btns"><button class="btn btn-s" id="x">'+(back?"Back":"Cancel")+'</button>'+
     '<button class="btn btn-p" id="s">Add</button></div>');

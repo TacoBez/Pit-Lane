@@ -1264,8 +1264,8 @@ ICP.coins='<ellipse cx="9" cy="7" rx="6" ry="2.5"/><path d="M3 7v4c0 1.4 2.7 2.5
 ICON_PICK=ICON_PICK.concat(["exhaust","audio","shield","chip","seat","lift"]);
 /* True-to-life details: front calipers are bigger than rear ones, the rear diff is bigger than the front,
    and each filter, fluid and gearbox has its own shape. */
-ICP.brakeF='<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.4"/><path d="M4.3 8.6A8.8 8.8 0 0 1 15.4 3.9" stroke-width="4.6"/>';
-ICP.brakeR='<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.4"/><path d="M5.6 6.2A8.6 8.6 0 0 1 11 3.5" stroke-width="2.8"/>';
+ICP.brakeF='<path d="M18.46 10.73A7.8 7.8 0 1 1 11.94 5.26"/><circle cx="11" cy="13" r="3.6"/><circle cx="11" cy="13" r="1" fill="currentColor" stroke="none"/><rect x="11.91" y="4.10" width="8.6" height="5.4" rx="2.1" transform="rotate(40 16.21 6.80)"/>';
+ICP.brakeR='<path d="M18.57 9.05A8 8 0 1 1 13.65 4.92"/><circle cx="11.4" cy="12.6" r="3.6"/><circle cx="11.4" cy="12.6" r="1" fill="currentColor" stroke="none"/><rect x="13.64" y="4.34" width="6.2" height="3.8" rx="1.5" transform="rotate(40 16.74 6.24)"/>';
 ICP.brake=ICP.brakeF;
 ICP.oilfilter='<path d="M6 4.5h12V7H6z"/><path d="M7 7h10v11.5a2.5 2.5 0 0 1-2.5 2.5h-5A2.5 2.5 0 0 1 7 18.5z"/><path d="M10 7v14M14 7v14"/><path d="M12 4.5V2.5"/>';
 ICP.fuelfilter='<rect x="6.5" y="8" width="11" height="8" rx="2.5"/><path d="M2.5 12h4M17.5 12h4M10 8v8M14 8v8"/><path d="M20 10l1.5 2-1.5 2"/>';
@@ -1431,7 +1431,7 @@ var INBOX=(function(){
 })();
 if(location.search)try{history.replaceState(null,"",location.pathname);}catch(e){}
 var SET_DEF={shop:"",defaultTab:"due",warnMi:0,warnMonths:1,
-  theme:"black",accent:"#e5484d",accentV:2,currentVehicle:"",onboarded:false,seenNew:""};
+  theme:"black",accent:"#e5484d",accentV:2,currentVehicle:"",onboarded:false,seenNew:"",costMode:"total"};
 var THEMES={
   red:{n:"Red",bg:"#130a0b",bg2:"#1b0f10",card:"#221416",card2:"#2b1a1c",line:"#3a2427",
     txt:"#f3e9ea",dim:"#b39c9f",dim2:"#836b6e"},
@@ -3125,24 +3125,14 @@ function openServiceIt(id){
   h+='<div class="fhd">Work</div>'+
      '<label>Parts used</label><input id="sPt" placeholder="'+
        esc(it.part||it.partNumber||"Part name or number")+'" value="'+esc(it.part||"")+'">'+
-     '<div class="grid2"><div><label>Parts cost</label><input id="sPc" type="number" inputmode="decimal" placeholder="0.00"'+
-       (it.price!=null&&it.price!==""?' value="'+Number(it.price).toFixed(2)+'"':"")+'></div>'+
-     '<div><label>Labor cost</label><input id="sLc" type="number" inputmode="decimal" placeholder="0.00"></div></div>'+
-     '<div class="totrow"><span>Total</span><b id="sTot">'+money(Number(it.price)||0)+'</b></div>'+
+     costFields("s",(it.price!=null&&it.price!=="")?Number(it.price):0,0)+
      '<label>Shop</label><input id="sSh" placeholder="Shop or dealership" value="'+esc(state.settings.shop||"")+'">'+
      '<label>Notes</label><textarea id="sNo"></textarea>'+
      '<div class="sheet-btns"><button class="btn btn-s" id="x">Cancel</button>'+
      '<button class="btn btn-p" id="s">Save service</button></div>';
   open(h);
 
-  function tot(){
-    var t=(num("sPc")||0)+(num("sLc")||0);
-    document.getElementById("sTot").textContent=money(t);
-    return t;
-  }
-  document.getElementById("sPc").oninput=tot;
-  document.getElementById("sLc").oninput=tot;
-  tot();
+  bindCost("s");
   var sBtn=document.getElementById("s");
   function sReady(){sBtn.disabled=val("sMi")===""||(!!it.measure&&!(num("sMA")>0&&num("sMB")>0));}
   ["sMi","sMA","sMB"].forEach(function(k){var e=document.getElementById(k);if(e)e.addEventListener("input",sReady);}); sReady();
@@ -3321,17 +3311,30 @@ function migrateCosts(){
   if(n)LS.flush();
   return n;
 }
-function costFields(p,pc,lc){
-  return '<div class="grid2"><div><label>Parts cost</label><input id="'+p+'Pc" type="number" inputmode="decimal" placeholder="0.00"'+
+/* Cost entry: one Total field, or Parts and labor that add up. The choice is remembered.
+   Parts/Labor inputs stay the source of truth: in Total mode the total goes into Parts. */
+function costFields(p,pc,lc,label){
+  var split=Number(lc)>0||(!Number(pc)&&state.settings.costMode==="split"), t=(Number(pc)||0)+(Number(lc)||0);
+  return '<div class="ql-lrow"><label>'+(label||"Cost")+'</label><div class="seg" id="'+p+'Cm"><button data-v="total"'+(split?"":' class="on"')+'>Total</button>'+
+      '<button data-v="split"'+(split?' class="on"':"")+'>Parts and labor</button></div></div>'+
+    '<div id="'+p+'TotW"'+(split?' style="display:none"':"")+'><input id="'+p+'Tc" type="number" inputmode="decimal" placeholder="0.00"'+(t?' value="'+t.toFixed(2)+'"':"")+'></div>'+
+    '<div id="'+p+'SpW"'+(split?"":' style="display:none"')+'><div class="grid2"><div><label>Parts cost</label><input id="'+p+'Pc" type="number" inputmode="decimal" placeholder="0.00"'+
       (Number(pc)?' value="'+Number(pc).toFixed(2)+'"':"")+'></div>'+
     '<div><label>Labor cost</label><input id="'+p+'Lc" type="number" inputmode="decimal" placeholder="0.00"'+
       (Number(lc)?' value="'+Number(lc).toFixed(2)+'"':"")+'></div></div>'+
-    '<div class="totrow"><span>Total</span><b id="'+p+'Tot">'+money((Number(pc)||0)+(Number(lc)||0))+'</b></div>';
+    '<div class="totrow"><span>Total</span><b id="'+p+'Tot">'+money(t)+'</b></div></div>';
 }
 function bindCost(p){
+  var P=document.getElementById(p+"Pc"), L=document.getElementById(p+"Lc"), T=document.getElementById(p+"Tc"), w=document.getElementById(p+"Cm");
   function tot(){document.getElementById(p+"Tot").textContent=money((num(p+"Pc")||0)+(num(p+"Lc")||0));}
-  document.getElementById(p+"Pc").oninput=tot;
-  document.getElementById(p+"Lc").oninput=tot;
+  P.addEventListener("input",tot); L.addEventListener("input",tot);
+  T.addEventListener("input",function(){P.value=T.value;L.value="";tot();});
+  w.querySelectorAll("button").forEach(function(b){b.onclick=function(){
+    var m=b.getAttribute("data-v"); w.querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x===b);});
+    if(m==="total"){var t=(num(p+"Pc")||0)+(num(p+"Lc")||0);T.value=t?t.toFixed(2):"";P.value=T.value;L.value="";}
+    document.getElementById(p+"TotW").style.display=m==="total"?"":"none";
+    document.getElementById(p+"SpW").style.display=m==="split"?"":"none";
+    state.settings.costMode=m; saveSettings(); tot();};});
   tot();
 }
 
@@ -4082,7 +4085,7 @@ var TOUR=[
   {t:"due",go:function(){var f=state.items[0];newVisit();if(f)VISIT.svc.push(f.id);openVisit();},el:"#vMi",up:1,h:"Mileage and date",p:"Check the odometer reading and the date of the visit."},
   {t:"due",el:".vs-list",h:"One visit, many jobs",p:"Everything done on this visit is listed here. Tap x to take one off."},
   {t:"due",el:".vs-adds",h:"Add more",p:"Add another service, or a mod done at the same time."},
-  {t:"due",el:"#vPc",up:1,h:"Cost",p:"Parts and labor add up to the total for the visit."},
+  {t:"due",el:"#vCm",up:1,h:"Cost",p:"Enter one total, or tap Parts and labor to split it."},
   {t:"due",el:"#s",h:"Save",p:"Tap Save service. A check mark shows it worked, and the visit lands in History."},
   {t:"all",go:function(){VISIT=null;close();},el:'.tab[data-t="all"]',h:"Ledger",p:"Every item you track, with the miles left on each dial."},
   {t:"hist",el:'.tab[data-t="hist"]',h:"History",p:"Services and mods you have logged. Swipe a row left to delete it."},
@@ -4096,7 +4099,7 @@ function startTour(){
     '<div class="tr-ft"><span class="tr-n"></span><button class="tr-skip">Skip</button><button class="tr-next">Next</button></div></div>';
   document.body.appendChild(ov);
   var hole=ov.querySelector(".tr-hole"), tip=ov.querySelector(".tr-tip");
-  function target(){var s=TOUR[i], el=document.querySelector(s.el); if(el&&s.up)el=el.closest(".grid2")||el; return el;}
+  function target(){var s=TOUR[i], el=document.querySelector(s.el); if(el&&s.up)el=el.closest(".grid2,.ql-lrow")||el; return el;}
   function place(){
     var el=target(); if(!el)return;
     var r=el.getBoundingClientRect(), pad=6, vw=window.innerWidth, vh=window.innerHeight;
@@ -4895,7 +4898,7 @@ function openVisit(){
     '<label>In this visit'+(n?' <span class="vs-n">'+n+'</span>':"")+'</label>'+
     (n?'<div class="vs-list">'+svcRows+modRows+'</div>':'<div class="vs-empty">Add the services and mods done on this visit.</div>')+
     '<div class="vs-adds"><button class="vs-add" id="vAddS">'+ic(ICP.plus,16,1)+'Service</button><button class="vs-add vs-addm" id="vAddM">'+ic(ICP.plus,16,1)+'Mod</button></div>'+
-    (v.svc.length?'<label>Service cost</label>'+costFields("v",v.pc,v.lc):"")+
+    (v.svc.length?costFields("v",v.pc,v.lc,"Service cost"):"")+
     '<label>Notes</label><textarea id="vNo" placeholder="Notes">'+esc(v.notes)+'</textarea>'+
     '<div class="sheet-btns"><button class="btn btn-p" id="s"'+(n?"":" disabled")+'>Save service'+(n>1?" ("+n+")":"")+'</button></div>');
   if(v.svc.length)bindCost("v");

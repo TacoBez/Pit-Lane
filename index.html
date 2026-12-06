@@ -167,12 +167,26 @@ h2.sec .dot{width:7px;height:7px;border-radius:50%;flex:0 0 auto}
 .chip{background:var(--card2);border:1px solid var(--line);border-radius:7px;padding:3px 8px;font-size:11.5px;color:var(--dim)}
 .clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 
-.fab{position:fixed;left:0;right:0;bottom:0;padding:12px 14px calc(12px + env(safe-area-inset-bottom));
-  background:linear-gradient(to top,var(--bg) 58%,var(--bg-t));z-index:40;
+.fab{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:40;
   transition:opacity .22s ease,transform .3s cubic-bezier(.32,.72,0,1)}
-body.nofab .fab{opacity:0;transform:translateY(105%);pointer-events:none}
+body.nofab .fab{opacity:0;transform:translateY(140%) scale(.8);pointer-events:none}
 body.nofab{padding-bottom:calc(26px + env(safe-area-inset-bottom))}
-.fab-in{max-width:760px;margin:0 auto;display:flex;gap:9px}
+.fab-in{display:flex;gap:9px}
+.fabplus{width:58px;height:58px;border-radius:19px;border:none;background:var(--acc);color:var(--on-acc);
+  display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;
+  box-shadow:0 10px 26px rgba(0,0,0,.45);-webkit-tap-highlight-color:transparent;
+  transition:transform .16s cubic-bezier(.32,.72,0,1),filter .16s ease}
+.fabplus:active{transform:scale(.88);filter:brightness(.9)}
+.atabs{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:10px;
+  padding:3px;gap:3px;flex:1;min-width:0}
+.atab{flex:1;min-width:0;text-align:center;padding:9px 10px;border-radius:8px;font-size:13.5px;
+  font-weight:650;color:var(--dim);cursor:pointer;border:none;background:none;font-family:inherit;
+  white-space:nowrap;transition:color .2s ease,background .2s ease}
+.atab.on{color:var(--on-acc);background:var(--acc)}
+@keyframes swl{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+@keyframes swr{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:none}}
+.sheet.swl>*{animation:swl .26s cubic-bezier(.32,.72,0,1) both}
+.sheet.swr>*{animation:swr .26s cubic-bezier(.32,.72,0,1) both}
 .btn{flex:1;border:none;border-radius:12px;padding:14px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit}
 .btn-p{background:var(--acc);color:var(--on-acc)}
 .btn-s{background:var(--card2);color:var(--txt);border:1px solid var(--line)}
@@ -391,14 +405,16 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc)}
 </div>
 
 <div class="fab"><div class="fab-in">
-  <button class="btn btn-p" id="btnLog">+ Log a service</button>
+  <button class="fabplus" id="btnLog" aria-label="Add a service or an issue">
+    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor"
+      stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
 </div></div>
 
 <div class="sheet-bg" id="sbg"><div class="sheet" id="sheet"></div></div>
 
 <script>
-var APP_VER="0.10.0";
-var APP_BUILD="10";
+var APP_VER="0.11.0";
+var APP_BUILD="11";
 var APP_FULL=APP_VER+" ("+APP_BUILD+")";
 if(location.search.indexOf("v=")>=0){try{history.replaceState(null,"",location.pathname);}catch(e){}}
 var SET_DEF={shop:"",defaultTab:"due",warnMi:0,warnMonths:1,
@@ -998,6 +1014,29 @@ function sheetHead(title,sub){
     '<div class="sub">'+esc(sub||"")+'</div></div>'+
     '<button class="sheetx" id="sheetX" aria-label="Close">'+XICON+'</button></div>';
 }
+function entryHead(active,sub){
+  return '<div class="sheet-hd" style="align-items:center;gap:10px">'+
+    '<div class="atabs" id="atabs">'+
+      '<button class="atab'+(active==="service"?" on":"")+'" data-atab="service">Service</button>'+
+      '<button class="atab'+(active==="other"?" on":"")+'" data-atab="other">Other</button>'+
+    '</div>'+
+    '<button class="sheetx" id="sheetX" aria-label="Close">'+XICON+'</button></div>'+
+    '<div class="sub">'+esc(sub||"")+'</div>';
+}
+function bindEntry(active){
+  state.addTab=active;
+  var w=document.getElementById("atabs"); if(!w)return;
+  [].slice.call(w.querySelectorAll("[data-atab]")).forEach(function(el){
+    el.onclick=function(){switchEntry(el.getAttribute("data-atab"));};
+  });
+}
+function switchEntry(t){
+  if(!document.getElementById("atabs"))return;
+  if(t===state.addTab)return;
+  swapDir=(t==="other")?"swl":"swr";
+  if(t==="service")openLog(null,true); else openIssue(null,true);
+}
+var swapDir="";
 function delRow(label){
   return '<button class="delbtn" id="trashBtn">'+TRASH+'<span>'+esc(label)+'</span></button>';
 }
@@ -1022,6 +1061,8 @@ function open(html){
   sbg.style.transition=""; sbg.style.background="";
   sheet.innerHTML='<span class="grab"></span>'+html;
   sbg.classList.add("on");
+  sheet.classList.remove("swl","swr");
+  if(swapDir){ void sheet.offsetWidth; sheet.classList.add(swapDir); swapDir=""; }
   sheet.scrollTop=0;
   document.body.classList.add("locked");
   var xb=document.getElementById("sheetX");
@@ -1058,18 +1099,23 @@ var sdrag=null;
 sheet.addEventListener("touchstart",function(e){
   sdrag=null;
   if(closing||!e.touches||e.touches.length!==1)return;
-  if(sheet.scrollTop>0)return;
   var tg=e.target;
   if(tg&&tg.closest&&tg.closest("textarea,.picks,select,input"))return;
-  sdrag={y:e.touches[0].clientY,t:Date.now(),lock:null,dy:0};
+  sdrag={y:e.touches[0].clientY,x:e.touches[0].clientX,t:Date.now(),lock:null,dy:0,dx:0,
+    top:sheet.scrollTop<=0,tabs:!!document.getElementById("atabs")};
 },{passive:true});
 sheet.addEventListener("touchmove",function(e){
   if(!sdrag)return;
-  var dy=e.touches[0].clientY-sdrag.y;
+  var dy=e.touches[0].clientY-sdrag.y, dx=e.touches[0].clientX-sdrag.x;
   if(sdrag.lock===null){
-    if(Math.abs(dy)>8){ sdrag.lock=dy>0?"down":"up"; if(sdrag.lock==="up"){sdrag=null;return;} }
+    if(sdrag.tabs&&Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy)*1.3)sdrag.lock="x";
+    else if(Math.abs(dy)>8){
+      sdrag.lock=dy>0?"down":"up";
+      if(sdrag.lock==="up"||!sdrag.top){sdrag=null;return;}
+    }
     else return;
   }
+  if(sdrag.lock==="x"){ sdrag.dx=dx; return; }
   if(sheet.scrollTop>0){sdrag=null;return;}
   if(e.cancelable)e.preventDefault();
   sdrag.dy=dy;
@@ -1079,6 +1125,11 @@ sheet.addEventListener("touchmove",function(e){
 },{passive:false});
 sheet.addEventListener("touchend",function(){
   var d=sdrag; sdrag=null;
+  if(d&&d.lock==="x"){
+    if(d.dx<-44)switchEntry("other");
+    else if(d.dx>44)switchEntry("service");
+    return;
+  }
   if(!d||d.lock!=="down")return;
   var fast=(Date.now()-d.t)<320&&d.dy>52;
   if(d.dy>118||fast){close(true);return;}
@@ -1756,15 +1807,17 @@ function grabLog(){
   return {dt:val("lDt"),mi:val("lMi"),sh:val("lSh"),co:val("lCo"),no:val("lNo"),
     ids:[].slice.call(document.querySelectorAll(".pk:checked")).map(function(c){return c.value;})};
 }
-function openIssue(id){
+function openIssue(id,tabbed){
   var r=id?state.issues.filter(function(x){return x.id===id;})[0]:null;
   var isNew=!r;
   if(!r)r={id:uid(),title:"",status:"open",opened:today(),
     openedMi:Number(state.veh.mileage)||0,notes:"",resolution:"",resolved:"",resolvedMi:0};
   var st=r.status||"open", done=(st==="resolved");
-  var h=sheetHead(isNew?"Add an issue":r.title,
-    isNew?"Something to chase that isn't a maintenance interval."
-      :(issMeta(st)[0]+(r.opened?"  \u00b7  opened "+fdate(r.opened):"")));
+  var h=(isNew&&tabbed)
+    ? entryHead("other","Anything to chase that isn\u2019t an interval \u2014 a warranty claim, a part on order, a noise.")
+    : sheetHead(isNew?"Add an issue":r.title,
+        isNew?"Something to chase that isn't a maintenance interval."
+          :(issMeta(st)[0]+(r.opened?"  \u00b7  opened "+fdate(r.opened):"")));
 
   if(done){
     h+='<div class="kv"><span>Closed</span><span>'+esc(fdate(r.resolved))+
@@ -1797,6 +1850,7 @@ function openIssue(id){
 
   open(h);
   document.getElementById("x").onclick=close;
+  if(isNew&&tabbed)bindEntry("other");
 
   function grab(){
     var o={title:val("iTi")||r.title,opened:val("iDt")||today(),
@@ -1888,7 +1942,7 @@ function makeBrakeIssue(it,side,vals,mi,dt){
   return true;
 }
 
-function openLog(d){
+function openLog(d,tabbed){
   d=d||{}; var pre=d.ids||[];
   var list=state.items.slice().sort(function(a,b){var ca=calc(a),cb=calc(b);
     if(ORDER[ca.status]!==ORDER[cb.status])return ORDER[ca.status]-ORDER[cb.status];
@@ -1897,7 +1951,8 @@ function openLog(d){
     return '<label class="pick"><input type="checkbox" class="pk" value="'+esc(it.id)+'"'+
       (pre.indexOf(it.id)>=0?" checked":"")+'>'+
       '<span class="pick-n">'+esc(it.component)+'<div class="pick-d">'+esc(c.why)+'</div></span></label>';}).join("");
-  open('<h3>Log a service</h3><div class="sub">Record a visit that happened. Ticked items get their clock reset to it.</div>'+
+  open((tabbed?entryHead("service","Record a visit that happened. Ticked items get their clock reset to it.")
+        :'<h3>Log a service</h3><div class="sub">Record a visit that happened. Ticked items get their clock reset to it.</div>')+
     '<div class="grid2"><div><label>Date</label><input id="lDt" type="date" value="'+esc(d.dt||today())+'"></div>'+
     '<div><label>Odometer</label><input id="lMi" type="number" inputmode="numeric" value="'+esc(d.mi!=null&&d.mi!==""?d.mi:(Number(state.veh.mileage)||""))+'"></div></div>'+
     '<label>What was done</label><div class="picks">'+(picks||'<div class="pick-d" style="padding:10px">Nothing tracked yet.</div>')+'</div>'+
@@ -1921,6 +1976,7 @@ function openLog(d){
     '<label>Notes</label><textarea id="lNo" placeholder="Measurements, what they recommended, what to watch">'+esc(d.no||"")+'</textarea>'+
     '<div class="sheet-btns"><button class="btn btn-s" id="x">Cancel</button><button class="btn btn-p" id="s">Save</button></div>');
   document.getElementById("x").onclick=close;
+  if(tabbed)bindEntry("service");
   document.getElementById("addNew").onclick=function(){openAdd(grabLog());};
   function syncMeasure(){
     var ids=[].slice.call(document.querySelectorAll(".pk:checked")).map(function(c){return c.value;});
@@ -2099,7 +2155,7 @@ document.querySelectorAll(".tab").forEach(function(b){
     gotoTab(k,n>i?-1:1);
   };});
 document.getElementById("btnOdo").onclick=function(){if(guard())openOdo();};
-document.getElementById("btnLog").onclick=function(){if(guard())openLog(null);};
+document.getElementById("btnLog").onclick=function(){if(guard())openLog(null,true);};
 document.getElementById("btnSet").onclick=function(){if(guard())openSettings();};
 function guard(){if(state.ro){toast("This view is read-only");return false;}return true;}
 function merge(o,p){for(var k in p)o[k]=p[k];}

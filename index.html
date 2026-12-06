@@ -477,6 +477,8 @@ body.garaged .fab{display:none}
   background:var(--acc);color:var(--on-acc);font:inherit;font-size:16px;font-weight:750;cursor:pointer;
   box-shadow:0 14px 34px rgba(var(--acc-rgb),.32);transition:transform .16s cubic-bezier(.32,.72,0,1)}
 .g-cta:active{transform:scale(.97)}
+.g-alt{display:block;margin:14px auto 0;background:none;border:none;color:var(--dim);font:inherit;font-size:13.5px;font-weight:650;padding:8px 12px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.g-alt:active{color:var(--txt)}
 .g-feats{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:22px auto 0;max-width:380px}
 .g-feats span{font-size:11.5px;color:var(--dim);background:var(--card);border:1px solid var(--line);
   border-radius:20px;padding:6px 11px;font-weight:600}
@@ -521,7 +523,7 @@ body.garaged .fab{display:none}
 
 <script>
 var APP_VER="0.15.0";
-var APP_BUILD="23";
+var APP_BUILD="24";
 var APP_FULL=APP_VER+" ("+APP_BUILD+")";
 var INBOX=(function(){
   var q={},m=/[?&](mi|d|v|scuid|scerr)=([^&]*)/g,r;
@@ -888,7 +890,8 @@ function itemCardSmall(it){
 function renderItems(onlyDue){
   var list=state.items.slice();
   if(!list.length)return '<div class="empty">Nothing tracked yet.</div>'+
-    '<button class="addcard" id="addItemCard">+ Add an item to track</button>';
+    '<button class="addcard" id="addItemCard">+ Add an item to track</button>'+
+    (hasExample()?"":'<button class="addcard" id="exCard">Or load an example truck to look around</button>');
   if(onlyDue){
     list=list.filter(function(it){return calc(it).status!=="ok";});
     list.sort(function(a,b){var ca=calc(a),cb=calc(b);
@@ -1114,6 +1117,8 @@ function bind(){
   document.querySelectorAll("[data-hist]").forEach(function(el){el.onclick=function(){openHist(el.getAttribute("data-hist"));};});
   var ac=document.getElementById("addItemCard");
   if(ac)ac.onclick=function(){if(guard())openAdd(null);};
+  var ex=document.getElementById("exCard");
+  if(ex)ex.onclick=function(){if(guard())loadExample();};
   var ai=document.getElementById("addIssCard");
   if(ai)ai.onclick=function(){if(guard())openIssue(null);};
   var fb=document.getElementById("fBtn");
@@ -1711,6 +1716,39 @@ function switchVehicle(id){
   state.settings.currentVehicle=id; saveSettings();
   ingest(); render();
   toast("Switched to "+((state.veh&&state.veh.name)||"vehicle"));
+}
+// Example vehicle: example/tacoma.json is a scrubbed real backup. It loads
+// as its own vehicle beside whatever is there, and every date in it moves
+// forward so its last odometer reading lands on today, which keeps the
+// due/overdue picture the same as on the day it was exported.
+function hasExample(){return state.vehicles.some(function(v){return v.example;});}
+function shiftDate(s,days){
+  if(!s||!/^\d{4}-\d{2}-\d{2}$/.test(s))return s;
+  var p=s.split("-"),d=new Date(+p[0],+p[1]-1,+p[2]+days);
+  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+}
+function loadExample(){
+  fetch("example/tacoma.json",{cache:"no-cache"}).then(function(r){
+    if(!r.ok)throw 0; return r.json();
+  }).then(function(obj){
+    var st=obj&&obj.store; if(!st)throw 0;
+    var vk=Object.keys(st).filter(function(k){return k.indexOf("veh__")===0;})[0]; if(!vk)throw 0;
+    var oldId=st[vk].id||vk.slice(5), id="v"+uid();
+    var p=String(st[vk].asOf||"").split("-"), n=today().split("-");
+    var days=p.length===3?Math.round((new Date(+n[0],+n[1]-1,+n[2])-new Date(+p[0],+p[1]-1,+p[2]))/864e5):0;
+    var DF=["date","lastDate","opened","resolved","asOf","created","startDate"];
+    for(var k in st){
+      if(k!==vk&&k.indexOf(oldId+"__")!==0)continue;
+      var c=JSON.parse(JSON.stringify(st[k]));
+      DF.forEach(function(f){if(c[f])c[f]=shiftDate(c[f],days);});
+      if(c.lastMeasure&&c.lastMeasure.date)c.lastMeasure.date=shiftDate(c.lastMeasure.date,days);
+      if(k===vk){c.id=id;c.example=true;LS.map["veh__"+id]=c;}
+      else LS.map[id+k.slice(oldId.length)]=c;
+    }
+    migrateCosts(); LS.flush();
+    refresh(); pickVehicle(id);
+    toast("Example truck loaded");
+  }).catch(function(){toast("Couldn\u2019t load the example \u2014 check the connection");});
 }
 function openAddVehicle(){
   var cur=state.veh&&state.veh.name?state.veh.name:"the current vehicle";
@@ -2875,6 +2913,7 @@ function renderGarage(){
       '<h1 class="g-h1">Your garage<br>is <em>empty</em></h1>'+
       '<p class="g-sub">Add a vehicle and Pit Lane keeps track of what’s due, what you’ve done and what it cost.</p>'+
       '<button class="g-cta" id="gAdd">Add your first vehicle</button>'+
+      '<button class="g-alt" id="gEx">Or look around with an example truck</button>'+
       '<div class="g-feats"><span>Service reminders</span><span>Full history</span><span>Spend tracking</span></div></div>';
   }else{
     h+='<div class="g-hi">'+greeting()+'</div>'+
@@ -2892,6 +2931,8 @@ function renderGarage(){
   var ge=document.getElementById("gEdit");
   if(ge)ge.onclick=function(){gEditing=!gEditing;renderGarage();};
   document.getElementById("gAdd").onclick=function(){if(guard()){gEditing=false;openAddVehicle();}};
+  var gx=document.getElementById("gEx");
+  if(gx)gx.onclick=function(){if(guard())loadExample();};
   garage.querySelectorAll("[data-gveh]").forEach(function(el){
     el.onclick=function(){if(!gEditing)pickVehicle(el.getAttribute("data-gveh"));};
     el.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();el.onclick();}};

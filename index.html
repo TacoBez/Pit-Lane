@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1c1c1c">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20220%20220%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20gradientUnits%3D%22userSpaceOnUse%22%20x1%3D%2212%22%20y1%3D%220%22%20x2%3D%22200%22%20y2%3D%22220%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231c1c1c%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%232e2e2e%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22220%22%20height%3D%22220%22%20rx%3D%2252%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Cpolygon%20points%3D%22102%2C82%20118%2C82%20125%2C147%2095%2C147%22%20fill%3D%22%23e5342f%22%2F%3E%3Ccircle%20cx%3D%22110%22%20cy%3D%22156%22%20r%3D%2218%22%20fill%3D%22%23e5342f%22%2F%3E%3Crect%20x%3D%2274%22%20y%3D%2243%22%20width%3D%2272%22%20height%3D%2267%22%20rx%3D%222%22%20fill%3D%22%23e5342f%22%2F%3E%3Crect%20x%3D%2274%22%20y%3D%2250%22%20width%3D%2272%22%20height%3D%224%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Crect%20x%3D%2274%22%20y%3D%2259%22%20width%3D%2272%22%20height%3D%224%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Ccircle%20cx%3D%22110%22%20cy%3D%2289%22%20r%3D%2210%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Ccircle%20cx%3D%22110%22%20cy%3D%22156%22%20r%3D%228%22%20fill%3D%22url%28%23g%29%22%2F%3E%3C%2Fsvg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20220%20220%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20gradientUnits%3D%22userSpaceOnUse%22%20x1%3D%2212%22%20y1%3D%220%22%20x2%3D%22200%22%20y2%3D%22220%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231c1c1c%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%232e2e2e%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22220%22%20height%3D%22220%22%20rx%3D%2252%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Cg%20transform%3D%22translate%280%208%29%22%3E%3Cpolygon%20points%3D%22102%2C82%20118%2C82%20125%2C147%2095%2C147%22%20fill%3D%22%23e5342f%22%2F%3E%3Ccircle%20cx%3D%22110%22%20cy%3D%22156%22%20r%3D%2218%22%20fill%3D%22%23e5342f%22%2F%3E%3Crect%20x%3D%2274%22%20y%3D%2243%22%20width%3D%2272%22%20height%3D%2267%22%20rx%3D%222%22%20fill%3D%22%23e5342f%22%2F%3E%3Crect%20x%3D%2274%22%20y%3D%2250%22%20width%3D%2272%22%20height%3D%224%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Crect%20x%3D%2274%22%20y%3D%2259%22%20width%3D%2272%22%20height%3D%224%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Ccircle%20cx%3D%22110%22%20cy%3D%2289%22%20r%3D%2210%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Ccircle%20cx%3D%22110%22%20cy%3D%22156%22%20r%3D%228%22%20fill%3D%22url%28%23g%29%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -423,6 +423,9 @@ body.garaged .fab{display:none}
   border-radius:8px;padding:9px 14px;font:inherit;font-size:13px;font-weight:650;cursor:pointer}
 .g-edit.on{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
 .g-hi{margin:34px 0 4px;font-size:13px;color:var(--dim2);font-weight:600;letter-spacing:.02em}
+.g-head{display:flex;align-items:center;gap:12px}
+.g-ttl{flex:1;min-width:0}
+.g-head .g-edit{flex:none;margin-bottom:14px}
 .g-h1{margin:0;font-size:clamp(30px,8.5vw,40px);line-height:1.05;letter-spacing:-.03em;font-weight:800}
 .g-h1 em{font-style:normal;color:var(--acc)}
 .g-sub{margin:8px 0 22px;color:var(--dim);font-size:14px}
@@ -606,8 +609,8 @@ body.rp-on{overflow:hidden}
 <div class="sheet-bg" id="sbg"><div class="sheet" id="sheet"></div></div>
 
 <script>
-var APP_VER="0.16.3";
-var APP_BUILD="31";
+var APP_VER="0.16.4";
+var APP_BUILD="32";
 var APP_FULL=APP_VER+" ("+APP_BUILD+")";
 var INBOX=(function(){
   var q={},m=/[?&](mi|d|v|scuid|scerr)=([^&]*)/g,r;
@@ -981,7 +984,7 @@ function renderItems(onlyDue){
       if(ORDER[ca.status]!==ORDER[cb.status])return ORDER[ca.status]-ORDER[cb.status];
       return (ca.remain==null?1e9:ca.remain)-(cb.remain==null?1e9:cb.remain);});
     var dh='<h2 class="sec"><span class="dot" style="background:'+(list.length?"var(--amber)":"var(--green)")+
-      '"></span>Due soon</h2>';
+      '"></span>Coming up</h2>';
     dh+=list.length?('<div class="grid">'+list.map(itemCard).join("")+'</div>')
       :'<div class="item" style="cursor:default"><div class="item-sub" style="margin:0">Nothing due \u2014 everything is inside its interval.</div></div>';
     return issuesBlock()+dh;
@@ -1210,7 +1213,7 @@ function rpStatus(it){
   var c=calc(it);
   if(c.why==="As needed")return ['<span class="rp-st rp-na">As needed</span>',c];
   if(c.status==="overdue")return ['<span class="rp-st rp-over">Overdue</span>',c];
-  if(c.status==="soon")return ['<span class="rp-st rp-soon">Due soon</span>',c];
+  if(c.status==="soon")return ['<span class="rp-st rp-soon">Coming up</span>',c];
   return ['<span class="rp-st rp-ok">Up to date</span>',c];
 }
 
@@ -1223,7 +1226,7 @@ function buildReport(){
   var dates=recs.map(function(r){return r.date;}).filter(Boolean);
   var nm=(v.name||"").trim(), ym=(v.yearModel||"").trim();
 
-  /* Items that have a service on record, plus anything overdue or due soon. */
+  /* Items that have a service on record, plus anything overdue or coming up. */
   var items=state.items.slice().filter(function(it){
     return it.lastMi||it.lastDate||calc(it).status!=="ok";});
   items.sort(function(a,b){
@@ -2215,7 +2218,7 @@ function openOdo(){
 function openDueItem(id){
   var it=state.items.filter(function(x){return x.id===id;})[0]; if(!it)return;
   var c=calc(it), dd=dueDateOf(it);
-  var word=c.status==="overdue"?"Overdue":(c.status==="soon"?"Due soon":"In interval");
+  var word=c.status==="overdue"?"Overdue":(c.status==="soon"?"Coming up":"In interval");
   var h=sheetHead(it.component,(it.module||"")+"  \u00b7  "+word);
   h+='<div class="kv"><span>Status</span><span>'+esc(c.why)+'</span></div>';
   if(c.next!=null)h+='<div class="kv"><span>Due at</span><span>'+nf(c.next)+' mi</span></div>';
@@ -3257,7 +3260,7 @@ var ARROW='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="c
 function gCard(v,i){
   var s=vehStats(v), mi=Number(v.mileage)||0, tot=s.over+s.soon+s.ok, chips=[];
   if(s.over)chips.push('<span class="b-overdue">'+s.over+' overdue</span>');
-  if(s.soon)chips.push('<span class="b-soon">'+s.soon+' due soon</span>');
+  if(s.soon)chips.push('<span class="b-soon">'+s.soon+' coming up</span>');
   if(s.iss)chips.push('<span class="b-info">'+s.iss+' open issue'+(s.iss>1?"s":"")+'</span>');
   if(!chips.length)chips.push(s.n?'<span class="b-ok">All caught up</span>':
     '<span class="b-info">No items tracked yet</span>');
@@ -3283,7 +3286,6 @@ function renderGarage(still){
   var vs=state.vehicles, h='<div class="g-in'+(gEditing&&vs.length?" g-editing":"")+(still?" g-still":"")+'">'+
     '<div class="g-top">'+gLogo(18,30,"var(--bg)")+'<span class="g-brand">Pit Lane</span>'+
     '<span class="g-acts">'+
-    (vs.length?'<button class="g-edit'+(gEditing?" on":"")+'" id="gEdit">'+(gEditing?"Done":"Edit")+'</button>':"")+
     '<button class="gear g-plus" id="gNew" title="Add a vehicle" aria-label="Add a vehicle">'+PLUS+'</button>'+
     '<button class="gear" id="gSet" title="Settings" aria-label="Settings">'+GEAR+'</button></span>'+
     '</div>';
@@ -3296,9 +3298,10 @@ function renderGarage(still){
       '<button class="g-alt" id="gEx">Or look around with an example vehicle</button>'+
       '<div class="g-feats"><span>Service reminders</span><span>Full history</span><span>Spend tracking</span></div></div>';
   }else{
-    h+='<div class="g-hi">'+greeting()+'</div>'+
+    h+='<div class="g-head"><div class="g-ttl"><div class="g-hi">'+greeting()+'</div>'+
       '<h1 class="g-h1">'+(gEditing?"Edit garage":"Pick a ride")+'</h1>'+
-      '<p class="g-sub">'+vs.length+" vehicle"+(vs.length>1?"s":"")+" in your garage</p>"+
+      '<p class="g-sub">'+vs.length+" vehicle"+(vs.length>1?"s":"")+" in your garage</p></div>"+
+      '<button class="g-edit'+(gEditing?" on":"")+'" id="gEdit">'+(gEditing?"Done":"Edit")+'</button></div>'+
       '<div class="g-list">'+vs.map(gCard).join("")+
       (gEditing?"":'<button class="g-add" id="gAdd" style="animation-delay:'+(60+vs.length*70)+'ms"><i>'+PLUS.replace(/18/g,"16")+'</i>Add a vehicle</button>')+'</div>';
   }

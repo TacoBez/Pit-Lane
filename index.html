@@ -171,7 +171,7 @@ body.nofab .fab{opacity:0;transform:translateY(140%) scale(.8);pointer-events:no
 .fabplus:active{transform:scale(.88);filter:brightness(.9)}
 .atabs{display:flex;background:var(--card);border:1px solid var(--line);border-radius:8px;
   padding:3px;gap:3px;width:100%;margin-bottom:14px}
-.atab{flex:1;min-width:0;text-align:center;padding:9px 10px;border-radius:8px;font-size:13.5px;
+.atab{flex:1 1 auto;min-width:0;text-align:center;padding:9px 4px;border-radius:8px;font-size:12.5px;
   font-weight:650;color:var(--dim);cursor:pointer;border:none;background:none;font-family:inherit;
   white-space:nowrap;transition:color .2s ease,background .2s ease}
 .atab.on{color:var(--on-acc);background:var(--acc)}
@@ -314,6 +314,110 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc)}
 .tr-ft button{border:none;border-radius:8px;padding:8px 14px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
 .tr-skip{background:none;color:var(--dim)}
 .tr-next{background:var(--acc);color:var(--on-acc)}
+.am-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.am-c{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:16px 14px 14px;border-radius:14px;cursor:pointer;
+  border:1px solid color-mix(in srgb,var(--ic) 30%,var(--line));color:var(--txt);font:inherit;
+  background:linear-gradient(160deg,color-mix(in srgb,var(--ic) 16%,var(--card)),var(--card));transition:transform .14s ease}
+.am-c:active{transform:scale(.96)}
+.am-ic{width:50px;height:50px;border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:8px;color:var(--ic);
+  background:color-mix(in srgb,var(--ic) 18%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ic) 34%,transparent)}
+.am-c b{font-size:16px;font-weight:700}
+.am-c span:last-child{font-size:12.5px;color:var(--dim);line-height:1.3}
+.am-iss{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;margin:14px 0 18px;padding:12px;border-radius:12px;
+  border:1px dashed var(--line);background:none;color:var(--dim);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.vs-n{display:inline-block;min-width:20px;padding:1px 6px;margin-left:4px;border-radius:999px;background:var(--acc);color:var(--on-acc);font-size:11.5px;text-align:center}
+.vs-list{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.vs-row{display:flex;align-items:center;flex-wrap:wrap;gap:11px;padding:10px 8px 10px 12px}
+.vs-row+.vs-row{box-shadow:inset 0 1px 0 var(--line)}
+.vs-ic{flex:0 0 auto;width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--ic);
+  background:color-mix(in srgb,var(--ic) 16%,transparent)}
+.vs-row b{flex:1;min-width:0;font-size:14.5px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vs-x{flex:0 0 auto;width:32px;height:32px;border:none;background:none;color:var(--dim2);border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.vs-x svg{width:14px;height:14px}
+.vs-f{flex:1 0 100%;display:grid;grid-template-columns:1fr 104px;gap:8px;padding-left:45px;padding-right:4px}
+.vs-f input{margin:0}
+.vs-m{flex:1 0 100%;padding-left:45px;padding-right:4px}
+.vs-m>span{display:block;font-size:12px;color:var(--dim);margin:0 0 5px}
+.vs-f.vs-mf{grid-template-columns:1fr 1fr;padding:0}
+.vs-empty{padding:16px;border:1px dashed var(--line);border-radius:12px;color:var(--dim);font-size:13.5px;text-align:center}
+.vs-adds{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.vs-add{display:flex;align-items:center;justify-content:center;gap:6px;padding:11px;border-radius:10px;cursor:pointer;font:inherit;font-size:14px;font-weight:650;
+  border:1px solid rgba(var(--acc-rgb),.4);background:rgba(var(--acc-rgb),.1);color:var(--acc)}
+.vs-addm{border-color:rgba(167,139,250,.4);background:rgba(167,139,250,.1);color:#a78bfa}
+.sg-t.sg-in{box-shadow:inset 0 0 0 2px var(--acc)}
+.sw-wrap{position:relative;overflow:hidden}
+.sw-wrap>.sw-del{position:absolute;top:0;right:0;bottom:0;width:84px;border:none;background:#e5484d;color:#fff;font:inherit;font-size:12.5px;font-weight:650;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer}
+.sw-wrap>[data-swd]{position:relative;z-index:1;touch-action:pan-y}
+.sw-wrap>.lrow2{background:var(--card)}
+.sw-wrap+.sw-wrap>.lrow2{box-shadow:inset 0 1px 0 var(--line)}
+.sw-wrap.sw-h{margin-bottom:8px;border-radius:var(--r)}
+.sw-wrap.sw-h>.hrow{margin-bottom:0}
+.sw-wrap.sw-h>.sw-del{border-radius:0 var(--r) var(--r) 0}
+.sw-wrap.sw-gone{height:0!important;opacity:0;margin:0;transition:height .24s ease,opacity .2s ease,margin .24s ease}
+.ck-ov{position:fixed;inset:0;z-index:95;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;pointer-events:none;
+  animation:ckBg 1.5s ease both}
+@keyframes ckBg{0%{background:rgba(0,0,0,0)}15%,75%{background:rgba(0,0,0,.28)}100%{background:rgba(0,0,0,0)}}
+.ck-c{width:92px;height:92px;border-radius:50%;background:#30b566;box-shadow:0 10px 34px rgba(48,181,102,.45);display:flex;align-items:center;justify-content:center;
+  animation:ckPop .5s cubic-bezier(.34,1.56,.64,1) both}
+.ck-c svg{width:60px;height:60px;fill:none;stroke:#fff;stroke-width:5.2;stroke-linecap:round;stroke-linejoin:round}
+.ck-c path{stroke-dasharray:40;stroke-dashoffset:40;animation:ckDraw .38s .26s cubic-bezier(.65,0,.35,1) forwards}
+.ck-l{font-size:15px;font-weight:650;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.6);animation:ckPop .4s .2s cubic-bezier(.34,1.56,.64,1) both}
+.ck-ov.out{transition:opacity .32s ease,transform .32s ease;opacity:0;transform:scale(.94)}
+@keyframes ckPop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes ckDraw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.ck-c,.ck-c path,.ck-l{animation-duration:.01s;animation-delay:0s}}
+.htabs{display:flex;gap:22px;margin:0 2px 12px;border-bottom:1px solid var(--line)}
+.htabs button{position:relative;border:none;background:none;color:var(--dim);font:inherit;font-size:14.5px;font-weight:650;padding:6px 0 10px;cursor:pointer;transition:color .2s ease}
+.htabs button.on{color:var(--txt)}
+.htabs button:after{content:"";position:absolute;left:20%;right:20%;bottom:-1px;height:2.5px;border-radius:2px;background:var(--acc);transform:scaleX(0);transition:transform .25s cubic-bezier(.32,.72,0,1)}
+.htabs button.on:after{transform:scaleX(1)}
+.hm-sub{display:flex;align-items:center;gap:7px;margin-top:7px;font-size:13px;color:var(--dim);min-width:0}
+.hm-sub span:nth-child(2){flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hm-ic{flex:0 0 auto;width:22px;height:22px;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#a78bfa;background:rgba(167,139,250,.15)}
+.hs-sub .hm-ic{color:var(--acc);background:rgba(var(--acc-rgb),.14)}
+.hs-sub i{color:var(--acc)!important;background:rgba(var(--acc-rgb),.13)!important}
+.hm-sub i{font-style:normal;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#a78bfa;background:rgba(167,139,250,.13);padding:2px 7px;border-radius:999px}
+.tg-row{display:flex;align-items:center;gap:11px;margin-top:16px;padding:9px 10px 9px 12px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.tg-ic{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;color:var(--acc);background:rgba(var(--acc-rgb),.13);flex:0 0 auto}
+.tg-l{flex:1;min-width:0;font-size:14.5px;font-weight:600}
+.tgl{position:relative;flex:0 0 auto;width:51px;height:31px;border-radius:999px;border:none;padding:0;cursor:pointer;background:rgba(120,120,128,.36);transition:background .25s ease}
+.tgl:after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.3);transition:transform .28s cubic-bezier(.34,1.4,.64,1)}
+.tgl.on{background:var(--acc)}
+.tgl.on:after{transform:translateX(20px)}
+.tgl:active:after{width:31px}.tgl.on:active:after{transform:translateX(16px)}
+.tg-body{margin-top:8px;padding:10px 12px 12px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.tg-body[hidden]{display:none}
+.tg-cap{font-size:12.5px;color:var(--dim);margin:0 0 7px}.tg-body .ivc+.tg-cap{margin:8px 0 0}
+.rp-bar .rp-tg button.on:before{content:none}
+.rp-tg button{display:inline-flex;align-items:center;gap:8px}
+.rp-tg button:after{content:"";width:30px;height:18px;border-radius:999px;flex:0 0 auto;transition:background .25s ease;
+  background:radial-gradient(circle at 9px 50%,#fff 6.5px,transparent 7.2px),rgba(120,120,128,.4)}
+.rp-tg button.on:after{background:radial-gradient(circle at 21px 50%,#fff 6.5px,transparent 7.2px),var(--acc)}
+.rp-lh{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:12px;border-bottom:3px solid #e5342f;margin-bottom:16px}
+.rp-brand{display:flex;align-items:center;gap:10px}
+.rp-logo{width:24px;height:39px;display:block;flex:0 0 auto}
+.rp-word{font-size:19px;font-weight:800;letter-spacing:.2em;color:#14171a;line-height:1}
+.rp-tag{font-size:8.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#69717c;margin-top:4px}
+.rp-doc{text-align:right;font-size:9.5px;color:#69717c;line-height:1.6}
+.rp-doc b{color:#14171a;font-weight:650}
+.rp-dt{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#14171a;margin-bottom:2px}
+.rp-vt{display:grid;grid-template-columns:repeat(4,1fr);margin-top:12px;border:1px solid #dfe2e6;border-radius:6px;overflow:hidden}
+.rp-vt>div{padding:7px 10px;border-right:1px solid #eceef1;border-bottom:1px solid #eceef1}
+.rp-vt span{display:block;font-size:8px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#8a919b}
+.rp-vt b{display:block;font-size:11px;font-weight:650;color:#14171a;margin-top:1px}
+.rp-verdict{display:flex;align-items:center;gap:14px;margin-top:14px;padding:12px 14px;border-radius:6px;border:1px solid currentColor;
+  background:color-mix(in srgb,currentColor 6%,#fff)}
+.rp-seal{width:46px;height:46px;flex:0 0 auto}.rp-seal svg{width:100%;height:100%;display:block}
+.rp-vk{font-size:8.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:.8}
+.rp-vh{font-size:16px;font-weight:800;letter-spacing:-.01em;margin:1px 0 2px}
+.rp-vp{font-size:10.5px;color:#3d444d}
+.rp-hd{border-bottom:none!important;padding-bottom:0!important}
+.rp-fl{display:flex;align-items:center;gap:8px;color:#3d444d}
+.rp-fl .rp-logo{width:10px;height:16px}
+.rp-disc{margin-top:4px;color:#8a919b}
+.rp-foot{display:block!important}
 .seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:3px;gap:3px;flex:0 0 auto}
 .seg button{border:none;background:none;color:var(--dim);font-size:12.5px;font-weight:650;
   padding:8px 13px;border-radius:7px;cursor:pointer;font-family:inherit}
@@ -969,7 +1073,7 @@ button.ql-bk{position:absolute;left:0;top:0;width:34px;height:34px}
 .lg-c:active{transform:scale(.95)}
 .lg-ring .ring{position:relative;display:block}
 .lg-ring .ring>svg{width:100%;height:100%;display:block}
-.lg-ring .r-tr{fill:none;stroke:var(--card2);stroke-width:3;stroke-linecap:round}
+.lg-ring .r-tr{fill:none;stroke:rgba(255,255,255,.14);stroke:color-mix(in srgb,var(--gc) 26%,rgba(128,128,128,.22));stroke-width:3;stroke-linecap:round}
 .lg-ring .r-v{fill:none;stroke:var(--gc);stroke-width:3;stroke-linecap:round;filter:drop-shadow(0 0 3px var(--gc))}
 .lg-ring .ring i{position:absolute;inset:7px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--ic,var(--gc));
   background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--ic,var(--gc)) 30%,transparent),color-mix(in srgb,var(--ic,var(--gc)) 7%,transparent))}
@@ -989,6 +1093,10 @@ button.ql-bk{position:absolute;left:0;top:0;width:34px;height:34px}
 .sheet .sg-t:nth-child(5),.sheet .lrow2:nth-child(5){animation-delay:.12s}
 .sheet .sg-t:nth-child(6),.sheet .lrow2:nth-child(6){animation-delay:.15s}
 .sheet .sg-t:nth-child(n+7),.sheet .lrow2:nth-child(n+7){animation-delay:.18s}
+.sheet .sw-wrap{animation:popUp .42s cubic-bezier(.32,.72,0,1) both}
+.sheet .sw-wrap:nth-child(2){animation-delay:.03s}.sheet .sw-wrap:nth-child(3){animation-delay:.06s}.sheet .sw-wrap:nth-child(4){animation-delay:.09s}
+.sheet .sw-wrap:nth-child(5){animation-delay:.12s}.sheet .sw-wrap:nth-child(n+6){animation-delay:.15s}
+.sheet .sw-wrap>.lrow2,.sw-wrap>[data-swd]{animation:none}
 body.anim-in .lg-ring .r-v,body.anim-in .bar i,body.anim-in .gc-bar i{animation:ringFill 1s .15s cubic-bezier(.32,.72,0,1) both}
 body.anim-in .bar i,body.anim-in .gc-bar i{animation-name:barGrow;transform-origin:left}
 @keyframes barGrow{from{transform:scaleX(0)}}
@@ -1111,6 +1219,7 @@ var ICP={
   fluid:'<path d="M12 3s6 6.4 6 10.8a6 6 0 0 1-12 0C6 9.4 12 3 12 3z"/><path d="M9.2 14.2a2.8 2.8 0 0 0 2.8 2.8"/>',
   gear:'<circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/>',
   tire:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M12 3v5.5M12 15.5V21M3 12h5.5M15.5 12H21"/>',
+  bell:'<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/>',
   rotate:'<circle cx="12" cy="12" r="4.5"/><path d="M20 12a8 8 0 0 1-14 5.3M4 12a8 8 0 0 1 14-5.3"/><path d="M18.5 3v4h-4M5.5 21v-4h4"/>',
   align:'<rect x="3.5" y="5" width="5" height="14" rx="2"/><rect x="15.5" y="5" width="5" height="14" rx="2"/><path d="M8.5 12h7M12 9.5v5"/>',
   shock:'<path d="M12 2v3M12 19v3M8 5h8M8 19h8"/><path d="M8.5 7.5l7 1.8-7 1.8 7 1.8-7 1.8 7 1.8"/>',
@@ -1155,8 +1264,8 @@ ICP.coins='<ellipse cx="9" cy="7" rx="6" ry="2.5"/><path d="M3 7v4c0 1.4 2.7 2.5
 ICON_PICK=ICON_PICK.concat(["exhaust","audio","shield","chip","seat","lift"]);
 /* True-to-life details: front calipers are bigger than rear ones, the rear diff is bigger than the front,
    and each filter, fluid and gearbox has its own shape. */
-ICP.brakeF='<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.4"/><path d="M4.3 8.6A8.8 8.8 0 0 1 15.4 3.9" stroke-width="4.6"/>';
-ICP.brakeR='<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.4"/><path d="M5.6 6.2A8.6 8.6 0 0 1 11 3.5" stroke-width="2.8"/>';
+ICP.brakeF='<path d="M18.46 10.73A7.8 7.8 0 1 1 11.94 5.26"/><circle cx="11" cy="13" r="3.6"/><circle cx="11" cy="13" r="1" fill="currentColor" stroke="none"/><rect x="11.91" y="4.10" width="8.6" height="5.4" rx="2.1" transform="rotate(40 16.21 6.80)"/>';
+ICP.brakeR='<path d="M18.57 9.05A8 8 0 1 1 13.65 4.92"/><circle cx="11.4" cy="12.6" r="3.6"/><circle cx="11.4" cy="12.6" r="1" fill="currentColor" stroke="none"/><rect x="13.64" y="4.34" width="6.2" height="3.8" rx="1.5" transform="rotate(40 16.74 6.24)"/>';
 ICP.brake=ICP.brakeF;
 ICP.oilfilter='<path d="M6 4.5h12V7H6z"/><path d="M7 7h10v11.5a2.5 2.5 0 0 1-2.5 2.5h-5A2.5 2.5 0 0 1 7 18.5z"/><path d="M10 7v14M14 7v14"/><path d="M12 4.5V2.5"/>';
 ICP.fuelfilter='<rect x="6.5" y="8" width="11" height="8" rx="2.5"/><path d="M2.5 12h4M17.5 12h4M10 8v8M14 8v8"/><path d="M20 10l1.5 2-1.5 2"/>';
@@ -1312,8 +1421,8 @@ function vehArt(k,cls){
 }
 /* No zooming anywhere (Bez): stop iOS pinch zoom; html touch-action:manipulation stops double-tap zoom. */
 ["gesturestart","gesturechange","gestureend"].forEach(function(e){document.addEventListener(e,function(ev){ev.preventDefault();},{passive:false});});
-var APP_VER="0.22.0";
-var APP_BUILD="48";
+var APP_VER="0.23.0";
+var APP_BUILD="49";
 var APP_FULL=APP_VER+" ("+APP_BUILD+")";
 var INBOX=(function(){
   var q={},m=/[?&](mi|d|v|scuid|scerr)=([^&]*)/g,r;
@@ -1322,7 +1431,7 @@ var INBOX=(function(){
 })();
 if(location.search)try{history.replaceState(null,"",location.pathname);}catch(e){}
 var SET_DEF={shop:"",defaultTab:"due",warnMi:0,warnMonths:1,
-  theme:"black",accent:"#e5484d",accentV:2,currentVehicle:"",onboarded:false,seenNew:""};
+  theme:"black",accent:"#e5484d",accentV:2,currentVehicle:"",onboarded:false,seenNew:"",costMode:"total"};
 var THEMES={
   red:{n:"Red",bg:"#130a0b",bg2:"#1b0f10",card:"#221416",card2:"#2b1a1c",line:"#3a2427",
     txt:"#f3e9ea",dim:"#b39c9f",dim2:"#836b6e"},
@@ -1416,7 +1525,7 @@ function applyAppearance(){
   if(m)m.setAttribute("content",t.bg);
 }
 var state={items:[],history:[],issues:[],showRes:false,exp:{},
-  hFilter:{kind:"all",val:""},hSort:"new",
+  hFilter:{kind:"all",val:""},hSort:"new",hKind:"all",
   vehicles:[],vid:"",veh:{mileage:0,asOf:""},rows:[],uid:"",root:"",
   settings:{},db:null,ro:false,tab:"due",
   tabTouched:false,err:""};
@@ -1756,36 +1865,57 @@ function spendSummary(list){
 }
 
 function renderHist(){
-  if(!state.history.length)
+  var mods=state.mods||[];
+  if(!state.history.length&&!mods.length)
     return '<div class="empty">No service logged yet.</div>';
-  var list=histFiltered();
-  var bar='<div class="fbar">'+
+  var hk=state.hKind||"all", svcs=hk==="mod"?[]:histFiltered();
+  var mlist=(hk==="svc"||(hk==="all"&&state.hFilter.kind!=="all"))?[]:mods.map(function(m){return {id:m.id,date:m.date,mileage:m.mileage,cost:m.cost,mod:m};});
+  var list=svcs.concat(mlist);
+  if(mlist.length)list.sort(function(a,b){
+    var c=String(a.date||"").localeCompare(String(b.date||""))||((Number(a.mileage)||0)-(Number(b.mileage)||0));
+    return state.hSort==="old"?c:-c;});
+  var tabs='<div class="htabs">'+[["all","All"],["svc","Services"],["mod","Mods"]].map(function(t){
+    return '<button data-hk="'+t[0]+'"'+(hk===t[0]?' class="on"':"")+'>'+t[1]+'</button>';}).join("")+'</div>';
+  var bar=tabs+'<div class="fbar">'+(hk==="mod"?"":
     '<button class="fpill'+(state.hFilter.kind!=="all"?" act":"")+'" id="fBtn">'+
-      '<span>'+esc(filterLabel())+'</span><i>'+CHEVICON+'</i></button>'+
+      '<span>'+esc(filterLabel())+'</span><i>'+CHEVICON+'</i></button>')+
     '<button class="fpill" id="sortBtn">'+
       '<span>'+(state.hSort==="old"?"Oldest first":"Newest first")+'</span><i>'+SORTICON+'</i></button>'+
     '</div>';
   if(!list.length)
     return '<div style="margin-top:14px">'+bar+
-      '<div class="empty">No services recorded for '+esc(filterLabel())+'.</div></div>';
+      '<div class="empty">'+(hk==="mod"?"No mods logged yet.":"No services recorded for "+esc(filterLabel())+".")+'</div></div>';
   return '<div style="margin-top:14px">'+bar+spendSummary(list)+
-    '<button class="btn btn-s rp-open" id="rpBtn">'+PRINTICON+'<span>Print service history</span></button>'+
+    (state.history.length?'<button class="btn btn-s rp-open" id="rpBtn">'+PRINTICON+'<span>Print service history</span></button>':"")+
     list.map(function(r){
+    if(r.mod){var m=r.mod, mk="m:"+m.id, mo=!!state.exp[mk];
+      return '<div class="sw-wrap sw-h"><button class="sw-del" tabindex="-1">'+SWDEL+'Delete</button>'+
+        '<div class="hrow hmod'+(mo?" open":"")+'" data-xp="'+esc(mk)+'" data-swd="mod:'+esc(m.id)+'">'+
+        '<div class="hline"><b class="hrow-date">'+esc(fdate(m.date))+'</b>'+
+        '<span class="hrow-mi">'+(Number(m.mileage)?nf(m.mileage)+" "+U():"")+'</span>'+
+        '<span class="hrow-cost">'+(amt(m.cost)?esc(money(m.cost)):"")+'</span></div>'+
+        '<div class="hm-sub"><span class="hm-ic">'+ic(modIcon(m.type),14,1)+'</span><span>'+esc(m.title||m.type)+'</span><i>Mod</i></div>'+
+        (mo?'<div class="xpd">'+(m.brand?'<div class="item-sub" style="margin:0 0 9px">'+esc(m.brand)+'</div>':"")+
+          (m.notes?'<div class="item-sub" style="margin:0 0 9px">'+esc(m.notes)+'</div>':"")+
+          '<button class="btn btn-s wide2" data-modv="'+esc(m.id)+'">View or edit</button></div>':"")+
+        '</div></div>';}
     var names=(r.items||[]).map(function(x){return '<span class="chip">'+esc(x)+"</span>";}).join("");
     /* One line per record: date, mileage and cost in fixed columns so rows line up; the shop shows when expanded (it would not fit on a phone). Tap to see the rest. */
     var k="h:"+r.id, open=!!state.exp[k];
     var cost=(r.cost!=null&&r.cost!=="")?money(r.cost):"";
-    return '<div class="hrow'+(open?" open":"")+'" data-xp="'+esc(k)+'">'+
+    return '<div class="sw-wrap sw-h"><button class="sw-del" tabindex="-1">'+SWDEL+'Delete</button>'+
+      '<div class="hrow'+(open?" open":"")+'" data-xp="'+esc(k)+'" data-swd="hist:'+esc(r.id)+'">'+
       '<div class="hline"><b class="hrow-date">'+esc(fdate(r.date))+"</b>"+
       '<span class="hrow-mi">'+(Number(r.mileage)?nf(r.mileage)+" "+U():"")+"</span>"+
       '<span class="hrow-cost">'+esc(cost)+"</span></div>"+
+      ((r.items||[]).length?'<div class="hm-sub hs-sub"><span class="hm-ic">'+ic(ICP.wrench,14,1)+'</span><span>'+esc((r.items||[]).join(", "))+'</span>'+((r.items||[]).length>1?'<i>'+(r.items||[]).length+'</i>':"")+'</div>':"")+
       (open?'<div class="xpd">'+
         (r.shop?'<div class="item-sub" style="margin:0 0 9px">'+esc(r.shop)+"</div>":"")+
         (names?'<div class="chips" style="margin-top:0">'+names+"</div>":"")+
         (r.notes?'<div class="item-sub" style="margin-top:9px">'+esc(r.notes)+"</div>":"")+
         '<button class="btn btn-s wide2" data-hist="'+esc(r.id)+'">View or edit</button>'+
       "</div>":"")+
-      "</div>";
+      "</div></div>";
   }).join("")+"</div>";
 }
 
@@ -1798,6 +1928,8 @@ var PRINTICON='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" strok
   'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/>'+
   '<rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg>';
 var RP_INK="#2d4a6b";
+var RP_LOGO='<svg class="rp-logo" viewBox="64 34 92 150" aria-hidden="true"><polygon points="102,82 118,82 125,147 95,147" fill="#e5342f"/><circle cx="110" cy="156" r="18" fill="#e5342f"/><rect x="74" y="43" width="72" height="67" rx="2" fill="#e5342f"/><rect x="74" y="50" width="72" height="4" fill="#fff"/><rect x="74" y="59" width="72" height="4" fill="#fff"/><circle cx="110" cy="89" r="10" fill="#fff"/><circle cx="110" cy="156" r="8" fill="#fff"/></svg>';
+var RP_SEAL='<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="32" cy="32" r="24" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 2.6"/><path d="M21 33.5l7.5 7.5L44 25" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function rpNiceStep(span,n){
   var raw=span/Math.max(1,n), p=Math.pow(10,Math.floor(Math.log10(raw||1))), m=raw/p;
   return (m<=1?1:m<=2?2:m<=2.5?2.5:m<=5?5:10)*p;
@@ -1928,14 +2060,23 @@ function buildReport(){
   var gap=recs.filter(function(r){return Number(r.mileage)>0;}).map(function(r){return Number(r.mileage);});
   var avgGap=gap.length>1?Math.round((gap[gap.length-1]-gap[0])/(gap.length-1)):0;
 
-  var h='<div class="rp-hd"><div><div class="rp-kick">Service history report</div>'+
-    '<div class="rp-h1">'+esc(ym||nm||"Vehicle")+'</div>'+
-    (ym&&nm&&!v.example?'<div class="rp-veh">'+esc(nm)+'</div>':"")+'</div>'+
-    '<div class="rp-meta">'+
-      (v.vin?'VIN <b>'+esc(v.vin)+'</b><br>':"")+
-      (v.plate?'Plate <b>'+esc(v.plate)+'</b><br>':"")+
-      'Odometer <b>'+(cur?nf(cur)+" "+U():"—")+'</b>'+(v.asOf?' on '+esc(fdate(v.asOf)):"")+'<br>'+
-      'Prepared <b>'+esc(fdate(today()))+'</b></div></div>';
+  var hs=0,sid=String(v.id||state.vid||"pitlane"); for(var q=0;q<sid.length;q++)hs=(hs*31+sid.charCodeAt(q))>>>0;
+  var repNo="PL-"+today().replace(/-/g,"").slice(2)+"-"+hs.toString(36).toUpperCase().slice(-4);
+  var title=[v.year,v.make,v.model].filter(Boolean).join(" ")||ym||nm||"Vehicle";
+  var h='<div class="rp-lh"><div class="rp-brand">'+RP_LOGO+'<div><div class="rp-word">PIT LANE</div><div class="rp-tag">Vehicle maintenance records</div></div></div>'+
+    '<div class="rp-doc"><div class="rp-dt">Service History Report</div>'+
+      '<div>Report No. <b>'+esc(repNo)+'</b></div><div>Issued <b>'+esc(fdate(today()))+'</b></div></div></div>'+
+    '<div class="rp-hd"><div><div class="rp-kick">Vehicle</div><div class="rp-h1">'+esc(title)+'</div>'+
+      (nm&&nm!==title&&!v.example?'<div class="rp-veh">'+esc(nm)+'</div>':"")+'</div></div>';
+  var parts=[["Year",v.year],["Make",v.make],["Model",v.model],["Engine",v.engine],["Drive",v.drive],["VIN",v.vin],["Plate",v.plate],
+    ["Odometer",cur?nf(cur)+" "+U()+(v.asOf?" ("+fdate(v.asOf)+")":""):""]].filter(function(x){return x[1];});
+  if(parts.length)h+='<div class="rp-vt">'+parts.map(function(x){return '<div><span>'+x[0]+'</span><b>'+esc(String(x[1]))+'</b></div>';}).join("")+'</div>';
+  var ratio=tracked.length?current/tracked.length:1, over=tracked.length-current;
+  var verdict=ratio>=0.9?["Well maintained","rp-ok"]:ratio>=0.7?["Mostly up to date","rp-soon"]:["Maintenance overdue","rp-over"];
+  h+='<div class="rp-verdict '+verdict[1]+'"><div class="rp-seal">'+RP_SEAL+'</div><div><div class="rp-vk">Maintenance summary</div>'+
+    '<div class="rp-vh">'+verdict[0]+'</div><div class="rp-vp">'+current+' of '+tracked.length+' tracked items are current'+
+    (over?', '+over+' overdue':'')+'. '+recs.length+(recs.length===1?' service visit':' service visits')+' on record'+
+    (dates.length?' since '+esc(fdate(dates[0])):'')+'.</div></div></div>';
 
   h+='<div class="rp-kpis">'+
     '<div><div class="rp-kn">'+recs.length+'</div><div class="rp-kl">Service visits</div></div>'+
@@ -2001,7 +2142,19 @@ function buildReport(){
     h+='</tbody></table></div>';
   }
 
-  h+='<div class="rp-foot"><span>Records kept by the owner in Pit Lane.</span><span>'+esc(fdate(today()))+'</span></div>';
+  var mlist=(state.mods||[]).slice().sort(function(a,b){return String(b.date||"").localeCompare(String(a.date||""));});
+  if(mlist.length){
+    h+='<div class="rp-sec"><div class="rp-sh">Modifications<span>'+mlist.length+'</span></div>'+
+      '<table class="rp-tbl"><thead><tr><th>Date</th><th class="r" style="padding-right:12px">Odometer</th><th>Modification</th><th>Type</th>'+(o.cost?'<th class="r">Cost</th>':"")+'</tr></thead><tbody>';
+    mlist.forEach(function(m){
+      h+='<tr><td class="nw">'+esc(fdate(m.date))+'</td><td class="r" style="padding-right:12px">'+(Number(m.mileage)?nf(m.mileage)+" "+U():"—")+'</td>'+
+        '<td><b>'+esc(m.title||m.type)+'</b>'+(m.brand?'<br><span class="sub">'+esc(m.brand)+'</span>':"")+'</td><td class="sub">'+esc(m.type||"")+'</td>'+
+        (o.cost?'<td class="r">'+(amt(m.cost)?esc(money(m.cost)):"—")+'</td>':"")+'</tr>';
+    });
+    h+='</tbody></table></div>';
+  }
+  h+='<div class="rp-foot"><div class="rp-fl">'+RP_LOGO+'<span><b>Pit Lane</b> · Service History Report · '+esc(repNo)+'</span></div>'+
+    '<div class="rp-disc">Compiled from service records entered by the vehicle owner. This report is a record summary, not a mechanical inspection.</div></div>';
   return h;
 }
 
@@ -2137,6 +2290,8 @@ function bind(){
   document.querySelectorAll("[data-edit]").forEach(function(el){
     el.onclick=function(e){e.stopPropagation();openItem(el.getAttribute("data-edit"));};});
   document.querySelectorAll("[data-hist]").forEach(function(el){el.onclick=function(e){e.stopPropagation();openHist(el.getAttribute("data-hist"));};});
+  document.querySelectorAll("[data-modv]").forEach(function(el){el.onclick=function(e){e.stopPropagation();openModLog(null,el.getAttribute("data-modv"));};});
+  document.querySelectorAll("[data-hk]").forEach(function(el){el.onclick=function(){state.hKind=el.getAttribute("data-hk");render();};});
   var ac=document.getElementById("addItemCard");
   if(ac)ac.onclick=function(){if(guard())openAdd(null);};
   var ex=document.getElementById("exCard");
@@ -2164,13 +2319,23 @@ var TRASH='<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="c
   '<path d="M18.5 6l-.9 13.1A2 2 0 0 1 15.6 21H8.4a2 2 0 0 1-2-1.9L5.5 6"/>'+
   '<path d="M10 10.5v6M14 10.5v6"/></svg>';
 
+/* Saved: a green circle pops in, the tick draws itself, then it fades. */
+function showCheck(label){
+  var o=document.createElement("div"); o.className="ck-ov";
+  o.innerHTML='<div class="ck-c"><svg viewBox="0 0 52 52" aria-hidden="true"><path d="M15 27.5l7.5 7.5L38 18.5"/></svg></div>'+(label?'<div class="ck-l"></div>':"");
+  if(label)o.querySelector(".ck-l").textContent=label;
+  document.body.appendChild(o);
+  if(navigator.vibrate)try{navigator.vibrate(12);}catch(e){}
+  setTimeout(function(){o.classList.add("out");},1150);
+  setTimeout(function(){if(o.parentNode)o.parentNode.removeChild(o);},1500);
+}
 function toast(m){
   var t=document.createElement("div"); t.className="toast"; t.textContent=m;
   document.body.appendChild(t);
   setTimeout(function(){t.classList.add("out");},1900);
   setTimeout(function(){if(t.parentNode)t.parentNode.removeChild(t);},2400);
 }
-function askConfirm(title,msg,label,onYes){
+function askConfirm(title,msg,label,onYes,onNo){
   var bg=document.createElement("div");
   bg.className="cfm-bg";
   bg.innerHTML='<div class="cfm"><b></b><p></p><div class="cfm-btns">'+
@@ -2181,7 +2346,7 @@ function askConfirm(title,msg,label,onYes){
   bg.querySelector("[data-yes]").textContent=label;
   document.body.appendChild(bg);
   function done(){if(bg.parentNode)bg.parentNode.removeChild(bg);}
-  bg.querySelector("[data-no]").onclick=done;
+  bg.querySelector("[data-no]").onclick=function(){done();if(onNo)onNo();};
   bg.querySelector("[data-yes]").onclick=function(){done();onYes();};
   bg.onclick=function(e){if(e.target===bg)done();};
 }
@@ -2194,10 +2359,12 @@ function sheetHead(title,sub){
     (sub?'<div class="sub">'+esc(sub)+'</div>':"")+'</div>'+
     '<button class="sheetx" id="sheetX" aria-label="Close">'+XICON+'</button></div>';
 }
+/* The + sheet: one row of tabs to add any kind of record. */
+var ENTRY=[["service","Service"],["other","Issue"]];
+function entryKeys(){return ENTRY.map(function(e){return e[0];});}
 function entryHead(active,sub){
-  return '<div class="atabs" id="atabs">'+
-      '<button class="atab'+(active==="service"?" on":"")+'" data-atab="service">Service</button>'+
-      '<button class="atab'+(active==="other"?" on":"")+'" data-atab="other">Other</button>'+
+  return '<div class="atabs" id="atabs">'+ENTRY.map(function(e){
+      return '<button class="atab'+(active===e[0]?" on":"")+'" data-atab="'+e[0]+'">'+e[1]+'</button>';}).join("")+
     '</div>'+
     (sub?'<div class="sub" style="margin-bottom:10px">'+esc(sub)+'</div>':"");
 }
@@ -2215,7 +2382,7 @@ function switchEntry(t){
   if(entryTimer){clearTimeout(entryTimer);entryTimer=null;sheet.style.transition="";}
   var h0=sheet.offsetHeight;
   sheet.style.height="";
-  swapDir=(t==="other")?"swl":"swr";
+  var ks=entryKeys(); swapDir=ks.indexOf(t)>ks.indexOf(state.addTab)?"swl":"swr";
   if(t==="service")openSvcGrid(); else openIssue(null,true);
   var h1=sheet.offsetHeight;
   if(!h0||!h1||Math.abs(h1-h0)<4)return;
@@ -2354,8 +2521,9 @@ sheet.addEventListener("touchmove",function(e){
 sheet.addEventListener("touchend",function(){
   var d=sdrag; sdrag=null;
   if(d&&d.lock==="x"){
-    if(d.dx<-44)switchEntry("other");
-    else if(d.dx>44)switchEntry("service");
+    var ks=entryKeys(), ix=ks.indexOf(state.addTab);
+    if(ix>=0&&d.dx<-44&&ix<ks.length-1)switchEntry(ks[ix+1]);
+    else if(ix>0&&d.dx>44)switchEntry(ks[ix-1]);
     return;
   }
   if(!d||d.lock!=="down")return;
@@ -2384,6 +2552,14 @@ function ivControl(k,it){
         '<option value="months"'+(unit==="months"?" selected":"")+'>months</option>'+
         '<option value="years"'+(unit==="years"?" selected":"")+'>years</option></select></div></div>';
 }
+/* iOS-style switch row. */
+function tgRow(id,label,icon,on){
+  return '<div class="tg-row"><span class="tg-ic">'+ic(icon,18,1)+'</span><span class="tg-l">'+esc(label)+'</span>'+
+    '<button class="tgl'+(on?" on":"")+'" id="'+id+'" role="switch" aria-checked="'+(on?"true":"false")+'" aria-label="'+esc(label)+'"></button></div>';
+}
+function tgOn(id){var b=document.getElementById(id);return !!(b&&b.classList.contains("on"));}
+function bindTg(id,fn){var b=document.getElementById(id); if(!b)return;
+  b.onclick=function(){var on=!b.classList.contains("on");b.classList.toggle("on",on);b.setAttribute("aria-checked",on?"true":"false");if(fn)fn(on);};}
 function readIv(k){
   var e=document.getElementById(k+"Mi"); if(!e)return null;
   var v=num(k+"Tv")||0,u=document.getElementById(k+"Tu").value;
@@ -2892,7 +3068,7 @@ function openOdo(){
   document.getElementById("s").onclick=function(){
     var m=num("fMi"); if(m==null||m<0){toast("Enter the current mileage");return;}
     merge(state.veh,{mileage:m,asOf:val("fAs")||today()});
-    save("vehicles/"+state.vid,state.veh); close(); render();
+    save("vehicles/"+state.vid,state.veh); close(); render(); showCheck("Odometer updated");
   };
 }
 
@@ -2949,24 +3125,17 @@ function openServiceIt(id){
   h+='<div class="fhd">Work</div>'+
      '<label>Parts used</label><input id="sPt" placeholder="'+
        esc(it.part||it.partNumber||"Part name or number")+'" value="'+esc(it.part||"")+'">'+
-     '<div class="grid2"><div><label>Parts cost</label><input id="sPc" type="number" inputmode="decimal" placeholder="0.00"'+
-       (it.price!=null&&it.price!==""?' value="'+Number(it.price).toFixed(2)+'"':"")+'></div>'+
-     '<div><label>Labor cost</label><input id="sLc" type="number" inputmode="decimal" placeholder="0.00"></div></div>'+
-     '<div class="totrow"><span>Total</span><b id="sTot">'+money(Number(it.price)||0)+'</b></div>'+
+     costFields("s",(it.price!=null&&it.price!=="")?Number(it.price):0,0)+
      '<label>Shop</label><input id="sSh" placeholder="Shop or dealership" value="'+esc(state.settings.shop||"")+'">'+
      '<label>Notes</label><textarea id="sNo"></textarea>'+
      '<div class="sheet-btns"><button class="btn btn-s" id="x">Cancel</button>'+
      '<button class="btn btn-p" id="s">Save service</button></div>';
   open(h);
 
-  function tot(){
-    var t=(num("sPc")||0)+(num("sLc")||0);
-    document.getElementById("sTot").textContent=money(t);
-    return t;
-  }
-  document.getElementById("sPc").oninput=tot;
-  document.getElementById("sLc").oninput=tot;
-  tot();
+  bindCost("s");
+  var sBtn=document.getElementById("s");
+  function sReady(){sBtn.disabled=val("sMi")===""||(!!it.measure&&!(num("sMA")>0&&num("sMB")>0));}
+  ["sMi","sMA","sMB"].forEach(function(k){var e=document.getElementById(k);if(e)e.addEventListener("input",sReady);}); sReady();
 
   document.getElementById("x").onclick=function(){close();setTimeout(function(){openDueItem(it.id);},240);};
   document.getElementById("s").onclick=function(){
@@ -3102,13 +3271,25 @@ function openHist(id){
       ". It comes out of your history and your spending totals."+
       (affected.length?(" "+affected.join(", ")+(affected.length>1?" roll":" rolls")+
         " back to the service before this one, so they may reappear in the Service Bay."):""),
-      "Delete",function(){
-        rollbackItems(r);
-        state.history=state.history.filter(function(x){return x.id!==r.id;});
-        del("history/"+r.id); close(); render();
-        toast(affected.length?"Deleted \u2014 clocks rolled back":"Record deleted");
-      });
+      "Delete",function(){close();delHistNow(r);});
   };
+}
+function histAffected(r){
+  return (r.itemIds||[]).map(function(i){var x=state.items.filter(function(y){return y.id===i;})[0];return x?x.component:null;}).filter(Boolean);
+}
+function delHistNow(r){
+  var affected=histAffected(r);
+  rollbackItems(r);
+  state.history=state.history.filter(function(x){return x.id!==r.id;});
+  del("history/"+r.id); render();
+  toast(affected.length?"Deleted \u2014 clocks rolled back":"Record deleted");
+}
+function askDelHist(r,no){
+  var affected=histAffected(r);
+  askConfirm("Delete this service record?",
+    fdate(r.date)+(Number(r.mileage)?" at "+nf(r.mileage)+" "+U():"")+". It comes out of your history and your spending totals."+
+    (affected.length?(" "+affected.join(", ")+(affected.length>1?" roll":" rolls")+" back to the service before this one, so they may reappear in the Service Bay."):""),
+    "Delete",function(){delHistNow(r);},no);
 }
 
 /* Every service record keeps its cost as parts plus labor; `cost` is the total, or "" when nothing was spent. */
@@ -3130,17 +3311,30 @@ function migrateCosts(){
   if(n)LS.flush();
   return n;
 }
-function costFields(p,pc,lc){
-  return '<div class="grid2"><div><label>Parts cost</label><input id="'+p+'Pc" type="number" inputmode="decimal" placeholder="0.00"'+
+/* Cost entry: one Total field, or Parts and labor that add up. The choice is remembered.
+   Parts/Labor inputs stay the source of truth: in Total mode the total goes into Parts. */
+function costFields(p,pc,lc,label){
+  var split=Number(lc)>0||(!Number(pc)&&state.settings.costMode==="split"), t=(Number(pc)||0)+(Number(lc)||0);
+  return '<div class="ql-lrow"><label>'+(label||"Cost")+'</label><div class="seg" id="'+p+'Cm"><button data-v="total"'+(split?"":' class="on"')+'>Total</button>'+
+      '<button data-v="split"'+(split?' class="on"':"")+'>Parts and labor</button></div></div>'+
+    '<div id="'+p+'TotW"'+(split?' style="display:none"':"")+'><input id="'+p+'Tc" type="number" inputmode="decimal" placeholder="0.00"'+(t?' value="'+t.toFixed(2)+'"':"")+'></div>'+
+    '<div id="'+p+'SpW"'+(split?"":' style="display:none"')+'><div class="grid2"><div><label>Parts cost</label><input id="'+p+'Pc" type="number" inputmode="decimal" placeholder="0.00"'+
       (Number(pc)?' value="'+Number(pc).toFixed(2)+'"':"")+'></div>'+
     '<div><label>Labor cost</label><input id="'+p+'Lc" type="number" inputmode="decimal" placeholder="0.00"'+
       (Number(lc)?' value="'+Number(lc).toFixed(2)+'"':"")+'></div></div>'+
-    '<div class="totrow"><span>Total</span><b id="'+p+'Tot">'+money((Number(pc)||0)+(Number(lc)||0))+'</b></div>';
+    '<div class="totrow"><span>Total</span><b id="'+p+'Tot">'+money(t)+'</b></div></div>';
 }
 function bindCost(p){
+  var P=document.getElementById(p+"Pc"), L=document.getElementById(p+"Lc"), T=document.getElementById(p+"Tc"), w=document.getElementById(p+"Cm");
   function tot(){document.getElementById(p+"Tot").textContent=money((num(p+"Pc")||0)+(num(p+"Lc")||0));}
-  document.getElementById(p+"Pc").oninput=tot;
-  document.getElementById(p+"Lc").oninput=tot;
+  P.addEventListener("input",tot); L.addEventListener("input",tot);
+  T.addEventListener("input",function(){P.value=T.value;L.value="";tot();});
+  w.querySelectorAll("button").forEach(function(b){b.onclick=function(){
+    var m=b.getAttribute("data-v"); w.querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x===b);});
+    if(m==="total"){var t=(num(p+"Pc")||0)+(num(p+"Lc")||0);T.value=t?t.toFixed(2):"";P.value=T.value;L.value="";}
+    document.getElementById(p+"TotW").style.display=m==="total"?"":"none";
+    document.getElementById(p+"SpW").style.display=m==="split"?"":"none";
+    state.settings.costMode=m; saveSettings(); tot();};});
   tot();
 }
 
@@ -3355,7 +3549,7 @@ function openIssue(id,tabbed){
     if(isNew)state.issues.push(r);
     save("issues/"+r.id,r); close();
     state.tab="due"; state.tabTouched=true; setTab(); render();
-    toast(isNew?"Issue added":"Issue saved");
+    showCheck(isNew?"Issue added":"Issue saved");
   };
 }
 
@@ -3377,7 +3571,7 @@ function openResolve(r){
     if(!note){toast("Write how it was resolved");return;}
     var dt=val("rDt")||today();
     merge(r,{status:"resolved",resolution:note,resolved:dt,resolvedMi:num("rMi")||0});
-    save("issues/"+r.id,r); close(); render(); toast("Closed: "+r.title);
+    save("issues/"+r.id,r); close(); render(); showCheck("Issue closed");
   };
 }
 
@@ -3504,7 +3698,7 @@ function commitService(o){
   if(mi>(Number(state.veh.mileage)||0)){merge(state.veh,{mileage:mi,asOf:dt});save("vehicles/"+state.vid,state.veh);}
   return {flagged:flagged,kept:kept,measured:!!(m.front||m.rear),rec:rec};
 }
-function afterService(res,stay){
+function afterService(res,stay,label){
   if(res.flagged.length){
     state.tab="due"; state.tabTouched=true; setTab(); render();
     toast(res.flagged.join(" and ")+" pads at or under 3mm \u2014 issue opened");
@@ -3515,7 +3709,7 @@ function afterService(res,stay){
   if(res.kept.length)toast("Logged \u2014 "+res.kept.map(function(x){return x.component;}).join(", ")+
     (res.kept.length>1?" have":" has")+" a newer service, so "+(res.kept.length>1?"their clocks":"its clock")+" stayed put");
   else if(res.measured)toast("Service and pad measurements logged");
-  else if(stay)toast("Saved");
+  else showCheck(label||(stay?"Saved":"Service saved"));
 }
 
 function openAdd(back){
@@ -3648,7 +3842,7 @@ document.querySelectorAll(".tab").forEach(function(b){
     gotoTab(k,n>i?-1:1);
   };});
 document.getElementById("btnOdo").onclick=function(){if(guard())openOdo();};
-document.getElementById("btnLog").onclick=function(){if(guard()){state.svcQ="";openSvcGrid();}};
+document.getElementById("btnLog").onclick=function(){if(guard())openAddMenu();};
 document.getElementById("btnSet").onclick=function(){if(guard())openSettings();};
 function guard(){if(state.ro){toast("This view is read-only");return false;}return true;}
 function merge(o,p){for(var k in p)o[k]=p[k];}
@@ -3884,10 +4078,17 @@ var TOUR=[
   {t:"due",el:".odo-card",h:"Odometer",p:"Your current mileage. Tap Update after a drive so due dates stay right."},
   {t:"due",el:"#vDet",h:"Vehicle details",p:"Make, model, engine and drive. Tap to change them."},
   {t:"due",el:".vt-grid",h:"Quick tiles",p:"Fuel, mods, documents and costs, one tap away."},
-  {t:"due",el:'.tab[data-t="due"]',h:"Service Bay",p:"What is due now or coming up. Tap an item to log it or see its dial."},
-  {t:"all",el:'.tab[data-t="all"]',h:"Ledger",p:"Every item you track, with the miles left on each dial."},
-  {t:"hist",el:'.tab[data-t="hist"]',h:"History",p:"Every service you have logged, with spending and a printable report."},
-  {t:"due",el:"#btnLog",h:"Log a service",p:"Tap + to record a service or report an issue."},
+  {t:"due",el:'.tab[data-t="due"]',h:"Service Bay",p:"What is due now or coming up. Tap an item to see its dial."},
+  {t:"due",el:"#btnLog",h:"Log a service",p:"Here is how to log one. Everything starts with +."},
+  {t:"due",go:function(){openAddMenu();},el:'[data-am="svc"]',h:"Pick Service",p:"The + menu adds services, mods, documents and fuel. Service is for work on the vehicle."},
+  {t:"due",go:function(){newVisit();openSvcGrid();},el:".sg-grid .sg-t",h:"Choose what was done",p:"Tap an item. Most due ones are first, and Search finds the rest."},
+  {t:"due",go:function(){var f=state.items[0];newVisit();if(f)VISIT.svc.push(f.id);openVisit();},el:"#vMi",up:1,h:"Mileage and date",p:"Check the odometer reading and the date of the visit."},
+  {t:"due",el:".vs-list",h:"One visit, many jobs",p:"Everything done on this visit is listed here. Tap x to take one off."},
+  {t:"due",el:".vs-adds",h:"Add more",p:"Add another service, or a mod done at the same time."},
+  {t:"due",el:"#vCm",up:1,h:"Cost",p:"Enter one total, or tap Parts and labor to split it."},
+  {t:"due",el:"#s",h:"Save",p:"Tap Save service. A check mark shows it worked, and the visit lands in History."},
+  {t:"all",go:function(){VISIT=null;close();},el:'.tab[data-t="all"]',h:"Ledger",p:"Every item you track, with the miles left on each dial."},
+  {t:"hist",el:'.tab[data-t="hist"]',h:"History",p:"Services and mods you have logged. Swipe a row left to delete it."},
   {t:"due",el:"#btnSet",h:"Settings",p:"Units, theme, colours and backups."},
   {t:"due",el:"#btnHome",h:"Your garage",p:"All your vehicles. Add your own from there to get started."}
 ];
@@ -3898,33 +4099,39 @@ function startTour(){
     '<div class="tr-ft"><span class="tr-n"></span><button class="tr-skip">Skip</button><button class="tr-next">Next</button></div></div>';
   document.body.appendChild(ov);
   var hole=ov.querySelector(".tr-hole"), tip=ov.querySelector(".tr-tip");
+  function target(){var s=TOUR[i], el=document.querySelector(s.el); if(el&&s.up)el=el.closest(".grid2,.ql-lrow")||el; return el;}
   function place(){
-    var s=TOUR[i], el=document.querySelector(s.el); if(!el)return;
+    var el=target(); if(!el)return;
     var r=el.getBoundingClientRect(), pad=6, vw=window.innerWidth, vh=window.innerHeight;
     hole.style.top=(r.top-pad)+"px"; hole.style.left=(r.left-pad)+"px";
     hole.style.width=(r.width+pad*2)+"px"; hole.style.height=(r.height+pad*2)+"px";
     var w=Math.min(320,vw-24); tip.style.width=w+"px";
     var th=tip.offsetHeight, top=r.bottom+pad+12;
     if(top+th>vh-12)top=r.top-pad-12-th;
+    if(top<12)top=Math.min(vh-th-12,Math.max(12,r.bottom+pad+12));
     tip.style.top=Math.max(12,top)+"px";
     tip.style.left=Math.max(12,Math.min(vw-w-12,r.left+r.width/2-w/2))+"px";
   }
   function show(){
-    var s=TOUR[i];
-    var moved=state.tab!==s.t;
-    if(moved){state.tab=s.t;setTab();render();}
-    var el=document.querySelector(s.el);
-    if(!el){return next();}
-    if(!el.closest(".fab")){var r=el.getBoundingClientRect();if(r.top<70||r.bottom>window.innerHeight-120)window.scrollTo(0,Math.max(0,window.scrollY+r.top-110));}
+    var s=TOUR[i], wait=0;
+    if(state.tab!==s.t){state.tab=s.t;setTab();render();wait=420;}
+    if(s.go){s.go();wait=460;}
     tip.querySelector("h4").textContent=s.h; tip.querySelector("p").textContent=s.p;
     tip.querySelector(".tr-n").textContent=(i+1)+" of "+TOUR.length;
     tip.querySelector(".tr-next").textContent=i===TOUR.length-1?"Done":"Next";
     tip.querySelector(".tr-skip").style.display=i===TOUR.length-1?"none":"";
-    requestAnimationFrame(place); if(moved)setTimeout(place,420);
+    function aim(){
+      var el=target(); if(!el){next();return;}
+      if(el.closest(".sheet"))el.scrollIntoView({block:"center"});
+      else if(!el.closest(".fab")){var r=el.getBoundingClientRect();if(r.top<70||r.bottom>window.innerHeight-120)window.scrollTo(0,Math.max(0,window.scrollY+r.top-110));}
+      place();
+    }
+    if(wait)setTimeout(aim,wait); else requestAnimationFrame(aim);
   }
   function next(){i++; if(i>=TOUR.length)return end(); show();}
   function end(){
     window.removeEventListener("resize",place); ov.remove();
+    if(sbg.classList.contains("on")){VISIT=null;close();}
     if(state.tab!=="due"){state.tab="due";setTab();render();} window.scrollTo(0,0);
   }
   tip.querySelector(".tr-next").onclick=next;
@@ -4551,30 +4758,186 @@ function openSvcGrid(dir){
     if(ORDER[ca.status]!==ORDER[cb.status])return ORDER[ca.status]-ORDER[cb.status];
     return (cb.pct-ca.pct)||String(a.component).localeCompare(String(b.component));});
   if(dir)swapDir=dir;
-  open(entryHead("service","")+
-    '<div class="sg-search"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>'+
+  open('<div class="ql-hd"><button class="fl-back ql-bk" id="qlBack" aria-label="Back">'+BACKICON+'</button><h3 style="margin-top:4px">Add a service</h3>'+
+    '<button class="sheetx ql-x" id="sheetX" aria-label="Close">'+XICON+'</button></div>'+
+    '<div class="sg-search" style="margin-top:14px"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>'+
       '<input id="sgQ" placeholder="Search" value="'+esc(q)+'" autocomplete="off"></div>'+
     '<div class="sg-grid" id="sgGrid"></div>');
-  bindEntry("service");
+  if(!VISIT)newVisit();
+  document.getElementById("qlBack").onclick=function(){sheetNav("pop",visitBack);};
   function draw(){
     var t=(document.getElementById("sgQ").value||"").trim().toLowerCase(); state.svcQ=t;
     var h=list.filter(function(it){return !t||String(it.component).toLowerCase().indexOf(t)>=0;}).map(function(it){
       var c=calc(it), cls=c.status==="overdue"?"st-o":(c.status==="soon"?"st-s":"");
+      if(VISIT.svc.indexOf(it.id)>=0)cls+=" sg-in";
       return '<button class="sg-t '+cls+'" style="--ic:'+icol(iconKey(it))+'" data-sg="'+esc(it.id)+'"><span class="sg-ic">'+itemIcon(it,28)+'</span>'+
         '<b>'+esc(it.component)+'</b><span class="sg-w">'+esc(c.why)+'</span></button>';
     }).join("");
-    if(!t)h+='<button class="sg-t sg-x" id="sgMany"><span class="sg-ic">'+ic(ICP.many,28)+'</span><b>Several at once</b><span class="sg-w">One visit, many items</span></button>'+
-      '<button class="sg-t sg-x" id="sgNew"><span class="sg-ic">'+ic(ICP.plus,28)+'</span><b>Custom</b><span class="sg-w">Your own item</span></button>';
+    if(!t)h+='<button class="sg-t sg-x" id="sgNew"><span class="sg-ic">'+ic(ICP.plus,28)+'</span><b>Custom</b><span class="sg-w">Your own item</span></button>';
     else if(!h)h='<button class="sg-t sg-x" id="sgNew"><span class="sg-ic">'+ic(ICP.plus,28)+'</span><b>Add “'+esc(t)+'”</b><span class="sg-w">Track it as a new item</span></button>';
     document.getElementById("sgGrid").innerHTML=h;
     sheet.querySelectorAll("[data-sg]").forEach(function(el){el.onclick=function(){
-      var id=el.getAttribute("data-sg"); sheetNav("push",function(){openQuickLog(id);});};});
-    var m=document.getElementById("sgMany"); if(m)m.onclick=function(){sheetNav("push",function(){openLog({back:true});});};
+      var id=el.getAttribute("data-sg"); if(VISIT.svc.indexOf(id)<0)VISIT.svc.push(id); sheetNav("push",openVisit);};});
     var n=document.getElementById("sgNew"); if(n)n.onclick=function(){var nm=document.getElementById("sgQ").value.trim();
       sheetNav("push",function(){openCustom(nm);});};
   }
   var inp=document.getElementById("sgQ"); inp.oninput=draw;
   draw();
+}
+
+/* Swipe a row left to show Delete, like iOS lists. Rows carry data-swd="kind:id". */
+var SWDEL='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13"/></svg>';
+var SWW=84, swd=null, swOpen=null, swEat=0;
+function swSet(el,x,anim){el.style.transition=anim?"transform .26s cubic-bezier(.32,.72,0,1)":"none";el.style.transform=x?"translateX("+x+"px)":"";}
+function swClose(){if(swOpen){swSet(swOpen,0,true);swOpen.classList.remove("sw-open");swOpen=null;}}
+document.addEventListener("touchstart",function(e){
+  var t=e.touches&&e.touches[0], r=e.target.closest&&e.target.closest("[data-swd]");
+  if(swOpen&&r!==swOpen&&!(e.target.closest&&e.target.closest(".sw-del"))){swClose();swEat=r?Date.now():0;}
+  swd=null; if(!r||!t)return;
+  swd={el:r,x:t.clientX,y:t.clientY,lock:null,base:r===swOpen?-SWW:0,dx:0};
+},{passive:true,capture:true});
+document.addEventListener("touchmove",function(e){
+  if(!swd)return; var t=e.touches[0]; if(!t)return;
+  var dx=t.clientX-swd.x, dy=t.clientY-swd.y;
+  if(swd.lock===null){if(Math.abs(dx)>8||Math.abs(dy)>8)swd.lock=Math.abs(dx)>Math.abs(dy)?"x":"y";}
+  if(swd.lock==="y"){swd=null;return;}
+  if(swd.lock!=="x")return;
+  if(e.cancelable)e.preventDefault(); e.stopPropagation();
+  var x=swd.base+dx; if(x>0)x=0; if(x<-SWW)x=-SWW+(x+SWW)*0.3;
+  swd.dx=dx; swSet(swd.el,x,false);
+},{passive:false,capture:true});
+document.addEventListener("touchend",function(e){
+  if(!swd)return; var d=swd; swd=null;
+  if(d.lock!=="x")return;
+  e.stopPropagation(); swEat=Date.now();
+  var open=d.base+d.dx<-SWW/2;
+  if(swOpen&&swOpen!==d.el)swClose();
+  swSet(d.el,open?-SWW:0,true); d.el.classList.toggle("sw-open",open); swOpen=open?d.el:null;
+},{capture:true});
+document.addEventListener("click",function(e){
+  var b=e.target.closest&&e.target.closest(".sw-del");
+  if(b){e.preventDefault();e.stopPropagation();var row=b.parentNode.querySelector("[data-swd]");if(row)swDelete(row);return;}
+  if(swEat&&Date.now()-swEat<500){swEat=0;e.preventDefault();e.stopPropagation();return;} swEat=0;
+  if(swOpen){var r=e.target.closest&&e.target.closest("[data-swd]");if(r===swOpen){e.preventDefault();e.stopPropagation();swClose();}}
+},true);
+function swDelete(row){
+  var k=row.getAttribute("data-swd").split(":"), kind=k[0], id=k[1], wrap=row.parentNode;
+  swOpen=null;
+  if(kind==="hist"){
+    var r=state.history.filter(function(x){return x.id===id;})[0]; if(!r)return;
+    askDelHist(r,function(){swSet(row,0,true);row.classList.remove("sw-open");});
+    return;
+  }
+  if(!guard())return;
+  var map={mod:["mods","mods","Mod deleted",openMods],fuel:["fuel","fuel","Fill-up deleted",openFuel],doc:["docs","docs","Document deleted",openDocs]}[kind];
+  if(!map)return;
+  del(map[0]+"/"+id); state[map[1]]=(state[map[1]]||[]).filter(function(x){return x.id!==id;});
+  wrap.style.height=wrap.offsetHeight+"px"; void wrap.offsetWidth; wrap.classList.add("sw-gone");
+  var inSheet=sheet.contains(row);
+  setTimeout(function(){var y=sheet.scrollTop;render();if(inSheet){map[3]();sheet.scrollTop=y;}},260);
+  toast(map[2]);
+}
+/* The + button: four cards. Service and Mod build one visit that can hold
+   several services and mods, saved together with one tap. */
+var VISIT=null;
+function newVisit(){
+  var shop=state.settings.shop||"";
+  VISIT={mi:Number(state.veh.mileage)||"",dt:today(),by:shop?"shop":"me",shop:shop,svc:[],mods:[],meas:{},pc:"",lc:"",notes:""};
+}
+function visitCount(){return VISIT?VISIT.svc.length+VISIT.mods.length:0;}
+function visitBack(){if(visitCount())openVisit();else openAddMenu();}
+function openAddMenu(dir){
+  VISIT=null; state.svcQ="";
+  if(dir)swapDir=dir;
+  var cards=[["svc","Service","Oil, brakes, tires and more",ICP.wrench,"#ef5350"],
+    ["mod","Mod","Upgrades and parts",ICP.exhaust,"#a78bfa"],
+    ["doc","Document","Insurance, registration",ICP.doc,"#60a5fa"],
+    ["fuel","Fuel","Log a fill-up",ICP.pump,"#f2a93b"]];
+  open('<div class="ql-hd"><h3 style="margin-top:4px">Add</h3>'+
+      '<button class="sheetx ql-x" id="sheetX" aria-label="Close">'+XICON+'</button></div>'+
+    '<div class="am-grid">'+cards.map(function(c){
+      return '<button class="am-c" data-am="'+c[0]+'" style="--ic:'+c[4]+'"><span class="am-ic">'+ic(c[3],30)+'</span>'+
+        '<b>'+c[1]+'</b><span>'+c[2]+'</span></button>';}).join("")+'</div>'+
+    '<button class="am-iss" id="amIss">'+ic('<path d="M12 4 2.8 19.5h18.4z"/><path d="M12 10v4.5"/><path d="M12 17.3v.2"/>',16,1)+'Report an issue</button>');
+  sheet.querySelectorAll("[data-am]").forEach(function(el){el.onclick=function(){
+    var k=el.getAttribute("data-am");
+    if(k==="svc"){newVisit();sheetNav("push",function(){openSvcGrid();});}
+    else if(k==="mod"){newVisit();sheetNav("push",function(){openModGrid(true);});}
+    else if(k==="doc")sheetNav("push",function(){openDocGrid(true);});
+    else sheetNav("push",function(){openFill(null,true);});};});
+  document.getElementById("amIss").onclick=function(){sheetNav("push",function(){openIssue(null);});};
+}
+function syncVisit(){
+  if(!VISIT||!document.getElementById("vMi"))return;
+  VISIT.mi=num("vMi")||""; VISIT.dt=val("vDt")||today(); VISIT.shop=val("vSh"); VISIT.notes=val("vNo");
+  if(document.getElementById("vPc")){VISIT.pc=num("vPc")||"";VISIT.lc=num("vLc")||"";}
+  VISIT.mods.forEach(function(m,i){m.title=val("vmT"+i);m.cost=num("vmC"+i)||"";});
+  VISIT.svc.forEach(function(id,i){if(document.getElementById("vMa"+i))VISIT.meas[id]={a:num("vMa"+i),b:num("vMb"+i)};});
+}
+function openVisit(){
+  if(!VISIT)newVisit();
+  var v=VISIT, n=visitCount();
+  var svcRows=v.svc.map(function(id,i){var it=itemById(id); if(!it)return "";
+    return '<div class="vs-row" style="--ic:'+icol(iconKey(it))+'"><span class="vs-ic">'+itemIcon(it,22)+'</span><b>'+esc(it.component)+'</b>'+
+      '<button class="vs-x" data-vx="s'+i+'" aria-label="Remove">'+XICON+'</button>'+
+      (it.measure?(function(){var m=v.meas[id]||{}, r=it.measure==="rear";
+        return '<div class="vs-m"><span>Pad thickness (mm)</span><div class="vs-f vs-mf"><input id="vMa'+i+'" type="number" inputmode="decimal" placeholder="'+(r?"Left rear":"Left front")+'" value="'+esc(m.a!=null?m.a:"")+'">'+
+          '<input id="vMb'+i+'" type="number" inputmode="decimal" placeholder="'+(r?"Right rear":"Right front")+'" value="'+esc(m.b!=null?m.b:"")+'"></div></div>';})():"")+
+      '</div>';}).join("");
+  var modRows=v.mods.map(function(m,i){
+    return '<div class="vs-row vs-mod" style="--ic:#a78bfa"><span class="vs-ic">'+ic(modIcon(m.type),22)+'</span><b>'+esc(m.type)+'</b>'+
+      '<button class="vs-x" data-vx="m'+i+'" aria-label="Remove">'+XICON+'</button>'+
+      '<div class="vs-f"><input id="vmT'+i+'" placeholder="What was done" value="'+esc(m.title)+'">'+
+      '<input id="vmC'+i+'" type="number" inputmode="decimal" placeholder="Cost" value="'+(amt(m.cost)?amt(m.cost).toFixed(2):"")+'"></div></div>';}).join("");
+  open('<div class="ql-hd"><button class="fl-back ql-bk" id="qlBack" aria-label="Back">'+BACKICON+'</button><h3 style="margin-top:4px">New service</h3>'+
+      '<button class="sheetx ql-x" id="sheetX" aria-label="Close">'+XICON+'</button></div>'+
+    '<div class="grid2"><div><label>Odometer</label><input id="vMi" type="number" inputmode="numeric" value="'+esc(v.mi)+'"></div>'+
+      '<div><label>Date</label><input id="vDt" type="date" value="'+esc(v.dt)+'"></div></div>'+
+    '<label>Done by</label><div class="ql-seg" id="vBy"><button data-v="me"'+(v.by==="me"?' class="on"':"")+'>Myself</button><button data-v="shop"'+(v.by==="shop"?' class="on"':"")+'>A shop</button></div>'+
+    '<div id="vShop"'+(v.by==="shop"?"":' style="display:none"')+'><input id="vSh" placeholder="Shop or dealership" value="'+esc(v.shop)+'" style="margin-top:10px"></div>'+
+    '<label>In this visit'+(n?' <span class="vs-n">'+n+'</span>':"")+'</label>'+
+    (n?'<div class="vs-list">'+svcRows+modRows+'</div>':'<div class="vs-empty">Add the services and mods done on this visit.</div>')+
+    '<div class="vs-adds"><button class="vs-add" id="vAddS">'+ic(ICP.plus,16,1)+'Service</button><button class="vs-add vs-addm" id="vAddM">'+ic(ICP.plus,16,1)+'Mod</button></div>'+
+    (v.svc.length?costFields("v",v.pc,v.lc,"Service cost"):"")+
+    '<label>Notes</label><textarea id="vNo" placeholder="Notes">'+esc(v.notes)+'</textarea>'+
+    '<div class="sheet-btns"><button class="btn btn-p" id="s"'+(n?"":" disabled")+'>Save service'+(n>1?" ("+n+")":"")+'</button></div>');
+  if(v.svc.length)bindCost("v");
+  var w=document.getElementById("vBy");
+  w.querySelectorAll("button").forEach(function(b){b.onclick=function(){
+    w.querySelectorAll("button").forEach(function(x){x.classList.remove("on");}); b.classList.add("on");
+    v.by=b.getAttribute("data-v"); document.getElementById("vShop").style.display=v.by==="shop"?"":"none";};});
+  document.getElementById("qlBack").onclick=function(){syncVisit();sheetNav("pop",function(){openAddMenu();});};
+  document.getElementById("vAddS").onclick=function(){syncVisit();sheetNav("push",function(){openSvcGrid();});};
+  document.getElementById("vAddM").onclick=function(){syncVisit();sheetNav("push",function(){openModGrid(true);});};
+  sheet.querySelectorAll("[data-vx]").forEach(function(b){b.onclick=function(){
+    syncVisit(); var k=b.getAttribute("data-vx"), i=+k.slice(1);
+    if(k[0]==="s")v.svc.splice(i,1); else v.mods.splice(i,1);
+    var y=sheet.scrollTop; openVisit(); sheet.scrollTop=y;};});
+  var sb=document.getElementById("s"), mi=document.getElementById("vMi");
+  var mins=[].slice.call(sheet.querySelectorAll(".vs-mf input"));
+  function ready(){sb.disabled=!(n&&String(mi.value).trim()!==""&&mins.every(function(x){return Number(x.value)>0;}));}
+  mi.oninput=ready; mins.forEach(function(x){x.oninput=ready;}); ready();
+  sb.onclick=function(){if(guard())saveVisit();};
+}
+function saveVisit(){
+  syncVisit();
+  var v=VISIT; if(!visitCount())return;
+  var mi=Number(v.mi)||0, dt=v.dt||today(), shop=v.by==="shop"?v.shop:"", res=null, meas={};
+  for(var q=0;q<v.svc.length;q++){var it=itemById(v.svc[q]); if(!it||!it.measure)continue;
+    var m=v.meas[it.id]||{};
+    if(m.a==null||m.b==null||m.a<=0||m.b<=0){toast("Enter both "+it.measure+" pad measurements");var f=document.getElementById("vMa"+q);if(f)f.focus();return;}
+    if(it.measure==="front"){meas.lf=m.a;meas.rf=m.b;}else{meas.lr=m.a;meas.rr=m.b;}}
+  if(v.svc.length)res=commitService({ids:v.svc.slice(),dt:dt,mi:mi,shop:shop,notes:v.notes,pc:v.pc,lc:v.lc,meas:meas});
+  v.mods.forEach(function(m){
+    var r={id:uid(),type:m.type,title:m.title,date:dt,mileage:mi||"",brand:"",cost:m.cost||"",notes:v.svc.length?"":v.notes};
+    save("mods/"+r.id,r); state.mods=(state.mods||[]).concat([r]);});
+  if(v.mods.length)bumpOdo(mi,dt);
+  var parts=[];
+  if(v.svc.length)parts.push(v.svc.length+(v.svc.length===1?" service":" services"));
+  if(v.mods.length)parts.push(v.mods.length+(v.mods.length===1?" mod":" mods"));
+  VISIT=null; close();
+  if(res){afterService(res,false,"Saved "+parts.join(" and "));}
+  else{state.tab="hist"; setTab(); render(); showCheck("Saved "+parts.join(" and "));}
 }
 function openQuickLog(id,carry){
   var it=itemById(id); if(!it)return;
@@ -4590,7 +4953,8 @@ function openQuickLog(id,carry){
     '<label>Done by</label><div class="ql-seg" id="qlBy"><button data-v="me"'+(by==="me"?' class="on"':"")+'>Myself</button><button data-v="shop"'+(by==="shop"?' class="on"':"")+'>A shop</button></div>'+
     '<div id="qlShop"'+(by==="shop"?"":' style="display:none"')+'><input id="lSh" placeholder="Shop or dealership" value="'+esc(carry.sh!=null?carry.sh:shop)+'" style="margin-top:10px"></div>'+
     costFields("l")+
-    '<label>Remind me every</label>'+ivControl("q",it)+
+    tgRow("qRem","Remind me",ICP.bell||ICP.clock||ICP.rotate,!!(Number(it.intervalMi)||Number(it.intervalMonths)))+
+    '<div id="qIvW" class="tg-body"'+((Number(it.intervalMi)||Number(it.intervalMonths))?"":' hidden')+'><div class="tg-cap">Every</div>'+ivControl("q",it)+'<div class="tg-cap">whichever comes first</div></div>'+
     (it.measure?'<label>Brake pad thickness (mm)</label><div class="grid2">'+
       '<div><input id="m1" type="number" inputmode="decimal" placeholder="'+(it.measure==="rear"?"Left rear":"Left front")+'"></div>'+
       '<div><input id="m2" type="number" inputmode="decimal" placeholder="'+(it.measure==="rear"?"Right rear":"Right front")+'"></div></div>':"")+
@@ -4603,6 +4967,7 @@ function openQuickLog(id,carry){
     w.querySelectorAll("button").forEach(function(x){x.classList.remove("on");});b.classList.add("on");fn(b.getAttribute("data-v"));};});}
   seg("qlBy",function(v){by=v;document.getElementById("qlShop").style.display=v==="shop"?"":"none";});
   bindCost("l");
+  bindTg("qRem",function(on){document.getElementById("qIvW").hidden=!on;});
   document.getElementById("qlMore").onclick=function(){var b=document.getElementById("qlMoreB"),o=b.style.display==="none";
     b.style.display=o?"":"none";this.classList.toggle("open",o);if(o)growAll();};
   document.getElementById("qlBack").onclick=function(){sheetNav("pop",function(){openSvcGrid();});};
@@ -4615,7 +4980,7 @@ function openQuickLog(id,carry){
       if(a==null||b==null||a<=0||b<=0){toast("Enter both pad measurements");return;}
       if(it.measure==="front"){meas.lf=a;meas.rf=b;}else{meas.lr=a;meas.rr=b;}
     }
-    var iv=readIv("q"); if(iv){merge(it,iv);save("items/"+it.id,it);}
+    var iv=tgOn("qRem")?readIv("q"):{intervalMi:0,intervalMonths:0}; if(iv){merge(it,iv);save("items/"+it.id,it);}
     var pc=num("lPc"),lc=num("lLc");
     var res=commitService({ids:[it.id],dt:dt,mi:mi,shop:by==="shop"?val("lSh"):"Myself",parts:val("lPt"),notes:val("lNo"),pc:pc,lc:lc,meas:meas});
     if(next&&!res.flagged.length){
@@ -4640,7 +5005,7 @@ function openCustom(name){
     '<label>Group</label><select id="aMd"><option>ENGINE</option><option>BRAKES</option><option>DRIVETRAIN</option>'+
     '<option>SUSPENSION</option><option selected>MISCELLANEOUS</option></select>'+
     '<label>Remind me every</label>'+ivControl("a",{})+
-    '<div class="sheet-btns"><button class="btn btn-s" id="x">Back</button><button class="btn btn-p" id="s">Add and log it</button></div>');
+    '<div class="sheet-btns"><button class="btn btn-s" id="x">Back</button><button class="btn btn-p" id="s">Add</button></div>');
   sheet.classList.add("entry");
   sheet.querySelectorAll("[data-ic]").forEach(function(b){b.onclick=function(){
     sheet.querySelectorAll("[data-ic]").forEach(function(x){x.classList.remove("on");});b.classList.add("on");
@@ -4652,7 +5017,7 @@ function openCustom(name){
     var it={id:uid(),component:n,module:val("aMd")||"MISCELLANEOUS",icon:pick,intervalMi:0,intervalMonths:0,lastMi:0,lastDate:"",sort:900};
     merge(it,readIv("a")||{});
     state.items.push(it); save("items/"+it.id,it); render();
-    sheetNav("push",function(){openQuickLog(it.id);});
+    if(!VISIT)newVisit(); VISIT.svc.push(it.id); sheetNav("push",openVisit);
   };
 }
 
@@ -4750,7 +5115,8 @@ function renewalsBlock(){
         '<div class="item-sub">'+esc([d.provider,d.expires?"Renews "+fdate(d.expires):""].filter(Boolean).join("  ·  "))+'</div></div>';
     }).join("")+'</div>';
 }
-function listRow(icon,title,sub,right,attr){
+function listRow(icon,title,sub,right,attr,swd){
+  if(swd)return '<div class="sw-wrap"><button class="sw-del" tabindex="-1">'+SWDEL+'Delete</button>'+listRow(icon,title,sub,right,attr+' data-swd="'+swd+'"')+'</div>';
   return '<button class="lrow2" '+attr+'><span class="lr-ic" style="--ic:'+icolOf(icon)+'">'+ic(icon,21)+'</span><span class="lr-b"><b>'+esc(title)+'</b><span>'+sub+'</span></span>'+
     (right?'<span class="lr-r">'+right+'</span>':"")+'</button>';
 }
@@ -4764,21 +5130,25 @@ function openMods(dir){
   open(sheetHead("Mods","")+
     (list.length?statRow([[list.length,"mods"],[money(tot),"spent",1]]):"")+
     '<div class="lr-list">'+(list.length?list.map(function(m){
-      return listRow(modIcon(m.type),m.title||m.type,esc([fdate(m.date),m.brand].filter(Boolean).join("  ·  ")),amt(m.cost)?money(m.cost):"",'data-mod="'+esc(m.id)+'"');
+      return listRow(modIcon(m.type),m.title||m.type,esc([fdate(m.date),m.brand].filter(Boolean).join("  ·  ")),amt(m.cost)?money(m.cost):"",'data-mod="'+esc(m.id)+'"',"mod:"+esc(m.id));
     }).join(""):emptyArt(ICP.exhaust,"No mods yet","Wheels, tunes, lifts and the rest, with what each cost."))+'</div>'+
     '<div class="sheet-btns"><button class="btn btn-p" id="s">Add a mod</button></div>');
   sheet.querySelectorAll("[data-mod]").forEach(function(el){el.onclick=function(){
     var id=el.getAttribute("data-mod"); sheetNav("push",function(){openModLog(null,id);});};});
   document.getElementById("s").onclick=function(){if(guard())sheetNav("push",openModGrid);};
 }
-function openModGrid(){
+var MODTAB=false, DOCTAB=false;
+function openModGrid(visit){
+  MODTAB=!!visit;
   open('<div class="ql-hd"><button class="fl-back ql-bk" id="qlBack" aria-label="Back">'+BACKICON+'</button><h3 style="margin-top:4px">Add a mod</h3>'+
     '<button class="sheetx ql-x" id="sheetX" aria-label="Close">'+XICON+'</button></div>'+
     '<div class="sg-grid" style="margin-top:14px">'+MOD_TYPES.map(function(t){
       return '<button class="sg-t" style="--ic:'+icol(t[1])+'" data-mt="'+esc(t[0])+'"><span class="sg-ic">'+ic(ICP[t[1]],28)+'</span><b>'+esc(t[0])+'</b></button>';}).join("")+'</div>');
-  document.getElementById("qlBack").onclick=function(){sheetNav("pop",function(){openMods();});};
+  document.getElementById("qlBack").onclick=function(){sheetNav("pop",function(){if(visit)visitBack();else openMods();});};
   sheet.querySelectorAll("[data-mt]").forEach(function(el){el.onclick=function(){
-    var t=el.getAttribute("data-mt"); sheetNav("push",function(){openModLog(t,null);});};});
+    var t=el.getAttribute("data-mt");
+    if(visit){VISIT.mods.push({type:t,title:"",cost:""});sheetNav("push",openVisit);return;}
+    sheetNav("push",function(){openModLog(t,null);});};});
 }
 function openModLog(type,id){
   var m=id?(state.mods||[]).filter(function(x){return x.id===id;})[0]:null;
@@ -4804,7 +5174,7 @@ function openModLog(type,id){
     save("mods/"+r.id,r);
     state.mods=(state.mods||[]).filter(function(x){return x.id!==r.id;}).concat([r]);
     bumpOdo(r.mileage,r.date);
-    render(); toast("Mod saved"); sheetNav("pop",function(){openMods();});
+    render(); showCheck("Mod saved"); sheetNav("pop",function(){openMods();});
   };
 }
 function bumpOdo(mi,dt){
@@ -4818,19 +5188,20 @@ function openDocs(){
   open(sheetHead("Documents","")+
     '<div class="lr-list">'+(list.length?list.map(function(d){var l=docLeft(d);
       return listRow(docIcon(d.type),d.title||d.type,esc([d.provider,d.expires?"Renews "+fdate(d.expires):""].filter(Boolean).join("  ·  "))||esc(d.type),
-        '<span class="item-badge '+l.cls+'">'+esc(l.txt)+'</span>','data-doc="'+esc(d.id)+'"');
+        '<span class="item-badge '+l.cls+'">'+esc(l.txt)+'</span>','data-doc="'+esc(d.id)+'"',"doc:"+esc(d.id));
     }).join(""):emptyArt(ICP.shield,"No documents yet","Add insurance or registration to get a heads-up before they run out."))+'</div>'+
     '<div class="sheet-btns"><button class="btn btn-p" id="s">Add a document</button></div>');
   sheet.querySelectorAll("[data-doc]").forEach(function(el){el.onclick=function(){
     var id=el.getAttribute("data-doc"); sheetNav("push",function(){openDoc(null,id);});};});
   document.getElementById("s").onclick=function(){if(guard())sheetNav("push",openDocGrid);};
 }
-function openDocGrid(){
+function openDocGrid(fromAdd){
+  DOCTAB=!!fromAdd;
   open('<div class="ql-hd"><button class="fl-back ql-bk" id="qlBack" aria-label="Back">'+BACKICON+'</button><h3 style="margin-top:4px">Add a document</h3>'+
     '<button class="sheetx ql-x" id="sheetX" aria-label="Close">'+XICON+'</button></div>'+
     '<div class="sg-grid" style="margin-top:14px">'+DOC_TYPES.map(function(t){
       return '<button class="sg-t" data-dt="'+esc(t[0])+'"><span class="sg-ic">'+ic(ICP[t[1]],28)+'</span><b>'+esc(t[0])+'</b></button>';}).join("")+'</div>');
-  document.getElementById("qlBack").onclick=function(){sheetNav("pop",function(){openDocs();});};
+  document.getElementById("qlBack").onclick=function(){sheetNav("pop",function(){if(fromAdd)openAddMenu();else openDocs();});};
   sheet.querySelectorAll("[data-dt]").forEach(function(el){el.onclick=function(){
     var t=el.getAttribute("data-dt"); sheetNav("push",function(){openDoc(t,null);});};});
 }
@@ -4854,7 +5225,7 @@ function openDoc(type,id,renew){
     '<label>Notes</label><textarea id="dNo" placeholder="Notes">'+esc(d.notes)+'</textarea>'+
     (id?'<button class="btn btn-s wide" id="dRen" style="margin-top:16px">Renewed — start the next period</button>'+delRow("Delete this document"):"")+
     '<div class="sheet-btns"><button class="btn btn-p" id="s">Save</button></div>');
-  document.getElementById("qlBack").onclick=function(){sheetNav("pop",function(){if(id||renew)openDocs();else openDocGrid();});};
+  document.getElementById("qlBack").onclick=function(){sheetNav("pop",function(){if(id||renew)openDocs();else openDocGrid(DOCTAB);});};
   if(id){
     document.getElementById("dRen").onclick=function(){sheetNav("push",function(){openDoc(null,id,true);});};
     document.getElementById("trashBtn").onclick=function(){askConfirm("Delete this document?","It comes off the list and out of your costs.","Delete",function(){
@@ -4866,7 +5237,7 @@ function openDoc(type,id,renew){
       cost:num("dCo")||"",notes:val("dNo")};
     save("docs/"+r.id,r);
     state.docs=(state.docs||[]).filter(function(x){return x.id!==r.id;}).concat([r]);
-    render(); toast("Saved"); sheetNav("pop",function(){openDocs();});
+    render(); showCheck("Document saved"); sheetNav("pop",function(){openDocs();});
   };
 }
 
@@ -4880,7 +5251,7 @@ function openFuel(){
     '<div class="lr-list">'+(list.length?list.map(function(f){
       var e=fs.per[f.id];
       return listRow(ICP.pump,fdate(f.date),esc([Number(f.mileage)?nf(f.mileage)+" "+U():"",amt(f.qty)?(Math.round(amt(f.qty)*100)/100)+" "+VOL():"",f.full===false?"partial":""].filter(Boolean).join("  ·  ")),
-        (amt(f.cost)?money(f.cost):"")+(e!=null?'<small>'+ecoTxt(e)+' '+ECO()+'</small>':""),'data-fuel="'+esc(f.id)+'"');
+        (amt(f.cost)?money(f.cost):"")+(e!=null?'<small>'+ecoTxt(e)+' '+ECO()+'</small>':""),'data-fuel="'+esc(f.id)+'"',"fuel:"+esc(f.id));
     }).join(""):emptyArt(ICP.pump,"No fill-ups yet","Log full tanks to see your real fuel economy."))+'</div>'+
     '<div class="sheet-btns"><button class="btn btn-p" id="s">Log a fill-up</button></div>');
   sheet.querySelectorAll("[data-fuel]").forEach(function(el){el.onclick=function(){
@@ -4893,9 +5264,10 @@ function fuelChart(list,fs){
   return '<h2 class="sec cs-h">'+esc(ECO()==="mpg"?"Miles per gallon":ECO())+'</h2>'+
     sparkline(pts.map(function(f){return fs.per[f.id];}),pts.map(function(f){return fdate(f.date);}));
 }
-function openFill(id){
+function openFill(id,fromAdd){
   var f=id?(state.fuel||[]).filter(function(x){return x.id===id;})[0]:null;
   f=f||{date:today(),mileage:"",qty:"",cost:"",full:true,notes:""};
+  fromAdd=fromAdd&&!id;
   open('<div class="ql-hd"><button class="fl-back ql-bk" id="qlBack" aria-label="Back">'+BACKICON+'</button>'+
       '<span class="ql-ic">'+ic(ICP.pump,34)+'</span><h3>'+(id?"Fill-up":"Log a fill-up")+'</h3>'+
       '<button class="sheetx ql-x" id="sheetX" aria-label="Close">'+XICON+'</button></div>'+
@@ -4903,23 +5275,22 @@ function openFill(id){
       '<div><label>Date</label><input id="fuDt" type="date" value="'+esc(f.date||"")+'"></div></div>'+
     '<div class="grid2"><div><label>Fuel</label><div class="ivf"><input id="fuQt" type="number" inputmode="decimal" placeholder="0" value="'+esc(f.qty||"")+'"><span class="iu">'+VOL()+'</span></div></div>'+
       '<div><label>Total cost</label><input id="fuCo" type="number" inputmode="decimal" placeholder="0.00" value="'+(amt(f.cost)?amt(f.cost).toFixed(2):"")+'"></div></div>'+
-    '<label>Tank</label><div class="ql-seg" id="fuFull"><button data-v="1"'+(f.full!==false?' class="on"':"")+'>Filled up</button><button data-v="0"'+(f.full===false?' class="on"':"")+'>Partial</button></div>'+
+    tgRow("fuFull","Filled the tank",ICP.pump,f.full!==false)+
     '<label>Notes</label><input id="fuNo" placeholder="Station" value="'+esc(f.notes)+'">'+
     (id?delRow("Delete this fill-up"):"")+
     '<div class="sheet-btns"><button class="btn btn-p" id="s">Save</button></div>');
-  var full=f.full!==false, w=document.getElementById("fuFull");
-  w.querySelectorAll("button").forEach(function(b){b.onclick=function(){w.querySelectorAll("button").forEach(function(x){x.classList.remove("on");});b.classList.add("on");full=b.getAttribute("data-v")==="1";};});
-  document.getElementById("qlBack").onclick=function(){sheetNav("pop",function(){openFuel();});};
+  bindTg("fuFull");
+  document.getElementById("qlBack").onclick=function(){sheetNav("pop",function(){if(fromAdd)openAddMenu();else openFuel();});};
   if(id)document.getElementById("trashBtn").onclick=function(){askConfirm("Delete this fill-up?","It comes out of your fuel economy and costs.","Delete",function(){
     del("fuel/"+id); state.fuel=state.fuel.filter(function(x){return x.id!==id;}); render(); sheetNav("pop",function(){openFuel();});});};
   document.getElementById("s").onclick=function(){
     if(!guard())return;
     var mi=num("fuMi"); if(mi==null){toast("Enter the odometer reading");return;}
-    var r={id:id||uid(),date:val("fuDt")||today(),mileage:mi,qty:num("fuQt")||"",cost:num("fuCo")||"",full:full,notes:val("fuNo")};
+    var r={id:id||uid(),date:val("fuDt")||today(),mileage:mi,qty:num("fuQt")||"",cost:num("fuCo")||"",full:tgOn("fuFull"),notes:val("fuNo")};
     save("fuel/"+r.id,r);
     state.fuel=(state.fuel||[]).filter(function(x){return x.id!==r.id;}).concat([r]);
     bumpOdo(r.mileage,r.date);
-    render(); toast("Fill-up saved"); sheetNav("pop",function(){openFuel();});
+    render(); showCheck("Fill-up saved"); sheetNav("pop",function(){openFuel();});
   };
 }
 
@@ -4979,13 +5350,14 @@ function openCosts(yr){
 }
 
 /* What's new: shown once to people who already had vehicles, and from Settings. */
-var NEW_VER="0.19";
+var NEW_VER="0.23";
 function openWhatsNew(){
   state.settings.seenNew=NEW_VER; saveSettings();
   var inV=!!state.vid&&!document.body.classList.contains("garaged"), canV=inV||state.vehicles.length>0;
   var rows=[
     ["look","oil","A new look","Tap any item to see its life left on a gauge. Fuel and cost charts too",inV],
-    ["svc","wrench","Log a service","Tap the red + on the Service Bay tab: pick from an icon grid, then Save or Save and next",inV],
+    ["svc","wrench","One + for everything","Services, mods, documents and fuel. One visit can hold several jobs and mods",inV],
+    ["report","doc","Professional report","A Pit Lane service history report to print or save as PDF",inV],
     ["mods","exhaust","Mods","Tiles under the odometer: mods, fuel, docs and costs",inV],
     ["fuel","pump","Fuel log","Fill-ups with real fuel economy",inV],
     ["docs","doc","Documents and renewals","Insurance and registration with days left",inV],
@@ -5008,7 +5380,8 @@ function openWhatsNew(){
       var vid=state.vehicles.some(function(v){return v.id===state.vid;})?state.vid:state.vehicles[0].id; pickVehicle(vid);
     }
     if(k==="look"){var f=state.items.filter(function(it){return calc(it).next!=null||dueDateOf(it);})[0];if(f){sheetNav("push",function(){openDueItem(f.id);});}else close();}
-    else if(k==="svc"){state.svcQ="";state.tab="due";setTab();render();openSvcGrid("swl");}
+    else if(k==="svc"){state.tab="due";setTab();render();openAddMenu("swl");}
+    else if(k==="report"){close();state.tab="hist";setTab();render();if(state.history.length)openReport();}
     else if(k==="mods")openMods(); else if(k==="fuel")openFuel(); else if(k==="docs")openDocs(); else if(k==="cost")openCosts();
     else if(k==="add"){close();startSetup();}
     else if(k==="tour"){close();openIntro(0);}

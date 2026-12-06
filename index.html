@@ -397,8 +397,8 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc)}
 <div class="sheet-bg" id="sbg"><div class="sheet" id="sheet"></div></div>
 
 <script>
-var APP_VER="0.9.0";
-var APP_BUILD="9";
+var APP_VER="0.10.0";
+var APP_BUILD="10";
 var APP_FULL=APP_VER+" ("+APP_BUILD+")";
 if(location.search.indexOf("v=")>=0){try{history.replaceState(null,"",location.pathname);}catch(e){}}
 var SET_DEF={shop:"",defaultTab:"due",warnMi:0,warnMonths:1,
@@ -540,10 +540,31 @@ function dueDateOf(it){
 }
 function sev(x){return x==="overdue"?0:(x==="soon"?1:2);}
 /* Whichever limit arrives first wins: mileage and time are both evaluated. */
+function itemBasis(it){
+  var lm=Number(it.lastMi)||0, ld=it.lastDate||"";
+  if(lm||ld)return {mi:lm,date:ld,start:false};
+  var v=state.veh||{};
+  var sm=Number(v.startMi)||0, sd=v.startDate||"";
+  if(sm||sd)return {mi:sm,date:sd,start:true};
+  return {mi:0,date:"",start:false};
+}
+function lastLabel(it,never){
+  var b=itemBasis(it);
+  if(b.start){
+    var bits=[];
+    if(b.mi)bits.push(nf(b.mi)+" mi");
+    if(b.date)bits.push(fdate(b.date));
+    return "from "+(bits.join("  \u00b7  ")||"start");
+  }
+  if(b.mi||b.date)
+    return (b.mi?nf(b.mi)+" mi":"\u2014")+(b.date?"  \u00b7  "+fdate(b.date):"");
+  return never||"\u2014";
+}
 function calc(it){
   var mi=Number(state.veh.mileage)||0;
-  var iv=Number(it.intervalMi)||0,last=Number(it.lastMi)||0,im=Number(it.intervalMonths)||0;
-  var r={next:null,remain:null,pct:0,status:"ok",why:"As needed",driver:""};
+  var bas=itemBasis(it);
+  var iv=Number(it.intervalMi)||0,last=bas.mi,im=Number(it.intervalMonths)||0;
+  var r={next:null,remain:null,pct:0,status:"ok",why:"As needed",driver:"",fromStart:bas.start};
 
   var mPct=null,mRem=null,mSt="ok",mWhy=null;
   if(iv>0){
@@ -555,8 +576,8 @@ function calc(it){
   }
 
   var tPct=null,tSt="ok",tWhy=null;
-  if(im>0&&it.lastDate){
-    var el=monthsSince(it.lastDate);
+  if(im>0&&bas.date){
+    var el=monthsSince(bas.date);
     if(el!=null){
       tPct=el/im; var left=im-el;
       if(left<=0){tSt="overdue";tWhy=Math.max(1,Math.round(-left))+" mo overdue";}
@@ -662,7 +683,7 @@ function itemCard(it){
   if(dd)nx.push(fdate(dd));
   meta.push(nx.length?("Next "+nx.join(" or ")):"As needed");
   if(c.why&&c.why!=="As needed")meta.push(c.why);
-  var sub="Last: "+(Number(it.lastMi)?nf(it.lastMi)+" mi":"—")+(it.lastDate?" · "+fdate(it.lastDate):"");
+  var sub=(c.fromStart?"Tracked: ":"Last: ")+lastLabel(it);
   sub+="  ·  "+ivText(it);
   return '<div class="item '+c.status+'" data-due="'+esc(it.id)+'">'+
     '<div class="item-top"><div class="item-name">'+esc(it.component)+'</div>'+
@@ -678,7 +699,7 @@ function itemCardSmall(it){
   var right=(c.status==="overdue")?"DUE":(Math.round(c.pct*100)+"%");
   var sub=[];
   if(c.why&&c.why!=="As needed")sub.push(c.why); else sub.push("As needed");
-  sub.push(Number(it.lastMi)?("last "+nf(it.lastMi)+" mi"):(it.lastDate?("last "+fdate(it.lastDate)):"never done"));
+  sub.push(c.fromStart?lastLabel(it):(Number(it.lastMi)?("last "+nf(it.lastMi)+" mi"):(it.lastDate?("last "+fdate(it.lastDate)):"never done")));
 
   var h='<div class="item sm '+c.status+'" data-xp="'+esc(it.id)+'">'+
     '<div class="sm-top"><div class="item-name">'+esc(it.component)+'</div>'+
@@ -692,8 +713,8 @@ function itemCardSmall(it){
     if(c.next!=null)h+='<div class="kv"><span>Next due</span><span>'+nf(c.next)+' mi</span></div>';
     if(dd)h+='<div class="kv"><span>Next due \u00b7 date</span><span>'+esc(fdate(dd))+'</span></div>';
     h+='<div class="kv"><span>Interval</span><span>'+esc(ivText(it))+'</span></div>';
-    h+='<div class="kv"><span>Last service</span><span>'+
-       (Number(it.lastMi)?nf(it.lastMi)+" mi":"\u2014")+(it.lastDate?"  \u00b7  "+fdate(it.lastDate):"")+'</span></div>';
+    h+='<div class="kv"><span>'+(c.fromStart?"Tracked from":"Last service")+'</span><span>'+
+       esc(lastLabel(it))+'</span></div>';
     if(it.lastMeasure&&it.lastMeasure.a!=null){
       var lm=it.lastMeasure, la=(it.measure==="rear"?"LR":"LF"), lb=(it.measure==="rear"?"RR":"RF");
       h+='<div class="kv"><span>Pad thickness</span><span>'+
@@ -1152,11 +1173,18 @@ function setVehicle(){
     '<label>VIN</label><input id="vVn" placeholder="optional" value="'+esc(v.vin||"")+'">'+
     '<label>License plate</label><input id="vPl" placeholder="optional" value="'+esc(v.plate||"")+'">'+
     '<div class="hint">Handy to have the VIN here when a parts counter asks for it.</div>'+
+    '<div class="grid2" style="margin-top:4px"><div><label>Tracking starts at</label>'+
+      '<input id="vSt" type="number" inputmode="numeric" placeholder="0" value="'+(Number(v.startMi)||"")+'"></div>'+
+    '<div><label>On date</label><input id="vSd" type="date" value="'+esc(v.startDate||"")+'"></div></div>'+
+    '<div class="hint">Anything never serviced counts from here instead of from zero, so a vehicle you '+
+    'picked up part-way through its life does not read overdue on everything. Clear it to count from new. '+
+    'A logged service always wins, even one below this mileage.</div>'+
     '<button class="btn btn-s wide" id="mgVeh">Switch or add a vehicle ('+state.vehicles.length+')</button>'+
     (state.vehicles.length>1?'<button class="delbtn" id="delVeh">'+TRASH+
       '<span>Delete this vehicle</span></button>':""),
     function(){
-      merge(v,{name:val("vNm"),yearModel:val("vYm"),vin:val("vVn"),plate:val("vPl")});
+      merge(v,{name:val("vNm"),yearModel:val("vYm"),vin:val("vVn"),plate:val("vPl"),
+        startMi:num("vSt")||0,startDate:val("vSd")||""});
       save("vehicles/"+state.vid,v);
     });
   document.getElementById("mgVeh").onclick=function(){openVehicles();};
@@ -1436,6 +1464,10 @@ function openAddVehicle(){
     '<label>Year, make and model</label><input id="nvYm" placeholder="Year, make, model, trim">'+
     '<div class="grid2"><div><label>Current mileage</label><input id="nvMi" type="number" inputmode="numeric" placeholder="e.g. 48000"></div>'+
     '<div><label>As of date</label><input id="nvAs" type="date" value="'+today()+'"></div></div>'+
+    '<label>Start tracking from</label><input id="nvSt" type="number" inputmode="numeric" placeholder="defaults to the current mileage">'+
+    '<div class="hint">Every clock starts here, so you only have to log services from today onward \u2014 '+
+    'nothing reads overdue on day one. Put 0 instead if you own the full history and want to log it. '+
+    'Any service you log below this mileage overrides it for that item.</div>'+
     '<label>VIN</label><input id="nvVn" placeholder="optional">'+
     '<label>License plate</label><input id="nvPl" placeholder="optional">'+
     '<label>Maintenance list</label><select id="nvSrc">'+
@@ -1452,8 +1484,10 @@ function openAddVehicle(){
   document.getElementById("s").onclick=function(){
     var nm=val("nvNm"); if(!nm){toast("Give the vehicle a name");return;}
     var id="v"+uid();
+    var sMi=num("nvSt"); if(sMi===null||sMi===""||isNaN(sMi))sMi=num("nvMi")||0;
     var v={id:id,name:nm,yearModel:val("nvYm"),vin:val("nvVn"),plate:val("nvPl"),
-      mileage:num("nvMi")||0,asOf:val("nvAs")||today(),created:today()};
+      mileage:num("nvMi")||0,asOf:val("nvAs")||today(),created:today(),
+      startMi:Number(sMi)||0,startDate:val("nvAs")||today()};
     var mode=val("nvSrc")||"default";
     var src=[];
     if(mode==="copy")src=state.items.slice();
@@ -1478,18 +1512,21 @@ function openAddVehicle(){
 function openFirstHistory(v,mode){
   var msg;
   if(mode==="none")msg="There are no maintenance items yet. Add them from the All items tab.";
-  else if(mode==="copy")msg="The maintenance list came across with its intervals and part numbers, "+
-    "but every clock reads zero, so everything looks overdue until you tell it what has been done.";
-  else msg="The standard list is in with common intervals and no part numbers. Every clock reads zero, "+
-    "so everything looks overdue until you tell it what has been done. Check the owner\u2019s manual and "+
-    "fix any interval that is wrong for this vehicle in Settings \u2192 Intervals.";
+  else if(mode==="copy")msg="The maintenance list came across with its intervals and part numbers. "+
+    "Every clock starts at the mileage you entered, so nothing reads overdue \u2014 add past services only "+
+    "if you have them.";
+  else msg="The standard list is in with common intervals and no part numbers. Every clock starts at the "+
+    "mileage you entered, so nothing reads overdue \u2014 add past services only if you have them. Check "+
+    "the owner\u2019s manual and fix any interval that is wrong for this vehicle in Settings \u2192 Intervals.";
   open(sheetHead(esc(v.name)+" added","Now put in whatever service history you know.")+
     '<div class="note">'+msg+'</div>'+
     '<div class="hint" style="margin-top:14px"><b>Two ways to fill in the past</b><br><br>'+
     '<b>If you have receipts</b> \u2014 log each visit with its real date and mileage. '+
     'Tick what was done and the clocks set themselves. Oldest first works best.<br><br>'+
     '<b>If you only half remember</b> \u2014 skip the receipts and open each item in All items, '+
-    'then set Last done to your best guess of mileage and date. Rough beats blank.</div>'+
+    'then set Last done to your best guess of mileage and date. Rough beats blank.<br><br>'+
+    '<b>If you have nothing</b> \u2014 do nothing. Everything already counts from the mileage you '+
+    'entered, so the first service you log takes over from there.</div>'+
     '<div class="sheet-btns"><button class="btn btn-s" id="x">Later</button>'+
     '<button class="btn btn-p" id="s">Log a past service</button></div>');
   document.getElementById("x").onclick=close;
@@ -1518,8 +1555,8 @@ function openDueItem(id){
   if(c.next!=null)h+='<div class="kv"><span>Due at</span><span>'+nf(c.next)+' mi</span></div>';
   if(dd)h+='<div class="kv"><span>Due by</span><span>'+esc(fdate(dd))+'</span></div>';
   h+='<div class="kv"><span>Interval</span><span>'+esc(ivText(it))+'</span></div>';
-  h+='<div class="kv"><span>Last service</span><span>'+
-     (Number(it.lastMi)?nf(it.lastMi)+" mi":"never")+(it.lastDate?"  \u00b7  "+fdate(it.lastDate):"")+'</span></div>';
+  h+='<div class="kv"><span>'+(c.fromStart?"Tracked from":"Last service")+'</span><span>'+
+     esc(lastLabel(it,"never"))+'</span></div>';
   h+='<div class="kv"><span>Odometer now</span><span>'+nf(Number(state.veh.mileage)||0)+' mi</span></div>';
   if(it.lastMeasure&&it.lastMeasure.a!=null){
     var lm=it.lastMeasure, la=(it.measure==="rear"?"LR":"LF"), lb=(it.measure==="rear"?"RR":"RF");
@@ -1631,7 +1668,7 @@ function openItem(id){
   var h=sheetHead(it.component,it.module||"");
   h+='<div class="kv"><span>Status</span><span>'+esc(c.why)+'</span></div>';
   h+='<div class="kv"><span>Interval</span><span>'+esc(ivText(it))+'</span></div>';
-  h+='<div class="kv"><span>Last service</span><span>'+(Number(it.lastMi)?nf(it.lastMi)+" mi":"—")+(it.lastDate?" · "+fdate(it.lastDate):"")+'</span></div>';
+  h+='<div class="kv"><span>'+(c.fromStart?"Tracked from":"Last service")+'</span><span>'+esc(lastLabel(it))+'</span></div>';
   var dd=dueDateOf(it);
   if(c.next!=null)h+='<div class="kv"><span>Next due · miles</span><span>'+nf(c.next)+' mi</span></div>';
   if(dd)h+='<div class="kv"><span>Next due · time</span><span>'+esc(fdate(dd))+'</span></div>';

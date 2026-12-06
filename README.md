@@ -90,8 +90,8 @@ It's hosted on **Cloudflare Pages**, which serves the static files and runs the 
 You only need a simple web server, since the service worker won't run from a `file://` page.
 
 ```sh
-git clone https://github.com/TacoBez/pitlane.git
-cd pitlane
+git clone https://github.com/TacoBez/Pit-Lane.git
+cd Pit-Lane
 python3 -m http.server 8000
 ```
 

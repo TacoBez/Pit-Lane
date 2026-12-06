@@ -439,8 +439,8 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc)}
 <div class="sheet-bg" id="sbg"><div class="sheet" id="sheet"></div></div>
 
 <script>
-var APP_VER="0.14.0";
-var APP_BUILD="17";
+var APP_VER="0.14.1";
+var APP_BUILD="18";
 var APP_FULL=APP_VER+" ("+APP_BUILD+")";
 var INBOX=(function(){
   var q={},m=/[?&](mi|d|v|scuid|scerr)=([^&]*)/g,r;
@@ -1291,6 +1291,10 @@ function setCar(){
       'Pit Lane never sees that password. The only permission requested is reading the odometer: '+
       'it cannot unlock anything, start anything, or see where you are. '+
       'Needs an active connected-services subscription on a 2015 or newer vehicle.</div>'+
+      '<label style="margin-top:16px">Enter link code</label>'+
+      '<input id="lkc" placeholder="Paste the code from the link page">'+
+      '<div class="hint">Only needed if the link page opened in Safari instead of here \u2014 '+
+      'the two keep separate storage, so the code has to come across by hand.</div>'+
       '<div class="sheet-btns"><button class="btn btn-s" id="x2">Cancel</button>'+
       '<button class="btn btn-p" id="lk">Link vehicle</button></div>';
   }else{
@@ -1302,10 +1306,20 @@ function setCar(){
       '<button class="btn btn-p" id="rf">Read odometer now</button></div>';
   }
   open(h);
-  document.getElementById("x").onclick=close;
+  var xb=document.getElementById("x"); if(xb)xb.onclick=close;
   var c=document.getElementById("x2"); if(c)c.onclick=close;
   var lk=document.getElementById("lk");
-  if(lk)lk.onclick=function(){location.href="/api/connect";};
+  if(lk)lk.onclick=function(){
+    var code=(val("lkc")||"").trim();
+    if(code){
+      merge(state.settings,{scuid:code,scvid:"",scAt:""});
+      save("state/settings",state.settings);
+      toast("Linked \u2014 reading odometer\u2026");
+      pullOdometer(true,function(ok,msg){toast(msg);});
+      close(); return;
+    }
+    location.href=location.origin+"/api/connect";
+  };
   var ul=document.getElementById("ul");
   if(ul)ul.onclick=function(){
     askConfirm("Unlink the vehicle?","Your mileage history stays. You just go back to entering readings yourself.",

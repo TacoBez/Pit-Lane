@@ -36,7 +36,8 @@ body.locked .fab{display:none}
    zooms the whole app out for a moment, which reads as the screen shrinking. */
 .wrap{overflow-x:clip}
 @media(min-width:820px){.wrap{max-width:900px;padding:0 24px}}
-header{padding:calc(18px + env(safe-area-inset-top)) 0 10px}
+header{padding:calc(24px + env(safe-area-inset-top)) 0 10px}
+.sbar{position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top);background:var(--bg);z-index:49;pointer-events:none}
 .ttl{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim2);font-weight:700;
   background:none;border:none;padding:0;font-family:inherit;cursor:inherit;text-align:left;line-height:1.3;
   display:flex;align-items:center;gap:6px;min-width:0}
@@ -185,7 +186,7 @@ body.nofab .fab{opacity:0;transform:translateY(140%) scale(.8);pointer-events:no
 .sheet.push>*{animation:pushIn .24s cubic-bezier(.2,.8,.2,1) both}
 .sheet.pop>*{animation:popIn2 .22s cubic-bezier(.2,.8,.2,1) both}
 .sheet.push>.grab,.sheet.pop>.grab{animation:none}
-.btn{flex:1;border:none;border-radius:9px;padding:14px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit}
+.btn{flex:1;border:none;border-radius:9px;padding:12px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit}
 .btn-p{background:var(--acc);color:var(--on-acc)}
 .btn-s{background:var(--card2);color:var(--txt);border:1px solid var(--line)}
 .fab .btn-s{flex:0 0 auto;padding:14px 16px}
@@ -209,17 +210,17 @@ body.nofab .fab{opacity:0;transform:translateY(140%) scale(.8);pointer-events:no
 .sheet.entry .sheet-btns{margin-top:auto}
 .sheet h3{margin:0 0 4px;font-size:19px}
 .sheet .sub{color:var(--dim2);font-size:13px;margin-bottom:16px}
-label{display:block;font-size:13px;letter-spacing:0;color:var(--dim);font-weight:600;margin:14px 0 6px}
+label{display:block;font-size:13px;letter-spacing:0;color:var(--dim);font-weight:600;margin:11px 0 5px}
 html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 input,select,textarea{width:100%;background:var(--card);border:1px solid var(--line);color:var(--txt);
-  border-radius:7px;padding:12px;font-size:16px;font-family:inherit;line-height:1.45;
-  min-height:49px;box-sizing:border-box}
-textarea{min-height:120px;resize:vertical;line-height:1.5;overflow-y:hidden}
+  border-radius:7px;padding:9px 11px;font-size:16px;font-family:inherit;line-height:1.4;
+  min-height:42px;box-sizing:border-box}
+textarea{min-height:84px;resize:vertical;line-height:1.5;overflow-y:hidden}
 input[type="file"]{padding:11px;font-size:14px;min-height:0;line-height:1.4}
 input[type="date"]{
   -webkit-appearance:none;appearance:none;
   width:100%;max-width:100%;min-width:0;
-  text-align:left;line-height:1.45;height:49px
+  text-align:left;line-height:1.4;height:42px
 }
 input[type="date"]::-webkit-date-and-time-value{text-align:left;margin:0}
 input[type="date"]::-webkit-datetime-edit{padding:0;text-align:left}
@@ -254,7 +255,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc)}
 .pick-d{font-size:11.5px;font-weight:500;color:var(--dim2);letter-spacing:0;
   text-transform:none;margin-top:3px}
 .sheet-btns{display:flex;gap:9px;position:sticky;bottom:0;background:var(--bg2);
-  margin-top:18px;padding:12px 0 calc(16px + env(safe-area-inset-bottom));
+  margin-top:16px;padding:10px 0 calc(14px + env(safe-area-inset-bottom));
   box-shadow:0 -10px 16px -8px var(--bg2)}
 .kv{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13.5px}
 .kv span:first-child{color:var(--dim2);flex:0 0 auto}
@@ -347,8 +348,11 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc)}
 .vs-addm{border-color:rgba(167,139,250,.4);background:rgba(167,139,250,.1);color:#a78bfa}
 .sg-t.sg-in{box-shadow:inset 0 0 0 2px var(--acc)}
 .sw-wrap{position:relative;overflow:hidden}
-.sw-wrap>.sw-del{position:absolute;top:0;right:0;bottom:0;width:84px;border:none;background:#e5484d;color:#fff;font:inherit;font-size:12.5px;font-weight:650;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer}
+.sw-wrap>.sw-del{position:absolute;top:0;right:0;bottom:0;left:0;border:none;background:#e5484d;color:#fff;font:inherit;font-size:12.5px;font-weight:650;
+  display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:3px;padding:0 0 0 0;cursor:pointer;visibility:hidden;border-radius:inherit}
+.sw-dl{width:84px;display:flex;flex-direction:column;align-items:center;gap:3px}
+.sw-wrap.sw-act>.sw-del{visibility:visible}
+.sw-wrap>[data-swd]{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .sw-wrap>[data-swd]{position:relative;z-index:1;touch-action:pan-y}
 .sw-wrap>.lrow2{background:var(--card)}
 .sw-wrap+.sw-wrap>.lrow2{box-shadow:inset 0 1px 0 var(--line)}
@@ -418,6 +422,14 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc)}
 .rp-fl .rp-logo{width:10px;height:16px}
 .rp-disc{margin-top:4px;color:#8a919b}
 .rp-foot{display:block!important}
+.wrap,.fab-in,.g-in,.sheet,.flow{zoom:var(--ui,1)}
+.szs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.szs button{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;min-height:64px;padding:8px 4px;border-radius:10px;
+  border:1px solid var(--line);background:var(--card);color:var(--dim);font:inherit;cursor:pointer}
+.szs button b{color:var(--txt);line-height:1}
+.szs button span{font-size:11px;font-weight:600;text-align:center;line-height:1.2}
+.szs button.on{border-color:var(--acc);background:rgba(var(--acc-rgb),.12)}
+.szs button.on span{color:var(--acc)}
 .seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:3px;gap:3px;flex:0 0 auto}
 .seg button{border:none;background:none;color:var(--dim);font-size:12.5px;font-weight:650;
   padding:8px 13px;border-radius:7px;cursor:pointer;font-family:inherit}
@@ -462,6 +474,8 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc)}
 .mgrp{font-size:16px;letter-spacing:-.01em;color:var(--txt);
   font-weight:700;margin:4px 0 8px}
 .swrap{display:flex;flex-wrap:wrap;gap:11px;margin-top:2px}
+.thms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.accs{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:10px;justify-items:center}
 .thm{width:78px;cursor:pointer;border:none;background:none;padding:0;font-family:inherit}
 .thm-p{display:block;height:54px;border-radius:8px;border:2px solid var(--line);
   position:relative;overflow:hidden}
@@ -469,6 +483,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc)}
 .thm-p i{position:absolute;left:8px;right:8px;top:10px;height:12px;border-radius:4px}
 .thm-p u{position:absolute;left:8px;top:28px;width:22px;height:12px;border-radius:4px}
 .thm-p b{position:absolute;right:8px;top:28px;width:12px;height:12px;border-radius:50%}
+.thms .thm{width:auto;min-width:0}
 .thm-l{font-size:11px;color:var(--dim2);margin-top:7px;display:block;text-align:center}
 .thm.on .thm-l{color:var(--txt);font-weight:650}
 .acc{width:40px;height:40px;border-radius:50%;border:2px solid transparent;cursor:pointer;
@@ -534,7 +549,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc)}
 body.garaged{overflow:hidden}
 body.garaged .fab{display:none}
 .g-in{position:relative;z-index:1;max-width:760px;margin:0 auto;
-  padding:calc(18px + env(safe-area-inset-top)) 14px calc(40px + env(safe-area-inset-bottom))}
+  padding:calc(24px + env(safe-area-inset-top)) 14px calc(40px + env(safe-area-inset-bottom))}
 @media(min-width:820px){.g-in{max-width:900px;padding-left:24px;padding-right:24px}}
 .g-top{display:flex;align-items:center;gap:11px}
 .g-brand{font-size:13px;letter-spacing:.22em;text-transform:uppercase;font-weight:800;color:var(--txt)}
@@ -1130,7 +1145,7 @@ body.nofab .fabplus{width:0;margin-left:-10px;opacity:0;transform:scale(.4);poin
 .vdet:active{transform:scale(.985)}
 .vdet-h{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:var(--dim);font-weight:650}
 .vdet-h i{color:var(--acc);display:flex}
-.vdet-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:8px;margin-top:9px}
+.vdet-g{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;margin-top:9px}
 .vdet-g span{min-width:0}
 .vdet-g em{display:flex;align-items:center;gap:4px;font-style:normal;font-size:11px;color:var(--dim2);font-weight:600}
 .vdet-g b{display:block;font-size:14.5px;font-weight:700;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1166,6 +1181,7 @@ body.nofab .fabplus{width:0;margin-left:-10px;opacity:0;transform:scale(.4);poin
 </style>
 </head>
 <body>
+<div class="sbar" aria-hidden="true"></div>
 <div class="wrap">
   <header>
     <div class="hdr"><button class="logobtn" id="logoBtn" aria-label="Back to your garage"><svg class="logo" viewBox="64 34 92 150" width="22" height="36" role="img" aria-label="App logo"><polygon points="102,82 118,82 125,147 95,147" fill="#e5342f"/><circle cx="110" cy="156" r="18" fill="#e5342f"/><rect x="74" y="43" width="72" height="67" rx="2" fill="#e5342f"/><rect x="74" y="50" width="72" height="4" fill="var(--bg)"/><rect x="74" y="59" width="72" height="4" fill="var(--bg)"/><circle cx="110" cy="89" r="10" fill="var(--bg)"/><circle cx="110" cy="156" r="8" fill="var(--bg)"/></svg><span class="ttl" id="vehBtn">Vehicle</span></button>
@@ -1421,8 +1437,8 @@ function vehArt(k,cls){
 }
 /* No zooming anywhere (Bez): stop iOS pinch zoom; html touch-action:manipulation stops double-tap zoom. */
 ["gesturestart","gesturechange","gestureend"].forEach(function(e){document.addEventListener(e,function(ev){ev.preventDefault();},{passive:false});});
-var APP_VER="0.23.0";
-var APP_BUILD="49";
+var APP_VER="0.23.1";
+var APP_BUILD="50";
 var APP_FULL=APP_VER+" ("+APP_BUILD+")";
 var INBOX=(function(){
   var q={},m=/[?&](mi|d|v|scuid|scerr)=([^&]*)/g,r;
@@ -1431,7 +1447,7 @@ var INBOX=(function(){
 })();
 if(location.search)try{history.replaceState(null,"",location.pathname);}catch(e){}
 var SET_DEF={shop:"",defaultTab:"due",warnMi:0,warnMonths:1,
-  theme:"black",accent:"#e5484d",accentV:2,currentVehicle:"",onboarded:false,seenNew:"",costMode:"total"};
+  theme:"black",accent:"#e5484d",accentV:2,currentVehicle:"",onboarded:false,seenNew:"",costMode:"total",uiSize:"s"};
 var THEMES={
   red:{n:"Red",bg:"#130a0b",bg2:"#1b0f10",card:"#221416",card2:"#2b1a1c",line:"#3a2427",
     txt:"#f3e9ea",dim:"#b39c9f",dim2:"#836b6e"},
@@ -1523,7 +1539,10 @@ function applyAppearance(){
   r.setProperty("--on-acc",lum>0.62?"#17120a":"#ffffff");
   var m=document.querySelector('meta[name="theme-color"]');
   if(m)m.setAttribute("content",t.bg);
+  r.setProperty("--ui",String((UI_SIZES[state.settings.uiSize]||UI_SIZES.s)[1]));
 }
+/* Text and layout size: one zoom factor on the app's containers, so everything keeps its proportions. */
+var UI_SIZES={xs:["Ultra compact",0.82],s:["Compact",0.9],m:["Default",1],l:["Large",1.1]};
 var state={items:[],history:[],issues:[],showRes:false,exp:{},
   hFilter:{kind:"all",val:""},hSort:"new",hKind:"all",
   vehicles:[],vid:"",veh:{mileage:0,asOf:""},rows:[],uid:"",root:"",
@@ -1869,14 +1888,15 @@ function renderHist(){
   if(!state.history.length&&!mods.length)
     return '<div class="empty">No service logged yet.</div>';
   var hk=state.hKind||"all", svcs=hk==="mod"?[]:histFiltered();
-  var mlist=(hk==="svc"||(hk==="all"&&state.hFilter.kind!=="all"))?[]:mods.map(function(m){return {id:m.id,date:m.date,mileage:m.mileage,cost:m.cost,mod:m};});
+  var mt=hk==="mod"?(state.hModType||""):"";
+  var mlist=(hk==="svc"||(hk==="all"&&state.hFilter.kind!=="all"))?[]:mods.filter(function(m){return !mt||m.type===mt;}).map(function(m){return {id:m.id,date:m.date,mileage:m.mileage,cost:m.cost,mod:m};});
   var list=svcs.concat(mlist);
   if(mlist.length)list.sort(function(a,b){
     var c=String(a.date||"").localeCompare(String(b.date||""))||((Number(a.mileage)||0)-(Number(b.mileage)||0));
     return state.hSort==="old"?c:-c;});
   var tabs='<div class="htabs">'+[["all","All"],["svc","Services"],["mod","Mods"]].map(function(t){
     return '<button data-hk="'+t[0]+'"'+(hk===t[0]?' class="on"':"")+'>'+t[1]+'</button>';}).join("")+'</div>';
-  var bar=tabs+'<div class="fbar">'+(hk==="mod"?"":
+  var bar=tabs+'<div class="fbar">'+(hk==="mod"?'<button class="fpill'+(mt?" act":"")+'" id="fMod"><span>'+esc(mt||"All mods")+'</span><i>'+CHEVICON+'</i></button>':
     '<button class="fpill'+(state.hFilter.kind!=="all"?" act":"")+'" id="fBtn">'+
       '<span>'+esc(filterLabel())+'</span><i>'+CHEVICON+'</i></button>')+
     '<button class="fpill" id="sortBtn">'+
@@ -1884,12 +1904,13 @@ function renderHist(){
     '</div>';
   if(!list.length)
     return '<div style="margin-top:14px">'+bar+
-      '<div class="empty">'+(hk==="mod"?"No mods logged yet.":"No services recorded for "+esc(filterLabel())+".")+'</div></div>';
-  return '<div style="margin-top:14px">'+bar+spendSummary(list)+
+      '<div class="empty">'+(hk==="mod"?(mt?"No "+esc(mt.toLowerCase())+" mods yet.":"No mods logged yet."):"No services recorded for "+esc(filterLabel())+".")+'</div></div>';
+  var sum=spendSummary(list); if(hk==="mod")sum=sum.replace(">Visits<",">Mods<").replace(">Visits here<",">Mods<").replace(">Avg paid visit<",">Avg per mod<");
+  return '<div style="margin-top:14px">'+bar+sum+
     (state.history.length?'<button class="btn btn-s rp-open" id="rpBtn">'+PRINTICON+'<span>Print service history</span></button>':"")+
     list.map(function(r){
     if(r.mod){var m=r.mod, mk="m:"+m.id, mo=!!state.exp[mk];
-      return '<div class="sw-wrap sw-h"><button class="sw-del" tabindex="-1">'+SWDEL+'Delete</button>'+
+      return '<div class="sw-wrap sw-h"><button class="sw-del" tabindex="-1">'+'<span class="sw-dl">'+SWDEL+'Delete</span></button>'+
         '<div class="hrow hmod'+(mo?" open":"")+'" data-xp="'+esc(mk)+'" data-swd="mod:'+esc(m.id)+'">'+
         '<div class="hline"><b class="hrow-date">'+esc(fdate(m.date))+'</b>'+
         '<span class="hrow-mi">'+(Number(m.mileage)?nf(m.mileage)+" "+U():"")+'</span>'+
@@ -1903,7 +1924,7 @@ function renderHist(){
     /* One line per record: date, mileage and cost in fixed columns so rows line up; the shop shows when expanded (it would not fit on a phone). Tap to see the rest. */
     var k="h:"+r.id, open=!!state.exp[k];
     var cost=(r.cost!=null&&r.cost!=="")?money(r.cost):"";
-    return '<div class="sw-wrap sw-h"><button class="sw-del" tabindex="-1">'+SWDEL+'Delete</button>'+
+    return '<div class="sw-wrap sw-h"><button class="sw-del" tabindex="-1">'+'<span class="sw-dl">'+SWDEL+'Delete</span></button>'+
       '<div class="hrow'+(open?" open":"")+'" data-xp="'+esc(k)+'" data-swd="hist:'+esc(r.id)+'">'+
       '<div class="hline"><b class="hrow-date">'+esc(fdate(r.date))+"</b>"+
       '<span class="hrow-mi">'+(Number(r.mileage)?nf(r.mileage)+" "+U():"")+"</span>"+
@@ -2249,6 +2270,18 @@ function openFilter(){
     el.onclick=function(e){e.stopPropagation();var g=el.getAttribute("data-g");sheetNav("push",function(){openFilterGroup(g);});};});
 }
 
+function openModFilter(){
+  var c={}, all=state.mods||[]; all.forEach(function(m){c[m.type]=(c[m.type]||0)+1;});
+  var cur=state.hModType||"";
+  function row(v,label,n){return '<div class="grow"><button class="main" data-mf="'+esc(v)+'"><b>'+esc(label)+'</b>'+(cur===v?'<span class="ck">\u2713</span>':"")+
+    '<em>'+n+(n===1?" mod":" mods")+'</em></button></div>';}
+  open(sheetHead("Filter mods","")+'<div class="glist">'+row("","All mods",all.length)+'</div>'+
+    '<div class="mgrp" style="margin-top:18px">By type</div><div class="glist">'+
+    MOD_TYPES.filter(function(t){return c[t[0]];}).map(function(t){return row(t[0],t[0],c[t[0]]);}).join("")+'</div>'+
+    '<div class="sheet-btns"><button class="btn btn-p" id="x">Done</button></div>');
+  document.getElementById("x").onclick=close;
+  sheet.querySelectorAll("[data-mf]").forEach(function(el){el.onclick=function(){state.hModType=el.getAttribute("data-mf");close();render();};});
+}
 function openFilterGroup(mod){
   var c=histCounts();
   var list=state.items.filter(function(it){return (it.module||"")===mod;})
@@ -2291,6 +2324,7 @@ function bind(){
     el.onclick=function(e){e.stopPropagation();openItem(el.getAttribute("data-edit"));};});
   document.querySelectorAll("[data-hist]").forEach(function(el){el.onclick=function(e){e.stopPropagation();openHist(el.getAttribute("data-hist"));};});
   document.querySelectorAll("[data-modv]").forEach(function(el){el.onclick=function(e){e.stopPropagation();openModLog(null,el.getAttribute("data-modv"));};});
+  var fm=document.getElementById("fMod"); if(fm)fm.onclick=openModFilter;
   document.querySelectorAll("[data-hk]").forEach(function(el){el.onclick=function(){state.hKind=el.getAttribute("data-hk");render();};});
   var ac=document.getElementById("addItemCard");
   if(ac)ac.onclick=function(){if(guard())openAdd(null);};
@@ -2576,7 +2610,7 @@ function openSettings(){
     ["intervals","Intervals","How often each item comes due"],
     ["reminders","Reminders","How early an item starts warning you"],
     ["service","Service defaults","Shop that prefills a new log"],
-    ["appearance","Appearance","Theme and accent colour"],
+    ["appearance","Appearance","Theme, accent colour and text size"],
     ["display","Display","Which tab opens first"],
     ["data","Data","Export a backup of everything"]
   ];
@@ -2866,8 +2900,16 @@ function setAppearance(){
         '" data-acc="'+h+'" style="background:'+h+'" aria-label="'+h+'"></button>';
     }).join("");
     panel("Appearance","",
-      '<label>Theme</label><div class="swrap">'+tiles+'</div>'+
-      '<label>Accent colour</label><div class="swrap">'+dots+'</div>',null);
+      '<label>Theme</label><div class="swrap thms">'+tiles+'</div>'+
+      '<label>Accent colour</label><div class="swrap accs">'+dots+'</div>'+
+      '<label>Text size</label><div class="szs">'+Object.keys(UI_SIZES).map(function(k){var z=UI_SIZES[k];
+        return '<button data-usz="'+k+'"'+((state.settings.uiSize||"s")===k?' class="on"':"")+'><b style="font-size:'+Math.round(15*z[1])+'px">Aa</b><span>'+z[0]+'</span></button>';}).join("")+'</div>',null);
+    sheet.querySelectorAll("[data-usz]").forEach(function(el){
+      el.onclick=function(){
+        state.settings.uiSize=el.getAttribute("data-usz");
+        applyAppearance(); saveSettings(); render(); moveInd();
+        var sc=sheet.scrollTop; draw(); sheet.scrollTop=sc;
+      };});
     sheet.querySelectorAll("[data-thm]").forEach(function(el){
       el.onclick=function(){
         state.settings.theme=el.getAttribute("data-thm");
@@ -4082,7 +4124,7 @@ var TOUR=[
   {t:"due",el:"#btnLog",h:"Log a service",p:"Here is how to log one. Everything starts with +."},
   {t:"due",go:function(){openAddMenu();},el:'[data-am="svc"]',h:"Pick Service",p:"The + menu adds services, mods, documents and fuel. Service is for work on the vehicle."},
   {t:"due",go:function(){newVisit();openSvcGrid();},el:".sg-grid .sg-t",h:"Choose what was done",p:"Tap an item. Most due ones are first, and Search finds the rest."},
-  {t:"due",go:function(){var f=state.items[0];newVisit();if(f)VISIT.svc.push(f.id);openVisit();},el:"#vMi",up:1,h:"Mileage and date",p:"Check the odometer reading and the date of the visit."},
+  {t:"due",go:function(){var t=document.querySelector(".sg-grid .sg-t[data-sg]"),id=t?t.getAttribute("data-sg"):(state.items[0]||{}).id;newVisit();if(id)VISIT.svc.push(id);openVisit();},el:"#vMi",up:1,h:"Mileage and date",p:"Check the odometer reading and the date of the visit."},
   {t:"due",el:".vs-list",h:"One visit, many jobs",p:"Everything done on this visit is listed here. Tap x to take one off."},
   {t:"due",el:".vs-adds",h:"Add more",p:"Add another service, or a mod done at the same time."},
   {t:"due",el:"#vCm",up:1,h:"Cost",p:"Enter one total, or tap Parts and labor to split it."},
@@ -4788,7 +4830,10 @@ function openSvcGrid(dir){
 /* Swipe a row left to show Delete, like iOS lists. Rows carry data-swd="kind:id". */
 var SWDEL='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13"/></svg>';
 var SWW=84, swd=null, swOpen=null, swEat=0;
-function swSet(el,x,anim){el.style.transition=anim?"transform .26s cubic-bezier(.32,.72,0,1)":"none";el.style.transform=x?"translateX("+x+"px)":"";}
+function swSet(el,x,anim){el.style.transition=anim?"transform .26s cubic-bezier(.32,.72,0,1)":"none";el.style.transform=x?"translateX("+x+"px)":"";
+  var w=el.parentNode; if(!w)return;
+  if(x){clearTimeout(w._swT);w.classList.add("sw-act");}
+  else{clearTimeout(w._swT);if(anim)w._swT=setTimeout(function(){w.classList.remove("sw-act");},280);else w.classList.remove("sw-act");}}
 function swClose(){if(swOpen){swSet(swOpen,0,true);swOpen.classList.remove("sw-open");swOpen=null;}}
 document.addEventListener("touchstart",function(e){
   var t=e.touches&&e.touches[0], r=e.target.closest&&e.target.closest("[data-swd]");
@@ -5116,7 +5161,7 @@ function renewalsBlock(){
     }).join("")+'</div>';
 }
 function listRow(icon,title,sub,right,attr,swd){
-  if(swd)return '<div class="sw-wrap"><button class="sw-del" tabindex="-1">'+SWDEL+'Delete</button>'+listRow(icon,title,sub,right,attr+' data-swd="'+swd+'"')+'</div>';
+  if(swd)return '<div class="sw-wrap"><button class="sw-del" tabindex="-1">'+'<span class="sw-dl">'+SWDEL+'Delete</span></button>'+listRow(icon,title,sub,right,attr+' data-swd="'+swd+'"')+'</div>';
   return '<button class="lrow2" '+attr+'><span class="lr-ic" style="--ic:'+icolOf(icon)+'">'+ic(icon,21)+'</span><span class="lr-b"><b>'+esc(title)+'</b><span>'+sub+'</span></span>'+
     (right?'<span class="lr-r">'+right+'</span>':"")+'</button>';
 }
@@ -5357,6 +5402,7 @@ function openWhatsNew(){
   var rows=[
     ["look","oil","A new look","Tap any item to see its life left on a gauge. Fuel and cost charts too",inV],
     ["svc","wrench","One + for everything","Services, mods, documents and fuel. One visit can hold several jobs and mods",inV],
+    ["size","gear","Text size","Ultra compact, Compact, Default or Large, in Settings → Appearance",true],
     ["report","doc","Professional report","A Pit Lane service history report to print or save as PDF",inV],
     ["mods","exhaust","Mods","Tiles under the odometer: mods, fuel, docs and costs",inV],
     ["fuel","pump","Fuel log","Fill-ups with real fuel economy",inV],
@@ -5381,6 +5427,7 @@ function openWhatsNew(){
     }
     if(k==="look"){var f=state.items.filter(function(it){return calc(it).next!=null||dueDateOf(it);})[0];if(f){sheetNav("push",function(){openDueItem(f.id);});}else close();}
     else if(k==="svc"){state.tab="due";setTab();render();openAddMenu("swl");}
+    else if(k==="size"){sheetNav("push",function(){setAppearance();});}
     else if(k==="report"){close();state.tab="hist";setTab();render();if(state.history.length)openReport();}
     else if(k==="mods")openMods(); else if(k==="fuel")openFuel(); else if(k==="docs")openDocs(); else if(k==="cost")openCosts();
     else if(k==="add"){close();startSetup();}

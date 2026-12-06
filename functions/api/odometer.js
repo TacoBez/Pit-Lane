@@ -58,10 +58,20 @@ export async function onRequestGet({ env, request }) {
         return json({ error: "The car is no longer linked. Link it again." }, 403);
       return json({ error: "Odometer unavailable (" + or.status + ")", detail: body }, 502);
     }
+    // v3 signals are JSON:API: the reading sits in data.attributes.body, with
+    // data.attributes.status saying whether the car actually answered.
     const oj = await or.json();
-    const raw = Number(oj.value);
-    if (!isFinite(raw)) return json({ error: "Odometer came back empty" }, 502);
-    const unit = String(oj.unit || "").toLowerCase();
+    const attrs = (oj && oj.data && oj.data.attributes) || {};
+    const st = attrs.status || {};
+    const body = attrs.body || oj.body || oj || {};
+    const raw = body.value == null || body.value === "" ? NaN : Number(body.value);
+    if (!isFinite(raw)) {
+      const why = st.value && st.value !== "SUCCESS"
+        ? "The car didn’t report its odometer (" + String(st.value).toLowerCase().replace(/_/g, " ") + ")"
+        : "Odometer came back empty";
+      return json({ error: why, status: st.value || null }, 502);
+    }
+    const unit = String(body.unit || "").toLowerCase();
     const miles = unit === "mi" || unit === "mile" || unit === "miles" ? raw : raw * 0.621371;
 
     return json({ miles: Math.round(miles), vehicleId: vid, unit: unit || "km" });

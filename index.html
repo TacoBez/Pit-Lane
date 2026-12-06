@@ -440,8 +440,8 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc)}
 <div class="sheet-bg" id="sbg"><div class="sheet" id="sheet"></div></div>
 
 <script>
-var APP_VER="0.14.2";
-var APP_BUILD="19";
+var APP_VER="0.14.3";
+var APP_BUILD="20";
 var APP_FULL=APP_VER+" ("+APP_BUILD+")";
 var INBOX=(function(){
   var q={},m=/[?&](mi|d|v|scuid|scerr)=([^&]*)/g,r;
@@ -591,6 +591,17 @@ function dueDateOf(it){
   var d=new Date(it.lastDate+"T12:00:00"); if(isNaN(d))return null;
   d.setMonth(d.getMonth()+mo);
   return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+}
+/* A logged service moves an item's clock only if it is at least as recent as the
+   service the clock already counts from: later date, or same date and higher mileage. */
+function isNewerService(it,dt,mi){
+  var ld=it.lastDate||"", lm=Number(it.lastMi)||0;
+  if(dt&&ld){
+    if(dt!==ld)return dt>ld;
+    return (Number(mi)||0)>=lm;
+  }
+  if(!ld&&!lm)return true;
+  return (Number(mi)||0)>=lm;
 }
 function sev(x){return x==="overdue"?0:(x==="soon"?1:2);}
 /* Whichever limit arrives first wins: mileage and time are both evaluated. */
@@ -846,12 +857,23 @@ function histFiltered(){
   return list;
 }
 
+/* Miles driven since tracking began: from the vehicle's start mileage, or the
+   earliest logged service if that is lower, up to the current odometer. */
+function milesTracked(){
+  var v=state.veh||{}, cur=Number(v.mileage)||0;
+  var base=[];
+  if(Number(v.startMi)>0)base.push(Number(v.startMi));
+  state.history.forEach(function(r){var m=Number(r.mileage);if(m>0)base.push(m);});
+  if(!cur||!base.length)return 0;
+  var from=Math.min.apply(null,base);
+  return cur>from?(cur-from):0;
+}
 function spendSummary(list){
   if(!list.length)return "";
   var filtered=state.hFilter.kind!=="all";
   var total=list.reduce(function(s,r){var c=Number(r.cost);return s+(isNaN(c)?0:c);},0);
   var paid=list.filter(function(r){var c=Number(r.cost);return !isNaN(c)&&c>0;}).length;
-  var mi=Number(state.veh.mileage)||0;
+  var mi=milesTracked();
   var perMi=mi>0?(total/mi):0;
   var dates=list.map(function(r){return r.date;}).filter(Boolean).sort();
   var span=dates.length>1?(fdate(dates[0])+" \u2013 "+fdate(dates[dates.length-1]))
@@ -1280,13 +1302,21 @@ function panel(title,sub,body,onSave){
   if(sv&&onSave)sv.onclick=function(){onSave();saveSettings();render();openSettings();};
 }
 
-function carLinked(){return !!(state.settings&&state.settings.scuid);}
+/* The Smartcar link belongs to one vehicle: scuid, scvid and scAt live on its record. */
+var LINK_FOR="pitlane.linkFor";
+function vehById(id){return state.vehicles.filter(function(x){return x.id===id;})[0];}
+function carLinked(v){v=v||state.veh;return !!(v&&v.scuid);}
+function linkVehicle(v,code){
+  merge(v,{scuid:code,scvid:"",scAt:""});
+  save("vehicles/"+v.id,v);
+}
 function setCar(){
-  var uid=(state.settings&&state.settings.scuid)||"";
-  var last=(state.settings&&state.settings.scAt)||"";
+  var v=state.veh||{}, nm=v.name||"this vehicle";
+  var uid=v.scuid||"";
+  var last=v.scAt||"";
   var h=sheetHead("Connected car",
-    uid?"Linked. Pit Lane can read the odometer straight from the vehicle."
-       :"Link the vehicle once and the odometer updates itself.");
+    uid?("Linked to "+esc(nm)+". Pit Lane can read its odometer straight from the vehicle.")
+       :("Link "+esc(nm)+" once and its odometer updates itself."));
   if(!uid){
     h+='<div class="hint" style="margin-top:2px">You sign in on the manufacturer\u2019s own page \u2014 '+
       'Pit Lane never sees that password. The only permission requested is reading the odometer: '+
@@ -1313,20 +1343,20 @@ function setCar(){
   if(lk)lk.onclick=function(){
     var code=(val("lkc")||"").trim();
     if(code){
-      merge(state.settings,{scuid:code,scvid:"",scAt:""});
-      save("state/settings",state.settings);
+      linkVehicle(state.veh,code);
       toast("Linked \u2014 reading odometer\u2026");
       pullOdometer(true,function(ok,msg){toast(msg);});
       close(); return;
     }
+    try{localStorage.setItem(LINK_FOR,state.vid);}catch(e){}
     location.href=location.origin+"/api/connect";
   };
   var ul=document.getElementById("ul");
   if(ul)ul.onclick=function(){
-    askConfirm("Unlink the vehicle?","Your mileage history stays. You just go back to entering readings yourself.",
+    askConfirm("Unlink "+nm+"?","Your mileage history stays. You just go back to entering readings yourself.",
       "Unlink",function(){
-        merge(state.settings,{scuid:"",scvid:"",scAt:""});
-        save("state/settings",state.settings); close(); toast("Vehicle unlinked");
+        merge(v,{scuid:"",scvid:"",scAt:""});
+        save("vehicles/"+v.id,v); close(); toast(nm+" unlinked");
       });
   };
   var rf=document.getElementById("rf");
@@ -1339,24 +1369,31 @@ function setCar(){
     });
   };
 }
-function pullOdometer(manual,cb){
-  var st=state.settings||{};
-  if(!st.scuid){if(cb)cb(false,"No vehicle linked");return;}
-  var url="/api/odometer?u="+encodeURIComponent(st.scuid)+
-    (st.scvid?("&v="+encodeURIComponent(st.scvid)):"");
+/* Reads the odometer for one vehicle (the selected one by default) and writes it to
+   that vehicle's record, even if a different vehicle is selected when the answer arrives. */
+function pullOdometer(manual,cb,vid){
+  vid=vid||state.vid;
+  var v0=vehById(vid);
+  if(!v0||!v0.scuid){if(cb)cb(false,"This vehicle isn\u2019t linked");return;}
+  var url="/api/odometer?u="+encodeURIComponent(v0.scuid)+
+    (v0.scvid?("&v="+encodeURIComponent(v0.scvid)):"");
+  var nm=v0.name||"Vehicle";
   fetch(url,{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){
     if(!j||j.error){if(cb)cb(false,j&&j.error?j.error:"Could not reach the vehicle");return;}
     var mi=Number(j.miles)||0;
     if(!mi){if(cb)cb(false,"The vehicle returned no reading");return;}
+    var v=vehById(vid);
+    if(!v||v.scuid!==v0.scuid){if(cb)cb(false,"Link changed while reading; nothing saved");return;}
     var upd={scAt:today()};
     if(j.vehicleId)upd.scvid=j.vehicleId;
-    merge(state.settings,upd); save("state/settings",state.settings);
-    var cur=Number(state.veh.mileage)||0;
-    if(mi===cur){render();if(cb)cb(true,"Already up to date \u00b7 "+nf(mi)+" mi");return;}
-    if(mi<cur&&!manual){render();if(cb)cb(false,"Vehicle reported a lower reading; left alone");return;}
-    merge(state.veh,{mileage:mi,asOf:today()});
-    save("vehicles/"+state.vid,state.veh);
-    render(); if(cb)cb(true,nf(mi)+" mi from the vehicle");
+    var cur=Number(v.mileage)||0;
+    if(mi===cur){merge(v,upd);save("vehicles/"+vid,v);render();
+      if(cb)cb(true,nm+" already up to date \u00b7 "+nf(mi)+" mi");return;}
+    if(mi<cur&&!manual){merge(v,upd);save("vehicles/"+vid,v);render();
+      if(cb)cb(false,nm+" reported a lower reading; left alone");return;}
+    upd.mileage=mi; upd.asOf=today();
+    merge(v,upd); save("vehicles/"+vid,v);
+    render(); if(cb)cb(true,nf(mi)+" mi from "+nm);
   })["catch"](function(){ if(cb)cb(false,"Could not reach the vehicle"); });
 }
 function setVehicle(){
@@ -1831,8 +1868,11 @@ function openServiceIt(id){
     var lines=[it.component+" at "+nf(mi)+" mi on "+fdate(dt)+"."];
     if(meas)lines.push("Pads measured "+meas.a+"mm and "+meas.b+"mm.");
     lines.push(total>0?("Total "+money(total)+"."):"No cost recorded.");
-    if(c.next!=null)lines.push("The clock resets, so the next one lands at "+nf(mi+(Number(it.intervalMi)||0))+" mi.");
-    if(low!=null&&low<=3)lines.push("That is at or under 3mm, so an issue opens too.");
+    var newer=isNewerService(it,dt,mi);
+    if(!newer)lines.push("That is older than the last service on record ("+lastLabel(it)+
+      "), so it goes into history but the clock stays where it is.");
+    else if(c.next!=null)lines.push("The clock resets, so the next one lands at "+nf(mi+(Number(it.intervalMi)||0))+" mi.");
+    if(newer&&low!=null&&low<=3)lines.push("That is at or under 3mm, so an issue opens too.");
     askConfirm("Log this service?",lines.join(" "),"Save",function(){
       var rec={id:uid(),date:dt,mileage:mi,items:[it.component],itemIds:[it.id],
         shop:val("sSh"),parts:val("sPt"),partsCost:pc,laborCost:lc,
@@ -1843,11 +1883,13 @@ function openServiceIt(id){
         else{rec.measures.lr=meas.a;rec.measures.rr=meas.b;}
       }
       state.history.push(rec); save("history/"+rec.id,rec);
-      var patch={lastMi:mi,lastDate:dt};
-      if(meas)patch.lastMeasure={a:meas.a,b:meas.b,date:dt,mi:mi};
-      merge(it,patch); save("items/"+it.id,it);
+      if(newer){
+        var patch={lastMi:mi,lastDate:dt};
+        if(meas)patch.lastMeasure={a:meas.a,b:meas.b,date:dt,mi:mi};
+        merge(it,patch); save("items/"+it.id,it);
+      }
       if(mi>(Number(state.veh.mileage)||0)){merge(state.veh,{mileage:mi,asOf:dt});save("vehicles/"+state.vid,state.veh);}
-      var flagged=meas?makeBrakeIssue(it,it.measure,[meas.a,meas.b],mi,dt):false;
+      var flagged=(meas&&newer)?makeBrakeIssue(it,it.measure,[meas.a,meas.b],mi,dt):false;
       close();
       if(flagged){state.tab="due";state.tabTouched=true;setTab();render();
         toast("Logged \u2014 pads at or under 3mm, issue opened");}
@@ -1874,6 +1916,7 @@ function openItem(id){
   h+='<label>Last done — mileage</label><input id="eMi" type="number" inputmode="numeric" value="'+(Number(it.lastMi)||"")+'">'+
      '<label>Last done — date</label><input id="eDt" type="date" value="'+esc(it.lastDate||"")+'">'+
      '<label>Interval — whichever comes first</label>'+ivControl("e",it)+
+     delRow("Delete this item")+
      '<div class="sheet-btns"><button class="btn btn-s" id="x">Close</button><button class="btn btn-p" id="s">Save</button></div>';
   open(h);
   document.getElementById("x").onclick=close;
@@ -2155,13 +2198,15 @@ function openLog(d,tabbed){
     var rec={id:uid(),date:dt,mileage:mi,items:names,itemIds:ids,shop:val("lSh"),cost:val("lCo")===""?"":Number(val("lCo")),notes:val("lNo")};
     if(m.front||m.rear)rec.measures=meas;
     state.history.push(rec); save("history/"+rec.id,rec);
+    var kept=[];
     ids.forEach(function(i){var it=state.items.filter(function(x){return x.id===i;})[0]; if(!it)return;
+      if(!isNewerService(it,dt,mi)){kept.push(it);return;}
       var patch={lastMi:mi,lastDate:dt};
       if(it.measure==="front"&&meas.lf!=null)patch.lastMeasure={a:meas.lf,b:meas.rf,date:dt,mi:mi};
       if(it.measure==="rear"&&meas.lr!=null)patch.lastMeasure={a:meas.lr,b:meas.rr,date:dt,mi:mi};
       merge(it,patch); save("items/"+it.id,it);});
-    if(m.front&&makeBrakeIssue(m.front,"front",[meas.lf,meas.rf],mi,dt))flagged.push("front");
-    if(m.rear&&makeBrakeIssue(m.rear,"rear",[meas.lr,meas.rr],mi,dt))flagged.push("rear");
+    if(m.front&&kept.indexOf(m.front)<0&&makeBrakeIssue(m.front,"front",[meas.lf,meas.rf],mi,dt))flagged.push("front");
+    if(m.rear&&kept.indexOf(m.rear)<0&&makeBrakeIssue(m.rear,"rear",[meas.lr,meas.rr],mi,dt))flagged.push("rear");
     if(mi>(Number(state.veh.mileage)||0)){merge(state.veh,{mileage:mi,asOf:dt});save("vehicles/"+state.vid,state.veh);}
     close();
     if(flagged.length){
@@ -2169,7 +2214,9 @@ function openLog(d,tabbed){
       toast(flagged.join(" and ")+" pads at or under 3mm \u2014 issue opened");
     }else{
       state.tab="hist"; setTab(); render();
-      if(m.front||m.rear)toast("Service and pad measurements logged");
+      if(kept.length)toast("Logged \u2014 "+kept.map(function(x){return x.component;}).join(", ")+
+        (kept.length>1?" have":" has")+" a newer service, so "+(kept.length>1?"their clocks":"its clock")+" stayed put");
+      else if(m.front||m.rear)toast("Service and pad measurements logged");
     }
   };
 }
@@ -2421,6 +2468,20 @@ function ingest(){
   state.items=items;state.history=hist;state.issues=iss;
 }
 
+/* Before 0.14.3 the Smartcar link sat in settings and fed whichever vehicle was
+   selected. Move it onto the selected vehicle, once, unless a vehicle already has one. */
+function migrateCarLink(){
+  var st=LS.map.settings;
+  if(!st||!st.scuid)return;
+  var any=state.vehicles.some(function(v){return !!v.scuid;});
+  if(!any&&state.veh&&state.veh.id){
+    merge(state.veh,{scuid:st.scuid,scvid:st.scvid||"",scAt:st.scAt||""});
+    save("vehicles/"+state.veh.id,state.veh);
+  }
+  delete st.scuid; delete st.scvid; delete st.scAt;
+  LS.flush(); state.rows=LS.rows();
+}
+
 (function(){
   LS.load();
   state.rows=LS.rows();
@@ -2428,6 +2489,7 @@ function ingest(){
   booted=true;
   ingest();
   if(!state.vehicles.length)ingest();
+  migrateCarLink();
   if(!state.tabTouched&&state.settings.defaultTab){state.tab=state.settings.defaultTab;setTab();}
   render();
   if(location.protocol==="https:"&&"serviceWorker" in navigator){
@@ -2520,10 +2582,13 @@ function applyInbox(){
   if(INBOX.scerr){var e=INBOX.scerr;INBOX={};toast("Linking failed: "+e);return;}
   if(INBOX.scuid){
     var uid=INBOX.scuid; INBOX={};
-    merge(state.settings,{scuid:uid,scvid:"",scAt:""});
-    save("state/settings",state.settings);
-    toast("Vehicle linked \u2014 reading odometer\u2026");
-    pullOdometer(true,function(ok,msg){toast(msg);});
+    var lf=""; try{lf=localStorage.getItem(LINK_FOR)||"";localStorage.removeItem(LINK_FOR);}catch(e){}
+    var tv=vehById(lf)||state.veh;
+    if(!tv||!tv.id){toast("Add a vehicle first");return;}
+    if(tv.id!==state.vid)switchVehicle(tv.id);
+    linkVehicle(tv,uid);
+    toast((tv.name||"Vehicle")+" linked \u2014 reading odometer\u2026");
+    pullOdometer(true,function(ok,msg){toast(msg);},tv.id);
     return;
   }
   if(!INBOX.mi)return;
@@ -2557,10 +2622,10 @@ applyAppearance();
 render();
 setTimeout(applyInbox,120);
 setTimeout(function(){
-  var st=state.settings||{};
-  if(!st.scuid)return;
-  if(st.scAt===today())return;
-  pullOdometer(false,function(){});
+  state.vehicles.forEach(function(v){
+    if(!v.scuid||v.scAt===today())return;
+    pullOdometer(false,function(){},v.id);
+  });
 },1500);
 setTimeout(moveInd,60);
 window.addEventListener("load",moveInd);

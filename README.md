@@ -5,7 +5,7 @@
 <h1 align="center">Pit Lane</h1>
 
 <p align="center">
-  A simple, good-looking maintenance tracker for your cars, trucks and bikes.<br>
+  A simple, good-looking maintenance tracker for every vehicle you own.<br>
   Log every service, see what's coming up, and keep the whole history in your pocket.
 </p>
 
@@ -13,12 +13,14 @@
   <a href="https://pitlaneapp.pages.dev"><b>Open the app →</b></a>
 </p>
 
-<p align="center">
-  <img src="docs/screenshots/garage.png" width="200" alt="Garage">
-  <img src="docs/screenshots/service-bay.png" width="200" alt="Service Bay">
-  <img src="docs/screenshots/ledger.png" width="200" alt="Ledger">
-  <img src="docs/screenshots/history.png" width="200" alt="History">
-</p>
+<table align="center">
+  <tr>
+    <td align="center" width="25%"><img src="docs/screenshots/garage.png" width="190" alt="Garage"><br><b>Garage</b></td>
+    <td align="center" width="25%"><img src="docs/screenshots/service-bay.png" width="190" alt="Service Bay"><br><b>Service Bay</b></td>
+    <td align="center" width="25%"><img src="docs/screenshots/ledger.png" width="190" alt="Ledger"><br><b>Ledger</b></td>
+    <td align="center" width="25%"><img src="docs/screenshots/history.png" width="190" alt="History"><br><b>History</b></td>
+  </tr>
+</table>
 
 ---
 
@@ -26,7 +28,7 @@
 
 Pit Lane keeps track of when each part of your vehicle was last serviced and when it's due next, by miles and by time. It runs in your phone's browser and can be added to your home screen like a normal app. Everything is stored on your device, with no account and no sign-up.
 
-Not sure yet? Tap **View example vehicle** in the garage to explore a fully filled-in truck.
+Not sure yet? Tap **View example vehicle** in the garage to explore a fully filled-out vehicle.
 
 ## Features
 

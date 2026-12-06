@@ -521,16 +521,20 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc)}
 @keyframes popOut{from{opacity:1;transform:none}to{opacity:0;transform:scale(.97)}}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 @keyframes fadeOut{from{opacity:1}to{opacity:0}}
-.sheet-bg.on{animation:fadeIn .26s ease-out}
+/* Only the dim layer fades. Fading the whole overlay also made the sheet see-through while it
+   slid in, so the page showed through the sheet and the two sets of text overlapped. */
+@keyframes dimIn{from{background-color:rgba(0,0,0,0)}}
+@keyframes dimOut{to{background-color:rgba(0,0,0,0)}}
+.sheet-bg.on{animation:dimIn .26s ease-out}
 .sheet-bg.on .sheet{animation:sheetUp .44s cubic-bezier(.32,.72,0,1)}
-.sheet-bg.closing{animation:fadeOut .24s ease-in forwards}
+.sheet-bg.closing{animation:dimOut .24s ease-in forwards}
 .sheet-bg.closing .sheet{animation:sheetDown .26s ease-in forwards}
 @media(min-width:620px){
   .sheet-bg.on .sheet{animation:popIn .26s cubic-bezier(.32,.72,0,1)}
   .sheet-bg.closing .sheet{animation:popOut .2s ease-in forwards}
 }
 .cfm{animation:popIn .24s cubic-bezier(.3,1.25,.6,1)}
-.cfm-bg{animation:fadeIn .2s ease-out}
+.cfm-bg{animation:dimIn .2s ease-out}
 .btn,.mrow,.item,.hrow,.addcard,.trash,.gear,.odo-edit,.thm,.acc,.chip{
   transition:transform .13s ease,background .18s ease,border-color .18s ease}
 .btn:active,.mrow:active,.addcard:active,.odo-edit:active{transform:scale(.975)}
@@ -1444,8 +1448,8 @@ function vehArt(k,cls){
 }
 /* No zooming anywhere (Bez): stop iOS pinch zoom; html touch-action:manipulation stops double-tap zoom. */
 ["gesturestart","gesturechange","gestureend"].forEach(function(e){document.addEventListener(e,function(ev){ev.preventDefault();},{passive:false});});
-var APP_VER="0.23.4";
-var APP_BUILD="53";
+var APP_VER="0.23.5";
+var APP_BUILD="54";
 var APP_FULL=APP_VER+" ("+APP_BUILD+")";
 var INBOX=(function(){
   var q={},m=/[?&](mi|d|v|scuid|scerr)=([^&]*)/g,r;

@@ -367,6 +367,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc)}
   cursor:pointer;padding:6px 10px;-webkit-tap-highlight-color:transparent}
 .lnkbtn:active{opacity:.55}
 .lnkbtn[disabled]{color:var(--dim2);opacity:.6}
+.odo-lbl.stale{color:#e0a33a}
 .hint{font-size:11.5px;color:var(--dim2);margin-top:7px;line-height:1.45}
 .addcard{border:1px dashed var(--line);border-radius:var(--r);padding:17px;text-align:center;
   color:var(--dim2);font-size:13.5px;font-weight:650;cursor:pointer;margin-top:14px;background:none;
@@ -438,10 +439,15 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc)}
 <div class="sheet-bg" id="sbg"><div class="sheet" id="sheet"></div></div>
 
 <script>
-var APP_VER="0.12.0";
-var APP_BUILD="15";
+var APP_VER="0.13.0";
+var APP_BUILD="16";
 var APP_FULL=APP_VER+" ("+APP_BUILD+")";
-if(location.search.indexOf("v=")>=0){try{history.replaceState(null,"",location.pathname);}catch(e){}}
+var INBOX=(function(){
+  var q={},m=/[?&](mi|d|v)=([^&]*)/g,r;
+  while((r=m.exec(location.search)))q[r[1]]=decodeURIComponent(r[2].replace(/\+/g," "));
+  return q;
+})();
+if(location.search)try{history.replaceState(null,"",location.pathname);}catch(e){}
 var SET_DEF={shop:"",defaultTab:"due",warnMi:0,warnMonths:1,
   theme:"midnight",accent:"#f0892b",currentVehicle:""};
 var THEMES={
@@ -549,6 +555,12 @@ function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()
 function fdate(s){if(!s)return"—";var p=String(s).split("-");if(p.length<3)return String(s);
   var m=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   return m[(+p[1]||1)-1]+" "+(+p[2])+", "+p[0];}
+function daysSince(d){
+  if(!d)return 0;
+  var t=new Date(d+"T00:00:00").getTime();
+  if(isNaN(t))return 0;
+  return Math.max(0,Math.floor((Date.now()-t)/86400000));
+}
 function monthsSince(s){if(!s)return null;var d=new Date(s+"T12:00:00");if(isNaN(d))return null;
   return (Date.now()-d.getTime())/(1000*60*60*24*30.44);}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
@@ -650,7 +662,14 @@ function render(){
   document.getElementById("vehBtn").innerHTML='<span>'+esc(nm)+'</span>'+
     (state.vehicles.length>1?'<i>\u25BE</i>':"");
   document.getElementById("odo").textContent=mi?nf(mi)+" mi":"— mi";
-  document.getElementById("odoAsOf").textContent=state.veh.asOf?("as of "+fdate(state.veh.asOf)):"Odometer";
+  var _ao=document.getElementById("odoAsOf");
+  if(!state.veh.asOf)_ao.textContent="Odometer";
+  else{
+    var _d=daysSince(state.veh.asOf);
+    _ao.textContent="as of "+fdate(state.veh.asOf)+
+      (_d>=7?("  \u00b7  "+(_d>=60?Math.round(_d/30)+" months":_d+" days")+" ago"):"");
+    _ao.className=_d>=30?"odo-lbl stale":"odo-lbl";
+  }
   var due=state.items.filter(function(it){return calc(it).status!=="ok";}).length
     +state.issues.filter(function(i){return i.status!=="resolved";}).length;
   document.getElementById("tabDue").innerHTML="Service Bay"+(due?' <span class="pill">'+due+"</span>":"");
@@ -2414,8 +2433,37 @@ document.getElementById("logoBtn").onclick=function(){
   if(state.vehicles.length)openVehicles();
 };
 
+function applyInbox(){
+  if(!INBOX||!INBOX.mi)return;
+  var mi=parseInt(String(INBOX.mi).replace(/[^0-9]/g,""),10);
+  var dt=/^\d{4}-\d{2}-\d{2}$/.test(INBOX.d||"")?INBOX.d:today();
+  var want=(INBOX.v||"").toLowerCase();
+  INBOX={};
+  if(!mi||isNaN(mi)||mi<=0){toast("That odometer reading didn\u2019t look right");return;}
+  if(want){
+    var hit=state.vehicles.filter(function(v){
+      return (v.name||"").toLowerCase()===want||(v.id||"").toLowerCase()===want;
+    })[0];
+    if(hit&&hit.id!==state.vid){switchVehicle(hit.id);}
+  }
+  if(!state.vid){toast("Add a vehicle first");return;}
+  var cur=Number(state.veh.mileage)||0;
+  var put=function(){
+    merge(state.veh,{mileage:mi,asOf:dt});
+    save("vehicles/"+state.vid,state.veh);
+    render(); toast(nf(mi)+" mi saved");
+  };
+  if(mi<cur){
+    askConfirm("That is lower than the last reading",
+      "You last recorded "+nf(cur)+" mi. Save "+nf(mi)+" mi anyway?","Save",put);
+    return;
+  }
+  put();
+}
+
 applyAppearance();
 render();
+setTimeout(applyInbox,120);
 setTimeout(moveInd,60);
 window.addEventListener("load",moveInd);
 </script>

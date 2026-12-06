@@ -1835,8 +1835,8 @@ function openServiceIt(id){
     if(low!=null&&low<=3)lines.push("That is at or under 3mm, so an issue opens too.");
     askConfirm("Log this service?",lines.join(" "),"Save",function(){
       var rec={id:uid(),date:dt,mileage:mi,items:[it.component],itemIds:[it.id],
-        shop:val("sSh"),parts:val("sPt"),partsCost:pc,laborCost:lc,
-        cost:(total>0?total:""),notes:val("sNo")};
+        shop:val("sSh"),parts:val("sPt"),notes:val("sNo")};
+      merge(rec,costParts(pc,lc));
       if(meas){
         rec.measures={};
         if(it.measure==="front"){rec.measures.lf=meas.a;rec.measures.rf=meas.b;}
@@ -1867,18 +1867,31 @@ function openItem(id){
   if(c.next!=null)h+='<div class="kv"><span>Next due · miles</span><span>'+nf(c.next)+' mi</span></div>';
   if(dd)h+='<div class="kv"><span>Next due · time</span><span>'+esc(fdate(dd))+'</span></div>';
   if(c.next!=null&&dd)h+='<div class="kv"><span>Comes first</span><span>'+(c.driver==="time"?"the date":"the miles")+'</span></div>';
-  if(it.part)h+='<div class="kv"><span>Part</span><span>'+esc(it.part)+'</span></div>';
-  if(it.partNumber)h+='<div class="kv"><span>Part number</span><span>'+esc(it.partNumber)+'</span></div>';
-  if(it.price!=null&&it.price!=="")h+='<div class="kv"><span>Price</span><span>'+esc(money(it.price))+'</span></div>';
-  if(it.notes)h+='<div class="note">'+esc(String(it.notes).replace(/\|/g," · "))+'</div>';
-  h+='<label>Last done — mileage</label><input id="eMi" type="number" inputmode="numeric" value="'+(Number(it.lastMi)||"")+'">'+
+  var groups=MODORDER.concat(modsPresent()); if(it.module)groups.push(it.module);
+  groups=groups.filter(function(g,i){return groups.indexOf(g)===i;});
+  h+='<div class="fhd">Details</div>'+
+     '<label>Name</label><input id="eNm" value="'+esc(it.component||"")+'">'+
+     '<label>Group</label><select id="eMd">'+groups.map(function(g){
+       return '<option value="'+esc(g)+'"'+(g===it.module?" selected":"")+'>'+esc(modName(g))+'</option>';}).join("")+'</select>'+
+     '<div class="grid2"><div><label>Part</label><input id="ePt" placeholder="optional" value="'+esc(it.part||"")+'"></div>'+
+     '<div><label>Part number</label><input id="ePn" placeholder="optional" value="'+esc(it.partNumber||"")+'"></div></div>'+
+     '<label>Price</label><input id="ePr" type="number" inputmode="decimal" placeholder="optional" value="'+
+       (it.price!=null&&it.price!==""?Number(it.price).toFixed(2):"")+'">'+
+     '<label>Notes</label><textarea id="eNo" placeholder="optional">'+esc(it.notes||"")+'</textarea>'+
+     '<div class="fhd">Last done and interval</div>';
+  h+='<label>Last done — mileage</label><input id="eLm" type="number" inputmode="numeric" value="'+(Number(it.lastMi)||"")+'">'+
      '<label>Last done — date</label><input id="eDt" type="date" value="'+esc(it.lastDate||"")+'">'+
      '<label>Interval — whichever comes first</label>'+ivControl("e",it)+
      '<div class="sheet-btns"><button class="btn btn-s" id="x">Close</button><button class="btn btn-p" id="s">Save</button></div>';
   open(h);
   document.getElementById("x").onclick=close;
   document.getElementById("s").onclick=function(){
-    merge(it,{lastMi:num("eMi")||0,lastDate:val("eDt")||""});
+    var nm=val("eNm"); if(!nm){toast("Give the item a name");return;}
+    var oldName=it.component, pr=num("ePr");
+    merge(it,{component:nm,module:val("eMd")||it.module||"MISCELLANEOUS",part:val("ePt"),
+      partNumber:val("ePn"),price:(pr==null?"":pr),notes:val("eNo")});
+    renameInHistory(it,oldName);
+    merge(it,{lastMi:num("eLm")||0,lastDate:val("eDt")||""});
     merge(it,readIv("e")||{});
     save("items/"+it.id,it); close(); render();
   };
@@ -1926,9 +1939,10 @@ function openHist(id){
   if((r.items||[]).length)h+='<div class="kv"><span>Work done</span><span>'+esc((r.items||[]).join(", "))+'</span></div>';
   if(r.notes)h+='<div class="note">'+esc(r.notes)+'</div>';
   h+=delRow("Delete this record")+
-     '<div class="sheet-btns"><button class="btn btn-p" id="x">Close</button></div>';
+     '<div class="sheet-btns"><button class="btn btn-s" id="x">Close</button><button class="btn btn-p" id="ed">Edit</button></div>';
   open(h);
   document.getElementById("x").onclick=close;
+  document.getElementById("ed").onclick=function(){if(guard())openHistEdit(r.id);};
   var affected=(r.itemIds||[]).map(function(i){
     var x=state.items.filter(function(y){return y.id===i;})[0]; return x?x.component:null;}).filter(Boolean);
   document.getElementById("trashBtn").onclick=function(){
@@ -1946,8 +1960,169 @@ function openHist(id){
   };
 }
 
+/* Every service record keeps its cost as parts plus labor; `cost` is the total, or "" when nothing was spent. */
+function costParts(pc,lc){
+  pc=Math.round((Number(pc)||0)*100)/100; lc=Math.round((Number(lc)||0)*100)/100;
+  var t=Math.round((pc+lc)*100)/100;
+  return {partsCost:pc,laborCost:lc,cost:(t>0?t:"")};
+}
+/* Older records from the Log a service screen only have a single `cost`. It moves into parts. */
+function migrateCosts(){
+  var n=0;
+  for(var k in LS.map){
+    if(k.indexOf("__hist__")<0)continue;
+    var r=LS.map[k]; if(!r||typeof r!=="object")continue;
+    var split=("partsCost" in r)||("laborCost" in r);
+    var c=split?costParts(r.partsCost,r.laborCost):costParts(r.cost,0);
+    if(r.partsCost!==c.partsCost||r.laborCost!==c.laborCost||r.cost!==c.cost){merge(r,c);n++;}
+  }
+  if(n)LS.flush();
+  return n;
+}
+function costFields(p,pc,lc){
+  return '<div class="grid2"><div><label>Parts cost</label><input id="'+p+'Pc" type="number" inputmode="decimal" placeholder="0.00"'+
+      (Number(pc)?' value="'+Number(pc).toFixed(2)+'"':"")+'></div>'+
+    '<div><label>Labor cost</label><input id="'+p+'Lc" type="number" inputmode="decimal" placeholder="0.00"'+
+      (Number(lc)?' value="'+Number(lc).toFixed(2)+'"':"")+'></div></div>'+
+    '<div class="totrow"><span>Total</span><b id="'+p+'Tot">'+money((Number(pc)||0)+(Number(lc)||0))+'</b></div>';
+}
+function bindCost(p){
+  function tot(){document.getElementById(p+"Tot").textContent=money((num(p+"Pc")||0)+(num(p+"Lc")||0));}
+  document.getElementById(p+"Pc").oninput=tot;
+  document.getElementById(p+"Lc").oninput=tot;
+  tot();
+}
+
+function newerThan(aDate,aMi,bDate,bMi){
+  var c=String(aDate||"").localeCompare(String(bDate||""));
+  return c>0||(c===0&&(Number(aMi)||0)>(Number(bMi)||0));
+}
+/* After a record's date, mileage or items change, move the clocks it set. An item whose clock
+   came from this record follows it; any other item only moves forward, so a Last done set by
+   hand that is newer than every record is kept. */
+function resyncItems(ids,old){
+  var moved=0;
+  ids.forEach(function(id){
+    var it=itemById(id); if(!it)return;
+    var recs=state.history.filter(function(r){return (r.itemIds||[]).indexOf(id)>=0;});
+    recs.sort(function(a,b){return newerThan(a.date,a.mileage,b.date,b.mileage)?-1:(newerThan(b.date,b.mileage,a.date,a.mileage)?1:0);});
+    var cand=recs[0]||null;
+    var fromOld=String(it.lastDate||"")===String(old.date||"")&&(Number(it.lastMi)||0)===(Number(old.mileage)||0);
+    var patch=null;
+    if(fromOld)patch=cand?{lastMi:Number(cand.mileage)||0,lastDate:cand.date||""}:{lastMi:0,lastDate:""};
+    else if(cand&&newerThan(cand.date,cand.mileage,it.lastDate,it.lastMi))
+      patch={lastMi:Number(cand.mileage)||0,lastDate:cand.date||""};
+    if(it.measure){
+      var pm=null;
+      for(var i=0;i<recs.length;i++){
+        var m=recs[i].measures; if(!m)continue;
+        if(it.measure==="front"&&m.lf!=null){pm={a:m.lf,b:m.rf,date:recs[i].date,mi:recs[i].mileage};break;}
+        if(it.measure==="rear"&&m.lr!=null){pm={a:m.lr,b:m.rr,date:recs[i].date,mi:recs[i].mileage};break;}
+      }
+      patch=patch||{}; patch.lastMeasure=pm;
+    }
+    if(patch){
+      if(patch.lastDate!==undefined&&(patch.lastDate!==it.lastDate||patch.lastMi!==(Number(it.lastMi)||0)))moved++;
+      merge(it,patch); save("items/"+it.id,it);
+    }
+  });
+  return moved;
+}
+
+function openHistEdit(id){
+  var r=state.history.filter(function(x){return x.id===id;})[0]; if(!r)return;
+  var had=r.itemIds||[];
+  var tied=had.map(function(i){var x=itemById(i);return x?x.component:null;}).filter(Boolean);
+  var orphans=(r.items||[]).filter(function(n){return tied.indexOf(n)<0;});
+  var list=state.items.slice().sort(function(a,b){return String(a.component).localeCompare(String(b.component));});
+  var picks=list.map(function(it){
+    return '<label class="pick"><input type="checkbox" class="pk" value="'+esc(it.id)+'"'+
+      (had.indexOf(it.id)>=0?" checked":"")+'>'+PBOX+
+      '<span class="pick-n">'+esc(it.component)+'<div class="pick-d">'+esc(it.module?modName(it.module):"")+'</div></span></label>';}).join("");
+  var ms=r.measures||{};
+  function mv(k){return ms[k]!=null?' value="'+esc(ms[k])+'"':"";}
+  open(sheetHead("Edit service record",fdate(r.date)+(Number(r.mileage)?"  ·  "+nf(r.mileage)+" mi":""))+
+    '<div class="grid2"><div><label>Date</label><input id="hDt" type="date" value="'+esc(r.date||"")+'"></div>'+
+    '<div><label>Odometer</label><input id="hMi" type="number" inputmode="numeric" value="'+(Number(r.mileage)||"")+'"></div></div>'+
+    '<label>What was done</label><div class="picks">'+(picks||'<div class="pick-d" style="padding:10px">Nothing tracked yet.</div>')+'</div>'+
+    (orphans.length?'<div class="hint">Also on this record, no longer tracked: '+esc(orphans.join(", "))+'. Kept as is.</div>':"")+
+    '<div id="mBox" style="display:none">'+
+      '<label>Brake pad thickness (mm)</label>'+
+      '<div id="mFrontRow" style="display:none"><div class="grid2">'+
+        '<div><label>Left front</label><input id="mLF" type="number" inputmode="decimal" placeholder="mm"'+mv("lf")+'></div>'+
+        '<div><label>Right front</label><input id="mRF" type="number" inputmode="decimal" placeholder="mm"'+mv("rf")+'></div>'+
+      '</div></div>'+
+      '<div id="mRearRow" style="display:none"><div class="grid2">'+
+        '<div><label>Left rear</label><input id="mLR" type="number" inputmode="decimal" placeholder="mm"'+mv("lr")+'></div>'+
+        '<div><label>Right rear</label><input id="mRR" type="number" inputmode="decimal" placeholder="mm"'+mv("rr")+'></div>'+
+      '</div></div>'+
+      '<div class="hint">Optional here. Anything at or under 3mm opens an issue.</div>'+
+    '</div>'+
+    '<div class="fhd">Work</div>'+
+    '<label>Shop</label><input id="hSh" placeholder="Where you took it" value="'+esc(r.shop||"")+'">'+
+    '<label>Parts used</label><input id="hPt" placeholder="Part name or number" value="'+esc(r.parts||"")+'">'+
+    costFields("h",r.partsCost,r.laborCost)+
+    '<label>Notes</label><textarea id="hNo" placeholder="What was done, what they recommended, what to watch">'+esc(r.notes||"")+'</textarea>'+
+    '<div class="sheet-btns"><button class="btn btn-s" id="x">Cancel</button><button class="btn btn-p" id="s">Save</button></div>');
+  document.getElementById("x").onclick=function(){openHist(r.id);};
+  bindCost("h");
+  function picked(){return [].slice.call(document.querySelectorAll(".pk:checked")).map(function(c){return c.value;});}
+  function sync(){
+    [].slice.call(document.querySelectorAll(".pick")).forEach(function(l){
+      var i=l.querySelector(".pk"); l.classList.toggle("on",!!(i&&i.checked));});
+    var m=measuredItems(picked());
+    document.getElementById("mFrontRow").style.display=m.front?"":"none";
+    document.getElementById("mRearRow").style.display=m.rear?"":"none";
+    document.getElementById("mBox").style.display=(m.front||m.rear)?"":"none";
+  }
+  [].slice.call(document.querySelectorAll(".pk")).forEach(function(c){c.onchange=sync;});
+  sync();
+  document.getElementById("s").onclick=function(){
+    var mi=num("hMi"), dt=val("hDt");
+    if(!dt){toast("Enter the date");return;}
+    if(mi==null||mi<0){toast("Enter the odometer reading");return;}
+    var ids=picked(), m=measuredItems(ids), meas={}, any=false;
+    function pair(a,b,ka,kb,side){
+      var x=num(a), y=num(b);
+      if(x==null&&y==null)return true;
+      if(x==null||y==null||x<=0||y<=0){toast("Enter both "+side+" pad measurements, or neither");return false;}
+      meas[ka]=x; meas[kb]=y; any=true; return true;
+    }
+    if(m.front&&!pair("mLF","mRF","lf","rf","front"))return;
+    if(m.rear&&!pair("mLR","mRR","lr","rr","rear"))return;
+    var old={date:r.date,mileage:r.mileage,itemIds:had.slice(),measures:r.measures};
+    var names=ids.map(function(i){var x=itemById(i);return x?x.component:"";}).filter(Boolean).concat(orphans);
+    merge(r,{date:dt,mileage:mi,items:names,itemIds:ids,shop:val("hSh"),parts:val("hPt"),notes:val("hNo")});
+    merge(r,costParts(num("hPc"),num("hLc")));
+    if(any)r.measures=meas; else delete r.measures;
+    save("history/"+r.id,r);
+    var clockChanged=old.date!==dt||(Number(old.mileage)||0)!==mi||
+      old.itemIds.join(",")!==ids.join(",")||JSON.stringify(old.measures||null)!==JSON.stringify(r.measures||null);
+    var moved=0, flagged=false;
+    if(clockChanged){
+      var aff=old.itemIds.slice(); ids.forEach(function(i){if(aff.indexOf(i)<0)aff.push(i);});
+      moved=resyncItems(aff,old);
+      if(m.front&&meas.lf!=null&&makeBrakeIssue(m.front,"front",[meas.lf,meas.rf],mi,dt))flagged=true;
+      if(m.rear&&meas.lr!=null&&makeBrakeIssue(m.rear,"rear",[meas.lr,meas.rr],mi,dt))flagged=true;
+    }
+    if(mi>(Number(state.veh.mileage)||0)){merge(state.veh,{mileage:mi,asOf:dt});save("vehicles/"+state.vid,state.veh);}
+    close(); render();
+    toast(flagged?"Saved — pads at or under 3mm, issue opened":(moved?"Record saved — clocks updated":"Record saved"));
+  };
+}
+
+/* Keep the names stored on past records in step when an item is renamed. */
+function renameInHistory(it,oldName){
+  if(!oldName||oldName===it.component)return;
+  state.history.forEach(function(r){
+    if((r.itemIds||[]).indexOf(it.id)<0)return;
+    var i=(r.items||[]).indexOf(oldName);
+    if(i>=0){r.items[i]=it.component; save("history/"+r.id,r);}
+  });
+}
+
 function grabLog(){
-  return {dt:val("lDt"),mi:val("lMi"),sh:val("lSh"),co:val("lCo"),no:val("lNo"),
+  return {dt:val("lDt"),mi:val("lMi"),sh:val("lSh"),pt:val("lPt"),pc:val("lPc"),lc:val("lLc"),no:val("lNo"),
     ids:[].slice.call(document.querySelectorAll(".pk:checked")).map(function(c){return c.value;})};
 }
 function openIssue(id,tabbed){
@@ -2114,12 +2289,14 @@ function openLog(d,tabbed){
       'Shops commonly grade it 6mm and up green, 4\u20135mm yellow, 3mm or less red. '+
       'Anything at or under 3mm opens an issue automatically.</div>'+
     '</div>'+
-    '<div class="grid2"><div><label>Shop</label><input id="lSh" placeholder="Where you took it" value="'+esc(d.sh||"")+'"></div>'+
-    '<div><label>Cost ($)</label><input id="lCo" type="number" inputmode="decimal" placeholder="optional" value="'+esc(d.co||"")+'"></div></div>'+
+    '<label>Shop</label><input id="lSh" placeholder="Where you took it" value="'+esc(d.sh||"")+'">'+
+    '<label>Parts used</label><input id="lPt" placeholder="optional" value="'+esc(d.pt||"")+'">'+
+    costFields("l",d.pc,d.lc)+
     '<label>Notes</label><textarea id="lNo" placeholder="Measurements, what they recommended, what to watch">'+esc(d.no||"")+'</textarea>'+
     '<div class="sheet-btns"><button class="btn btn-s" id="x">Cancel</button><button class="btn btn-p" id="s">Save</button></div>');
   document.getElementById("x").onclick=close;
   if(tabbed)bindEntry("service");
+  bindCost("l");
   document.getElementById("addNew").onclick=function(){openAdd(grabLog());};
   function syncMeasure(){
     var ids=[].slice.call(document.querySelectorAll(".pk:checked")).map(function(c){return c.value;});
@@ -2152,7 +2329,8 @@ function openLog(d,tabbed){
       if(lr==null||rr==null||lr<=0||rr<=0){toast("Enter both rear pad measurements");return;}
       meas.lr=lr; meas.rr=rr;
     }
-    var rec={id:uid(),date:dt,mileage:mi,items:names,itemIds:ids,shop:val("lSh"),cost:val("lCo")===""?"":Number(val("lCo")),notes:val("lNo")};
+    var rec={id:uid(),date:dt,mileage:mi,items:names,itemIds:ids,shop:val("lSh"),parts:val("lPt"),notes:val("lNo")};
+    merge(rec,costParts(num("lPc"),num("lLc")));
     if(m.front||m.rear)rec.measures=meas;
     state.history.push(rec); save("history/"+rec.id,rec);
     ids.forEach(function(i){var it=state.items.filter(function(x){return x.id===i;})[0]; if(!it)return;
@@ -2356,7 +2534,7 @@ function exportAll(){
 }
 function importAll(obj){
   if(!obj||obj.app!=="pitlane"||!obj.store||typeof obj.store!=="object")return false;
-  LS.map=obj.store; LS.flush();
+  LS.map=obj.store; migrateCosts(); LS.flush();
   state.vid=""; state.exp={};
   refresh();
   return true;
@@ -2423,6 +2601,7 @@ function ingest(){
 
 (function(){
   LS.load();
+  migrateCosts();
   state.rows=LS.rows();
   LOADED.i=true;
   booted=true;

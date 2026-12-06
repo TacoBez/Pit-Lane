@@ -419,13 +419,13 @@ body.garaged .fab{display:none}
 .g-acts .gear{margin-left:0;display:flex;align-items:center;justify-content:center}
 .g-plus{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
 .g-plus:active{color:var(--on-acc);filter:brightness(1.1)}
-.g-edit{background:var(--card2);border:1px solid var(--line);color:var(--dim);
-  border-radius:8px;padding:9px 14px;font:inherit;font-size:13px;font-weight:650;cursor:pointer}
+.g-edit{background:transparent;border:1px solid rgba(var(--acc-rgb),.55);color:var(--acc);
+  border-radius:999px;padding:6px 15px;font:inherit;font-size:13px;font-weight:650;cursor:pointer}
+.g-edit:active{background:rgba(var(--acc-rgb),.12)}
 .g-edit.on{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
 .g-hi{margin:34px 0 4px;font-size:13px;color:var(--dim2);font-weight:600;letter-spacing:.02em}
-.g-head{display:flex;align-items:center;gap:12px}
-.g-ttl{flex:1;min-width:0}
-.g-head .g-edit{flex:none;margin-bottom:14px}
+.g-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.g-head .g-edit{flex:none}
 .g-h1{margin:0;font-size:clamp(30px,8.5vw,40px);line-height:1.05;letter-spacing:-.03em;font-weight:800}
 .g-h1 em{font-style:normal;color:var(--acc)}
 .g-sub{margin:8px 0 22px;color:var(--dim);font-size:14px}
@@ -609,8 +609,8 @@ body.rp-on{overflow:hidden}
 <div class="sheet-bg" id="sbg"><div class="sheet" id="sheet"></div></div>
 
 <script>
-var APP_VER="0.16.4";
-var APP_BUILD="32";
+var APP_VER="0.16.5";
+var APP_BUILD="33";
 var APP_FULL=APP_VER+" ("+APP_BUILD+")";
 var INBOX=(function(){
   var q={},m=/[?&](mi|d|v|scuid|scerr)=([^&]*)/g,r;
@@ -3298,10 +3298,10 @@ function renderGarage(still){
       '<button class="g-alt" id="gEx">Or look around with an example vehicle</button>'+
       '<div class="g-feats"><span>Service reminders</span><span>Full history</span><span>Spend tracking</span></div></div>';
   }else{
-    h+='<div class="g-head"><div class="g-ttl"><div class="g-hi">'+greeting()+'</div>'+
-      '<h1 class="g-h1">'+(gEditing?"Edit garage":"Pick a ride")+'</h1>'+
-      '<p class="g-sub">'+vs.length+" vehicle"+(vs.length>1?"s":"")+" in your garage</p></div>"+
+    h+='<div class="g-hi">'+greeting()+'</div>'+
+      '<div class="g-head"><h1 class="g-h1">'+(gEditing?"Edit garage":"Pick a ride")+'</h1>'+
       '<button class="g-edit'+(gEditing?" on":"")+'" id="gEdit">'+(gEditing?"Done":"Edit")+'</button></div>'+
+      '<p class="g-sub">'+vs.length+" vehicle"+(vs.length>1?"s":"")+" in your garage</p>"+
       '<div class="g-list">'+vs.map(gCard).join("")+
       (gEditing?"":'<button class="g-add" id="gAdd" style="animation-delay:'+(60+vs.length*70)+'ms"><i>'+PLUS.replace(/18/g,"16")+'</i>Add a vehicle</button>')+'</div>';
   }

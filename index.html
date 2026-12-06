@@ -295,7 +295,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc)}
   border-radius:8px;width:38px;height:38px;cursor:pointer;flex:0 0 auto;padding:0;
   display:flex;align-items:center;justify-content:center}
 .gear:active{color:var(--acc);border-color:var(--acc)}
-.hdr .gear+.gear{margin-left:8px}
+.hdr .gear+.gear{margin-left:-3px} /* .hdr gap is 11px; the pair sits 8px apart like the garage buttons */
 .seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:3px;gap:3px;flex:0 0 auto}
 .seg button{border:none;background:none;color:var(--dim);font-size:12.5px;font-weight:650;
   padding:8px 13px;border-radius:7px;cursor:pointer;font-family:inherit}
@@ -606,8 +606,8 @@ body.rp-on{overflow:hidden}
 <div class="sheet-bg" id="sbg"><div class="sheet" id="sheet"></div></div>
 
 <script>
-var APP_VER="0.16.2";
-var APP_BUILD="30";
+var APP_VER="0.16.3";
+var APP_BUILD="31";
 var APP_FULL=APP_VER+" ("+APP_BUILD+")";
 var INBOX=(function(){
   var q={},m=/[?&](mi|d|v|scuid|scerr)=([^&]*)/g,r;
@@ -861,7 +861,7 @@ function render(){
   h+=state.tab==="hist"?renderHist():renderItems(state.tab==="due");
   v.innerHTML=h;
   bind();
-  if(typeof garage!=="undefined"&&garageOpen())renderGarage();
+  if(typeof garage!=="undefined"&&garageOpen())renderGarage(true);
 }
 
 var ISS={open:["OPEN","b-overdue","issopen"],waiting:["WAITING ON PART","b-soon","isswait"],
@@ -1076,7 +1076,7 @@ function spendSummary(list){
 
 function renderHist(){
   if(!state.history.length)
-    return '<div class="empty">No service logged yet.<br>Tap \u201c+ Log a service\u201d in the Service Bay after a visit.</div>';
+    return '<div class="empty">No service logged yet.</div>';
   var list=histFiltered();
   var bar='<div class="fbar">'+
     '<button class="fpill'+(state.hFilter.kind!=="all"?" act":"")+'" id="fBtn">'+
@@ -1394,7 +1394,7 @@ function lrow(kind,val,label,n){
 
 function openFilter(){
   var c=histCounts();
-  var h=sheetHead("Filter history","Narrow the list. Spending totals follow whatever you pick.");
+  var h=sheetHead("Filter history","");
   h+='<div class="glist">'+lrow("all","","All services",state.history.length)+'</div>';
   h+='<div class="mgrp" style="margin-top:18px">By group</div><div class="glist">';
   h+=modsPresent().map(function(k){
@@ -1407,7 +1407,6 @@ function openFilter(){
       '<button class="arw" data-g="'+esc(k)+'" aria-label="Items in '+esc(modName(k))+'">\u203A</button>'+
     '</div>';
   }).join("")+'</div>';
-  h+='<div class="hint">Tap a group to filter by it, or the arrow to pick one item inside it.</div>';
   h+='<div class="sheet-btns"><button class="btn btn-p" id="x">Done</button></div>';
   open(h);
   document.getElementById("x").onclick=close;
@@ -1421,7 +1420,7 @@ function openFilterGroup(mod){
   var list=state.items.filter(function(it){return (it.module||"")===mod;})
     .sort(function(a,b){return (a.sort||0)-(b.sort||0)||String(a.component).localeCompare(String(b.component));});
   var h='<button class="backb" id="bk">\u2039 Filter</button>'+
-    sheetHead(modName(mod),(c.mod[mod]||0)+" of your services touched this group");
+    sheetHead(modName(mod),"");
   h+='<div class="glist">'+lrow("module",mod,"All "+modName(mod),c.mod[mod]||0)+'</div>';
   h+='<div class="mgrp" style="margin-top:18px">Items</div><div class="glist">'+
      list.map(function(it){return lrow("item",it.id,it.component,c.itm[it.id]||0);}).join("")+
@@ -1509,7 +1508,7 @@ var XICON='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="c
   'stroke-width="2.3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 function sheetHead(title,sub){
   return '<div class="sheet-hd"><div class="sheet-hd-t"><h3>'+esc(title)+'</h3>'+
-    '<div class="sub">'+esc(sub||"")+'</div></div>'+
+    (sub?'<div class="sub">'+esc(sub)+'</div>':"")+'</div>'+
     '<button class="sheetx" id="sheetX" aria-label="Close">'+XICON+'</button></div>';
 }
 function entryHead(active,sub){
@@ -1517,7 +1516,7 @@ function entryHead(active,sub){
       '<button class="atab'+(active==="service"?" on":"")+'" data-atab="service">Service</button>'+
       '<button class="atab'+(active==="other"?" on":"")+'" data-atab="other">Other</button>'+
     '</div>'+
-    '<div class="sub" style="margin-bottom:10px">'+esc(sub||"")+'</div>';
+    (sub?'<div class="sub" style="margin-bottom:10px">'+esc(sub)+'</div>':"");
 }
 function bindEntry(active){
   state.addTab=active;
@@ -1758,7 +1757,7 @@ function openSettings(){
 
 function panel(title,sub,body,onSave){
   open('<button class="backb" id="bk">\u2039 Settings</button>'+
-    '<h3>'+esc(title)+'</h3><div class="sub">'+sub+'</div>'+body+
+    '<h3>'+esc(title)+'</h3>'+(sub?'<div class="sub">'+sub+'</div>':"")+body+
     '<div class="sheet-btns"><button class="btn btn-s" id="x">Back</button>'+
     (onSave?'<button class="btn btn-p" id="s">Save</button>':"")+'</div>');
   document.getElementById("bk").onclick=openSettings;
@@ -1780,7 +1779,7 @@ function setCar(){
   var uid=v.scuid||"";
   var last=v.scAt||"";
   var h=sheetHead("Connected car",
-    uid?("Linked to "+esc(nm)+". Pit Lane can read its odometer straight from the vehicle.")
+    uid?("Linked to "+esc(nm)+".")
        :("Link "+esc(nm)+" once and its odometer updates itself."));
   if(!uid){
     h+='<div class="hint" style="margin-top:2px">You sign in on the manufacturer\u2019s own page \u2014 '+
@@ -1863,12 +1862,11 @@ function pullOdometer(manual,cb,vid){
 }
 function setVehicle(){
   var v=state.veh||{};
-  panel("Vehicle","Details for "+esc(v.name||"this vehicle")+". The name shows at the top of the app.",
+  panel("Vehicle","",
     '<label>Name</label><input id="vNm" placeholder="What you call it" value="'+esc(v.name||"")+'">'+
     '<label>Year, make and model</label><input id="vYm" placeholder="Year, make, model, trim" value="'+esc(v.yearModel||"")+'">'+
     '<label>VIN</label><input id="vVn" placeholder="optional" value="'+esc(v.vin||"")+'">'+
     '<label>License plate</label><input id="vPl" placeholder="optional" value="'+esc(v.plate||"")+'">'+
-    '<div class="hint">Handy to have the VIN here when a parts counter asks for it.</div>'+
     '<div class="grid2" style="margin-top:4px"><div><label>Tracking starts at</label>'+
       '<input id="vSt" type="number" inputmode="numeric" placeholder="0" value="'+(Number(v.startMi)||"")+'"></div>'+
     '<div><label>On date</label><input id="vSd" type="date" value="'+esc(v.startDate||"")+'"></div></div>'+
@@ -1914,7 +1912,7 @@ function setReminders(){
     '<div class="hint">Miles of warning before an item is due. Leave it empty for automatic, which is 15% of the interval and never less than 500 miles \u2014 so 525 miles of notice on a 3,500 mile oil change, 2,250 on a 15,000 mile item.</div>'+
     '<label>Time warning</label>'+
     '<input id="rMo" type="number" inputmode="numeric" placeholder="1" value="'+(Number(state.settings.warnMonths)||"")+'">'+
-    '<div class="hint">Months of warning before a time-based limit lands.</div>',
+    '',
     function(){
       setField("warnMi",num("rMi")||0);
       setField("warnMonths",num("rMo")||1);
@@ -1922,20 +1920,20 @@ function setReminders(){
 }
 
 function setService(){
-  panel("Service defaults","Saves typing every time you log a visit.",
+  panel("Service defaults","",
     '<label>Default shop</label><input id="dSh" placeholder="Where you take it" value="'+esc(state.settings.shop||"")+'">'+
-    '<div class="hint">This name fills in automatically on a new service log. You can always overwrite it for a one-off visit.</div>',
+    '',
     function(){setField("shop",val("dSh"));});
 }
 
 function setDisplay(){
   var t=state.settings.defaultTab||"due";
-  panel("Display","How the app looks when you open it.",
+  panel("Display","",
     '<label>Opening tab</label><select id="pTab">'+
       '<option value="due"'+(t==="due"?" selected":"")+'>Service Bay</option>'+
       '<option value="all"'+(t==="all"?" selected":"")+'>All items</option>'+
       '<option value="hist"'+(t==="hist"?" selected":"")+'>History</option></select>'+
-    '<div class="hint">Service Bay is the useful default \u2014 it holds open issues and anything due soon, and goes quiet when there is nothing to think about.</div>',
+    '',
     function(){setField("defaultTab",val("pTab"));state.tab=val("pTab");setTab();});
 }
 
@@ -1955,11 +1953,9 @@ function setAppearance(){
       return '<button class="acc'+(h.toLowerCase()===String(ac).toLowerCase()?" on":"")+
         '" data-acc="'+h+'" style="background:'+h+'" aria-label="'+h+'"></button>';
     }).join("");
-    panel("Appearance","Changes apply the moment you tap and save on their own.",
+    panel("Appearance","",
       '<label>Background</label><div class="swrap">'+tiles+'</div>'+
-      '<label>Accent colour</label><div class="swrap">'+dots+'</div>'+
-      '<div class="hint">The accent drives the odometer, the selected tab, buttons, '+
-      'links, charts and highlighted notes throughout the app.</div>',null);
+      '<label>Accent colour</label><div class="swrap">'+dots+'</div>',null);
     sheet.querySelectorAll("[data-thm]").forEach(function(el){
       el.onclick=function(){
         state.settings.theme=el.getAttribute("data-thm");
@@ -1997,7 +1993,6 @@ function setData(){
     '<div class="fhd">Paste a backup</div>'+
     '<textarea id="pTx" placeholder="Paste backup text here"></textarea>'+
     '<button class="btn btn-s wide" id="pBtn">Restore from pasted text</button>'+
-    '<div class="hint">Use this to bring a garage over from another copy of Pit Lane.</div>'+
     '<div class="fhd">Copy as text</div>'+
     '<textarea id="dTx" readonly style="min-height:110px;font-size:12px">'+
       esc(JSON.stringify(exportAll()))+'</textarea>'+
@@ -2130,7 +2125,7 @@ function loadExample(){
 }
 function openAddVehicle(){
   var cur=state.veh&&state.veh.name?state.veh.name:"the current vehicle";
-  open(sheetHead("Add a vehicle","Details first. You can fill in what you know of its service history straight after.")+
+  open(sheetHead("Add a vehicle","")+
     '<label>Name</label><input id="nvNm" placeholder="What you call it">'+
     '<label>Year, make and model</label><input id="nvYm" placeholder="Year, make, model, trim">'+
     '<div class="grid2"><div><label>Current mileage</label><input id="nvMi" type="number" inputmode="numeric" placeholder="e.g. 48000"></div>'+
@@ -2205,7 +2200,7 @@ function openFirstHistory(v,mode){
 }
 
 function openOdo(){
-  open('<h3>Update odometer</h3><div class="sub">Everything due is figured from this.</div>'+
+  open('<h3>Update odometer</h3>'+
     '<label>Current mileage</label><input id="fMi" type="number" inputmode="numeric" value="'+(Number(state.veh.mileage)||"")+'">'+
     '<label>As of date</label><input id="fAs" type="date" value="'+esc(state.veh.asOf||today())+'">'+
     '<div class="sheet-btns"><button class="btn btn-s" id="x">Cancel</button><button class="btn btn-p" id="s">Save</button></div>');
@@ -2239,8 +2234,6 @@ function openDueItem(id){
   if(it.partNumber)h+='<div class="kv"><span>Part number</span><span>'+esc(it.partNumber)+'</span></div>';
   if(it.price!=null&&it.price!=="")h+='<div class="kv"><span>Price</span><span>'+esc(money(it.price))+'</span></div>';
   if(it.notes)h+='<div class="note">'+esc(String(it.notes).replace(/\|/g," \u00b7 "))+'</div>';
-  h+='<div class="hint">Intervals and past service are edited under All items. '+
-     'This screen logs the work you have just had done.</div>';
   h+='<div class="sheet-btns"><button class="btn btn-s" id="x">Close</button>'+
      '<button class="btn btn-p" id="s">Service</button></div>';
   open(h);
@@ -2615,9 +2608,9 @@ function openIssue(id,tabbed){
     openedMi:Number(state.veh.mileage)||0,notes:"",resolution:"",resolved:"",resolvedMi:0};
   var st=r.status||"open", done=(st==="resolved");
   var h=(isNew&&tabbed)
-    ? entryHead("other","Anything to chase that isn\u2019t an interval \u2014 a warranty claim, a part on order, a noise.")
+    ? entryHead("other","")
     : sheetHead(isNew?"Add an issue":r.title,
-        isNew?"Something to chase that isn't a maintenance interval."
+        isNew?""
           :(issMeta(st)[0]+(r.opened?"  \u00b7  opened "+fdate(r.opened):"")));
 
   if(done){
@@ -2700,7 +2693,6 @@ function openResolve(r){
      '<div class="grid2"><div><label>Date resolved</label><input id="rDt" type="date" value="'+esc(r.resolved||today())+'"></div>'+
      '<div><label>Mileage</label><input id="rMi" type="number" inputmode="numeric" value="'+
        (Number(r.resolvedMi)||Number(state.veh.mileage)||"")+'"></div></div>'+
-     '<div class="hint">This closes the issue and files it under Show resolved. You can reopen it any time.</div>'+
      '<div class="sheet-btns"><button class="btn btn-s" id="x">Back</button>'+
      '<button class="btn btn-p" id="s">Confirm and close</button></div>';
   open(h);
@@ -2752,8 +2744,8 @@ function openLog(d,tabbed){
     return '<label class="pick"><input type="checkbox" class="pk" value="'+esc(it.id)+'"'+
       (pre.indexOf(it.id)>=0?" checked":"")+'>'+PBOX+
       '<span class="pick-n">'+esc(it.component)+'<div class="pick-d">'+esc(c.why)+'</div></span></label>';}).join("");
-  open((tabbed?entryHead("service","Record a visit that happened. Ticked items get their clock reset to it.")
-        :'<h3>Log a service</h3><div class="sub">Record a visit that happened. Ticked items get their clock reset to it.</div>')+
+  open((tabbed?entryHead("service","")
+        :'<h3>Log a service</h3>')+
     '<div class="grid2"><div><label>Date</label><input id="lDt" type="date" value="'+esc(d.dt||today())+'"></div>'+
     '<div><label>Odometer</label><input id="lMi" type="number" inputmode="numeric" value="'+esc(d.mi!=null&&d.mi!==""?d.mi:(Number(state.veh.mileage)||""))+'"></div></div>'+
     '<label>What was done</label><div class="picks">'+(picks||'<div class="pick-d" style="padding:10px">Nothing tracked yet.</div>')+'</div>'+
@@ -2840,8 +2832,7 @@ function openLog(d,tabbed){
 }
 
 function openAdd(back){
-  open('<h3>Track a new item</h3><div class="sub">'+(back?"It gets added to this visit once you save."
-    :"Something you want the tracker to watch \u2014 alignment, tires, an accessory.")+'</div>'+
+  open('<h3>Track a new item</h3>'+
     '<label>Name</label><input id="aNm" placeholder="Wheel Alignment">'+
     '<label>Group</label><select id="aMd"><option>ENGINE</option><option>BRAKES</option><option>DRIVETRAIN</option>'+
     '<option selected>SUSPENSION</option><option>MISCELLANEOUS</option></select>'+
@@ -3309,7 +3300,7 @@ function renderGarage(still){
       '<h1 class="g-h1">'+(gEditing?"Edit garage":"Pick a ride")+'</h1>'+
       '<p class="g-sub">'+vs.length+" vehicle"+(vs.length>1?"s":"")+" in your garage</p>"+
       '<div class="g-list">'+vs.map(gCard).join("")+
-      (gEditing?"":'<button class="g-add" id="gAdd" style="animation-delay:'+(60+vs.length*70)+'ms"><i>+</i>Add a vehicle</button>')+'</div>';
+      (gEditing?"":'<button class="g-add" id="gAdd" style="animation-delay:'+(60+vs.length*70)+'ms"><i>'+PLUS.replace(/18/g,"16")+'</i>Add a vehicle</button>')+'</div>';
   }
   h+='<div class="g-foot"><button id="gRest">Restore from a backup</button>'+
     '<input type="file" id="gFile" accept="application/json,.json" hidden>'+

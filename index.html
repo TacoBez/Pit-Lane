@@ -607,8 +607,8 @@ body.rp-on{overflow:hidden}
 <div class="sheet-bg" id="sbg"><div class="sheet" id="sheet"></div></div>
 
 <script>
-var APP_VER="0.16.5";
-var APP_BUILD="33";
+var APP_VER="0.16.6";
+var APP_BUILD="34";
 var APP_FULL=APP_VER+" ("+APP_BUILD+")";
 var INBOX=(function(){
   var q={},m=/[?&](mi|d|v|scuid|scerr)=([^&]*)/g,r;
@@ -1788,7 +1788,7 @@ function setCar(){
       'it cannot unlock anything, start anything, or see where you are. '+
       'Needs an active connected-services subscription on a 2015 or newer vehicle.</div>'+
       '<label style="margin-top:16px">Enter link code</label>'+
-      '<input id="lkc" placeholder="Paste the code from the link page">'+
+      '<input id="lkc" placeholder="Paste code">'+
       '<div class="hint">Only needed if the link page opened in Safari instead of here \u2014 '+
       'the two keep separate storage, so the code has to come across by hand.</div>'+
       '<div class="sheet-btns"><button class="btn btn-s" id="x2">Cancel</button>'+
@@ -1864,10 +1864,10 @@ function pullOdometer(manual,cb,vid){
 function setVehicle(){
   var v=state.veh||{};
   panel("Vehicle","",
-    '<label>Name</label><input id="vNm" placeholder="What you call it" value="'+esc(v.name||"")+'">'+
-    '<label>Year, make and model</label><input id="vYm" placeholder="Year, make, model, trim" value="'+esc(v.yearModel||"")+'">'+
-    '<label>VIN</label><input id="vVn" placeholder="optional" value="'+esc(v.vin||"")+'">'+
-    '<label>License plate</label><input id="vPl" placeholder="optional" value="'+esc(v.plate||"")+'">'+
+    '<label>Name</label><input id="vNm" placeholder="Vehicle name" value="'+esc(v.name||"")+'">'+
+    '<label>Year, make and model</label><input id="vYm" placeholder="Year, make, model" value="'+esc(v.yearModel||"")+'">'+
+    '<label>VIN</label><input id="vVn" placeholder="VIN" value="'+esc(v.vin||"")+'">'+
+    '<label>License plate</label><input id="vPl" placeholder="Plate" value="'+esc(v.plate||"")+'">'+
     '<div class="grid2" style="margin-top:4px"><div><label>Tracking starts at</label>'+
       '<input id="vSt" type="number" inputmode="numeric" placeholder="0" value="'+(Number(v.startMi)||"")+'"></div>'+
     '<div><label>On date</label><input id="vSd" type="date" value="'+esc(v.startDate||"")+'"></div></div>'+
@@ -1922,7 +1922,7 @@ function setReminders(){
 
 function setService(){
   panel("Service defaults","",
-    '<label>Default shop</label><input id="dSh" placeholder="Where you take it" value="'+esc(state.settings.shop||"")+'">'+
+    '<label>Default shop</label><input id="dSh" placeholder="Shop or dealership" value="'+esc(state.settings.shop||"")+'">'+
     '',
     function(){setField("shop",val("dSh"));});
 }
@@ -2127,16 +2127,16 @@ function loadExample(){
 function openAddVehicle(){
   var cur=state.veh&&state.veh.name?state.veh.name:"the current vehicle";
   open(sheetHead("Add a vehicle","")+
-    '<label>Name</label><input id="nvNm" placeholder="What you call it">'+
-    '<label>Year, make and model</label><input id="nvYm" placeholder="Year, make, model, trim">'+
-    '<div class="grid2"><div><label>Current mileage</label><input id="nvMi" type="number" inputmode="numeric" placeholder="e.g. 48000"></div>'+
+    '<label>Name</label><input id="nvNm" placeholder="Vehicle name">'+
+    '<label>Year, make and model</label><input id="nvYm" placeholder="Year, make, model">'+
+    '<div class="grid2"><div><label>Current mileage</label><input id="nvMi" type="number" inputmode="numeric" placeholder="Miles"></div>'+
     '<div><label>As of date</label><input id="nvAs" type="date" value="'+today()+'"></div></div>'+
-    '<label>Start tracking from</label><input id="nvSt" type="number" inputmode="numeric" placeholder="defaults to the current mileage">'+
+    '<label>Start tracking from</label><input id="nvSt" type="number" inputmode="numeric" placeholder="Current mileage">'+
     '<div class="hint">Every clock starts here, so you only have to log services from today onward \u2014 '+
     'nothing reads overdue on day one. Put 0 instead if you own the full history and want to log it. '+
     'Any service you log below this mileage overrides it for that item.</div>'+
-    '<label>VIN</label><input id="nvVn" placeholder="optional">'+
-    '<label>License plate</label><input id="nvPl" placeholder="optional">'+
+    '<label>VIN</label><input id="nvVn" placeholder="VIN">'+
+    '<label>License plate</label><input id="nvPl" placeholder="Plate">'+
     '<label>Maintenance list</label><select id="nvSrc">'+
       '<option value="default">Standard list \u2014 recommended</option>'+
       (state.items.length?'<option value="copy">Copy from '+esc(cur)+'</option>':"")+
@@ -2272,8 +2272,8 @@ function openServiceIt(id){
        (it.price!=null&&it.price!==""?' value="'+Number(it.price).toFixed(2)+'"':"")+'></div>'+
      '<div><label>Labor cost</label><input id="sLc" type="number" inputmode="decimal" placeholder="0.00"></div></div>'+
      '<div class="totrow"><span>Total</span><b id="sTot">'+money(Number(it.price)||0)+'</b></div>'+
-     '<label>Shop</label><input id="sSh" placeholder="Where you took it" value="'+esc(state.settings.shop||"")+'">'+
-     '<label>Notes</label><textarea id="sNo" placeholder="What was done, what they recommended, what to watch"></textarea>'+
+     '<label>Shop</label><input id="sSh" placeholder="Shop or dealership" value="'+esc(state.settings.shop||"")+'">'+
+     '<label>Notes</label><textarea id="sNo" placeholder="Notes"></textarea>'+
      '<div class="sheet-btns"><button class="btn btn-s" id="x">Cancel</button>'+
      '<button class="btn btn-p" id="s">Save service</button></div>';
   open(h);
@@ -2349,11 +2349,11 @@ function openItem(id){
      '<label>Name</label><input id="eNm" value="'+esc(it.component||"")+'">'+
      '<label>Group</label><select id="eMd">'+groups.map(function(g){
        return '<option value="'+esc(g)+'"'+(g===it.module?" selected":"")+'>'+esc(modName(g))+'</option>';}).join("")+'</select>'+
-     '<div class="grid2"><div><label>Part</label><input id="ePt" placeholder="optional" value="'+esc(it.part||"")+'"></div>'+
-     '<div><label>Part number</label><input id="ePn" placeholder="optional" value="'+esc(it.partNumber||"")+'"></div></div>'+
-     '<label>Price</label><input id="ePr" type="number" inputmode="decimal" placeholder="optional" value="'+
+     '<div class="grid2"><div><label>Part</label><input id="ePt" placeholder="Part name" value="'+esc(it.part||"")+'"></div>'+
+     '<div><label>Part number</label><input id="ePn" placeholder="Part number" value="'+esc(it.partNumber||"")+'"></div></div>'+
+     '<label>Price</label><input id="ePr" type="number" inputmode="decimal" placeholder="Price" value="'+
        (it.price!=null&&it.price!==""?Number(it.price).toFixed(2):"")+'">'+
-     '<label>Notes</label><textarea id="eNo" placeholder="optional">'+esc(it.notes||"")+'</textarea>'+
+     '<label>Notes</label><textarea id="eNo" placeholder="Notes">'+esc(it.notes||"")+'</textarea>'+
      '<div class="fhd">Last done and interval</div>';
   h+='<label>Last done — mileage</label><input id="eLm" type="number" inputmode="numeric" value="'+(Number(it.lastMi)||"")+'">'+
      '<label>Last done — date</label><input id="eDt" type="date" value="'+esc(it.lastDate||"")+'">'+
@@ -2536,10 +2536,10 @@ function openHistEdit(id){
       '<div class="hint">Optional here. Anything at or under 3mm opens an issue.</div>'+
     '</div>'+
     '<div class="fhd">Work</div>'+
-    '<label>Shop</label><input id="hSh" placeholder="Where you took it" value="'+esc(r.shop||"")+'">'+
-    '<label>Parts used</label><input id="hPt" placeholder="Part name or number" value="'+esc(r.parts||"")+'">'+
+    '<label>Shop</label><input id="hSh" placeholder="Shop or dealership" value="'+esc(r.shop||"")+'">'+
+    '<label>Parts used</label><input id="hPt" placeholder="Parts" value="'+esc(r.parts||"")+'">'+
     costFields("h",r.partsCost,r.laborCost)+
-    '<label>Notes</label><textarea id="hNo" placeholder="What was done, what they recommended, what to watch">'+esc(r.notes||"")+'</textarea>'+
+    '<label>Notes</label><textarea id="hNo" placeholder="Notes">'+esc(r.notes||"")+'</textarea>'+
     '<div class="sheet-btns"><button class="btn btn-s" id="x">Cancel</button><button class="btn btn-p" id="s">Save</button></div>');
   document.getElementById("x").onclick=function(){openHist(r.id);};
   bindCost("h");
@@ -2629,14 +2629,14 @@ function openIssue(id,tabbed){
     if(r.resolution)h+='<div class="note"><b>How it was resolved</b><br>'+esc(r.resolution)+'</div>';
   }
 
-  h+='<label>What is it</label><input id="iTi" placeholder="Rear window seals on order" value="'+esc(r.title||"")+'">';
+  h+='<label>What is it</label><input id="iTi" placeholder="Issue" value="'+esc(r.title||"")+'">';
   if(!done)h+='<label>Status</label><select id="iSt">'+
        '<option value="open"'+(st==="open"?" selected":"")+'>Open</option>'+
        '<option value="waiting"'+(st==="waiting"?" selected":"")+'>Waiting on a part</option>'+
        '<option value="watching"'+(st==="watching"?" selected":"")+'>Watching</option></select>';
   h+='<div class="grid2"><div><label>Opened \u2014 date</label><input id="iDt" type="date" value="'+esc(r.opened||today())+'"></div>'+
      '<div><label>Opened \u2014 mileage</label><input id="iMi" type="number" inputmode="numeric" value="'+(Number(r.openedMi)||"")+'"></div></div>'+
-     '<label>Notes</label><textarea id="iNo" placeholder="What the shop said, part numbers, what to watch for">'+esc(r.notes||"")+'</textarea>';
+     '<label>Notes</label><textarea id="iNo" placeholder="Notes">'+esc(r.notes||"")+'</textarea>';
 
   if(!isNew)h+='<button class="btn '+(done?"btn-s":"btn-p")+' wide" id="resBtn">'+
     (done?"Reopen this issue":"Resolve this issue")+'</button>'+delRow("Delete this issue");
@@ -2690,7 +2690,7 @@ function openResolve(r){
   h+='<div class="hint" style="margin:0 0 4px">Opened '+esc(fdate(r.opened))+
      (Number(r.openedMi)?"  \u00b7  "+nf(r.openedMi)+" mi":"")+'</div>'+
      '<label>How was it resolved</label>'+
-     '<textarea id="rNo" placeholder="What actually fixed it, who did it, part numbers, what the shop said">'+esc(r.resolution||"")+'</textarea>'+
+     '<textarea id="rNo" placeholder="What fixed it">'+esc(r.resolution||"")+'</textarea>'+
      '<div class="grid2"><div><label>Date resolved</label><input id="rDt" type="date" value="'+esc(r.resolved||today())+'"></div>'+
      '<div><label>Mileage</label><input id="rMi" type="number" inputmode="numeric" value="'+
        (Number(r.resolvedMi)||Number(state.veh.mileage)||"")+'"></div></div>'+
@@ -2750,7 +2750,7 @@ function openLog(d,tabbed){
     '<div class="grid2"><div><label>Date</label><input id="lDt" type="date" value="'+esc(d.dt||today())+'"></div>'+
     '<div><label>Odometer</label><input id="lMi" type="number" inputmode="numeric" value="'+esc(d.mi!=null&&d.mi!==""?d.mi:(Number(state.veh.mileage)||""))+'"></div></div>'+
     '<label>What was done</label><div class="picks">'+(picks||'<div class="pick-d" style="padding:10px">Nothing tracked yet.</div>')+'</div>'+
-    '<button class="linkbtn" id="addNew">+ Something not on the list? Track it</button>'+
+    '<button class="linkbtn" id="addNew">+ Track new item</button>'+
     '<div id="mBox" style="display:none">'+
       '<label>Brake pad thickness (mm)</label>'+
       '<div id="mFrontRow" style="display:none"><div class="grid2">'+
@@ -2765,10 +2765,10 @@ function openLog(d,tabbed){
       'Shops commonly grade it 6mm and up green, 4\u20135mm yellow, 3mm or less red. '+
       'Anything at or under 3mm opens an issue automatically.</div>'+
     '</div>'+
-    '<label>Shop</label><input id="lSh" placeholder="Where you took it" value="'+esc(d.sh||"")+'">'+
-    '<label>Parts used</label><input id="lPt" placeholder="optional" value="'+esc(d.pt||"")+'">'+
+    '<label>Shop</label><input id="lSh" placeholder="Shop or dealership" value="'+esc(d.sh||"")+'">'+
+    '<label>Parts used</label><input id="lPt" placeholder="Parts" value="'+esc(d.pt||"")+'">'+
     costFields("l",d.pc,d.lc)+
-    '<label>Notes</label><textarea id="lNo" placeholder="Measurements, what they recommended, what to watch">'+esc(d.no||"")+'</textarea>'+
+    '<label>Notes</label><textarea id="lNo" placeholder="Notes">'+esc(d.no||"")+'</textarea>'+
     '<div class="sheet-btns"><button class="btn btn-s" id="x">Cancel</button><button class="btn btn-p" id="s">Save</button></div>');
   document.getElementById("x").onclick=close;
   if(tabbed)bindEntry("service");
@@ -2834,14 +2834,14 @@ function openLog(d,tabbed){
 
 function openAdd(back){
   open('<h3>Track a new item</h3>'+
-    '<label>Name</label><input id="aNm" placeholder="Wheel Alignment">'+
+    '<label>Name</label><input id="aNm" placeholder="Item name">'+
     '<label>Group</label><select id="aMd"><option>ENGINE</option><option>BRAKES</option><option>DRIVETRAIN</option>'+
     '<option selected>SUSPENSION</option><option>MISCELLANEOUS</option></select>'+
     '<label>Interval — whichever comes first</label>'+ivControl("a",{})+
     '<div class="grid2"><div><label>Last done (mi)</label><input id="aLm" type="number" inputmode="numeric"></div>'+
     '<div><label>Last done (date)</label><input id="aLd" type="date"></div></div>'+
-    '<label>Part / part number</label><input id="aPn" placeholder="optional">'+
-    '<label>Notes</label><textarea id="aNo" placeholder="optional"></textarea>'+
+    '<label>Part / part number</label><input id="aPn" placeholder="Part name or number">'+
+    '<label>Notes</label><textarea id="aNo" placeholder="Notes"></textarea>'+
     '<div class="sheet-btns"><button class="btn btn-s" id="x">'+(back?"Back":"Cancel")+'</button>'+
     '<button class="btn btn-p" id="s">Add</button></div>');
   document.getElementById("x").onclick=function(){if(back)openLog(back);else close();};

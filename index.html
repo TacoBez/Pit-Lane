@@ -1437,8 +1437,8 @@ function vehArt(k,cls){
 }
 /* No zooming anywhere (Bez): stop iOS pinch zoom; html touch-action:manipulation stops double-tap zoom. */
 ["gesturestart","gesturechange","gestureend"].forEach(function(e){document.addEventListener(e,function(ev){ev.preventDefault();},{passive:false});});
-var APP_VER="0.23.1";
-var APP_BUILD="50";
+var APP_VER="0.23.2";
+var APP_BUILD="51";
 var APP_FULL=APP_VER+" ("+APP_BUILD+")";
 var INBOX=(function(){
   var q={},m=/[?&](mi|d|v|scuid|scerr)=([^&]*)/g,r;
@@ -1542,7 +1542,7 @@ function applyAppearance(){
   r.setProperty("--ui",String((UI_SIZES[state.settings.uiSize]||UI_SIZES.s)[1]));
 }
 /* Text and layout size: one zoom factor on the app's containers, so everything keeps its proportions. */
-var UI_SIZES={xs:["Ultra compact",0.82],s:["Compact",0.9],m:["Default",1],l:["Large",1.1]};
+var UI_SIZES={xs:["Small",0.82],s:["Medium",0.9],m:["Large",1],l:["Extra large",1.1]};
 var state={items:[],history:[],issues:[],showRes:false,exp:{},
   hFilter:{kind:"all",val:""},hSort:"new",hKind:"all",
   vehicles:[],vid:"",veh:{mileage:0,asOf:""},rows:[],uid:"",root:"",
@@ -5402,7 +5402,7 @@ function openWhatsNew(){
   var rows=[
     ["look","oil","A new look","Tap any item to see its life left on a gauge. Fuel and cost charts too",inV],
     ["svc","wrench","One + for everything","Services, mods, documents and fuel. One visit can hold several jobs and mods",inV],
-    ["size","gear","Text size","Ultra compact, Compact, Default or Large, in Settings → Appearance",true],
+    ["size","gear","Text size","Small, Medium, Large or Extra large, in Settings → Appearance",true],
     ["report","doc","Professional report","A Pit Lane service history report to print or save as PDF",inV],
     ["mods","exhaust","Mods","Tiles under the odometer: mods, fuel, docs and costs",inV],
     ["fuel","pump","Fuel log","Fill-ups with real fuel economy",inV],

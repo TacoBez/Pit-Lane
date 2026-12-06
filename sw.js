@@ -1,4 +1,4 @@
-var CACHE = "pitlane-v50";
+var CACHE = "pitlane-v51";
 var FILES = ["./", "./index.html", "./manifest.json", "./icon.svg",
   "./apple-touch-icon.png", "./icon-192.png", "./icon-512.png"];
 

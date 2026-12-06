@@ -3599,7 +3599,7 @@ function flowHide(){
   setTimeout(function(){flow.classList.remove("on","fl-out");flow.innerHTML="";document.body.classList.remove("flowing");},260);
 }
 var BACKICON='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>';
-var CHECK='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+var CHECK14='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 
 /* Welcome: shown once, on a fresh install with an empty garage. */
 var INTRO=[
@@ -3940,7 +3940,7 @@ function buildPlan(){
   var i=0;
   (function tick(){
     if(FW.step!=="build")return;
-    if(i>0){var p=document.getElementById("fbR"+(i-1)); if(p){p.classList.remove("run");p.classList.add("done");p.querySelector(".fb-dot").innerHTML=CHECK;}}
+    if(i>0){var p=document.getElementById("fbR"+(i-1)); if(p){p.classList.remove("run");p.classList.add("done");p.querySelector(".fb-dot").innerHTML=CHECK14;}}
     var bar=document.getElementById("fbBar"); if(bar)bar.style.width=Math.round(i/ts.length*100)+"%";
     if(i>=ts.length){setTimeout(showPlan,260);return;}
     var r=document.getElementById("fbR"+i); if(r)r.classList.add("run");
@@ -3983,7 +3983,7 @@ function showPlan(){
         '<div class="pl-iv">'+esc(ivText(it).replace(/^every/,"Every"))+'</div>'+
         '<div class="pl-life">'+lifeBar(c)+'<span>'+esc(left)+'</span></div>'+
         (nx.length?'<div class="pl-nx">Next: '+esc(nx.join(" · "))+'</div>':"")+'</div>'+
-        '<span class="pl-ck">'+CHECK+'</span></div>';
+        '<span class="pl-ck">'+CHECK14+'</span></div>';
     }).join("")+'</div>'+
     '<div class="pl-fine">A starter plan from typical intervals. Check your owner’s manual and adjust anything in the Ledger.</div>'+
     '<div class="fl-foot fl-sticky"><button class="fl-cta" id="flGo"></button></div>',"fwd");

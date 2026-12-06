@@ -981,7 +981,7 @@ function renderItems(onlyDue){
       if(ORDER[ca.status]!==ORDER[cb.status])return ORDER[ca.status]-ORDER[cb.status];
       return (ca.remain==null?1e9:ca.remain)-(cb.remain==null?1e9:cb.remain);});
     var dh='<h2 class="sec"><span class="dot" style="background:'+(list.length?"var(--amber)":"var(--green)")+
-      '"></span>Due soon</h2>';
+      '"></span>Coming up</h2>';
     dh+=list.length?('<div class="grid">'+list.map(itemCard).join("")+'</div>')
       :'<div class="item" style="cursor:default"><div class="item-sub" style="margin:0">Nothing due \u2014 everything is inside its interval.</div></div>';
     return issuesBlock()+dh;
@@ -1210,7 +1210,7 @@ function rpStatus(it){
   var c=calc(it);
   if(c.why==="As needed")return ['<span class="rp-st rp-na">As needed</span>',c];
   if(c.status==="overdue")return ['<span class="rp-st rp-over">Overdue</span>',c];
-  if(c.status==="soon")return ['<span class="rp-st rp-soon">Due soon</span>',c];
+  if(c.status==="soon")return ['<span class="rp-st rp-soon">Coming up</span>',c];
   return ['<span class="rp-st rp-ok">Up to date</span>',c];
 }
 
@@ -1223,7 +1223,7 @@ function buildReport(){
   var dates=recs.map(function(r){return r.date;}).filter(Boolean);
   var nm=(v.name||"").trim(), ym=(v.yearModel||"").trim();
 
-  /* Items that have a service on record, plus anything overdue or due soon. */
+  /* Items that have a service on record, plus anything overdue or coming up. */
   var items=state.items.slice().filter(function(it){
     return it.lastMi||it.lastDate||calc(it).status!=="ok";});
   items.sort(function(a,b){
@@ -2215,7 +2215,7 @@ function openOdo(){
 function openDueItem(id){
   var it=state.items.filter(function(x){return x.id===id;})[0]; if(!it)return;
   var c=calc(it), dd=dueDateOf(it);
-  var word=c.status==="overdue"?"Overdue":(c.status==="soon"?"Due soon":"In interval");
+  var word=c.status==="overdue"?"Overdue":(c.status==="soon"?"Coming up":"In interval");
   var h=sheetHead(it.component,(it.module||"")+"  \u00b7  "+word);
   h+='<div class="kv"><span>Status</span><span>'+esc(c.why)+'</span></div>';
   if(c.next!=null)h+='<div class="kv"><span>Due at</span><span>'+nf(c.next)+' mi</span></div>';
@@ -3257,7 +3257,7 @@ var ARROW='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="c
 function gCard(v,i){
   var s=vehStats(v), mi=Number(v.mileage)||0, tot=s.over+s.soon+s.ok, chips=[];
   if(s.over)chips.push('<span class="b-overdue">'+s.over+' overdue</span>');
-  if(s.soon)chips.push('<span class="b-soon">'+s.soon+' due soon</span>');
+  if(s.soon)chips.push('<span class="b-soon">'+s.soon+' coming up</span>');
   if(s.iss)chips.push('<span class="b-info">'+s.iss+' open issue'+(s.iss>1?"s":"")+'</span>');
   if(!chips.length)chips.push(s.n?'<span class="b-ok">All caught up</span>':
     '<span class="b-info">No items tracked yet</span>');

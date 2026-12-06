@@ -207,7 +207,11 @@ body.nofab{padding-bottom:calc(26px + env(safe-area-inset-bottom))}
 @media(min-width:620px){
   .sheet-bg{align-items:center;padding:24px}
   .sheet{border-radius:18px;max-height:86vh;max-height:86dvh;padding:20px 20px 0}
+  .sheet.entry{height:76vh;height:76dvh}
 }
+.sheet.entry{height:88vh;height:88dvh;display:flex;flex-direction:column}
+.sheet.entry>*{flex:0 0 auto}
+.sheet.entry .sheet-btns{margin-top:auto}
 .sheet h3{margin:0 0 4px;font-size:19px}
 .sheet .sub{color:var(--dim2);font-size:13px;margin-bottom:16px}
 label{display:block;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim2);font-weight:700;margin:14px 0 6px}
@@ -230,12 +234,18 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc)}
 .sheet input,.sheet select,.sheet textarea{max-width:100%}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media(max-width:360px){.grid2{grid-template-columns:1fr}}
-.picks{max-height:46vh;overflow-y:auto;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:4px}
-.pick{display:flex;align-items:center;gap:11px;padding:10px;border-radius:8px;cursor:pointer}
+.picks{max-height:46vh;overflow-y:auto;border:1px solid var(--line);border-radius:10px;
+  background:var(--card);padding:2px 0}
+.pick{display:flex;align-items:center;gap:12px;padding:10px 12px;cursor:pointer;
+  margin:0;font-size:14px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--txt);
+  border-radius:0}
+.pick+.pick{box-shadow:inset 0 1px 0 var(--line)}
 .pick:active{background:var(--card2)}
-.pick input{width:21px;height:21px;flex:0 0 auto;accent-color:var(--acc)}
-.pick-n{font-size:14px;flex:1;min-width:0}
-.pick-d{font-size:11px;color:var(--dim2)}
+.pick input{width:21px;height:21px;flex:0 0 auto;accent-color:var(--acc);margin:0}
+.pick-n{font-size:14.5px;font-weight:600;line-height:1.3;flex:1;min-width:0;
+  color:var(--txt);letter-spacing:0;text-transform:none}
+.pick-d{font-size:11.5px;font-weight:500;color:var(--dim2);letter-spacing:0;
+  text-transform:none;margin-top:3px}
 .sheet-btns{display:flex;gap:9px;position:sticky;bottom:0;background:var(--bg2);
   margin-top:18px;padding:12px 0 calc(16px + env(safe-area-inset-bottom));
   box-shadow:0 -10px 16px -8px var(--bg2)}
@@ -416,8 +426,8 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc)}
 <div class="sheet-bg" id="sbg"><div class="sheet" id="sheet"></div></div>
 
 <script>
-var APP_VER="0.11.1";
-var APP_BUILD="12";
+var APP_VER="0.11.2";
+var APP_BUILD="13";
 var APP_FULL=APP_VER+" ("+APP_BUILD+")";
 if(location.search.indexOf("v=")>=0){try{history.replaceState(null,"",location.pathname);}catch(e){}}
 var SET_DEF={shop:"",defaultTab:"due",warnMi:0,warnMonths:1,
@@ -1028,6 +1038,7 @@ function entryHead(active,sub){
 }
 function bindEntry(active){
   state.addTab=active;
+  sheet.classList.add("entry");
   var w=document.getElementById("atabs"); if(!w)return;
   [].slice.call(w.querySelectorAll("[data-atab]")).forEach(function(el){
     el.onclick=function(){switchEntry(el.getAttribute("data-atab"));};
@@ -1079,7 +1090,7 @@ function open(html){
   sheet.innerHTML='<span class="grab"></span>'+html;
   sbg.classList.add("on");
   if(!entryTimer){sheet.style.height="";sheet.style.transition="";}
-  sheet.classList.remove("swl","swr");
+  sheet.classList.remove("swl","swr","entry");
   if(swapDir){ void sheet.offsetWidth; sheet.classList.add(swapDir); swapDir=""; }
   sheet.scrollTop=0;
   document.body.classList.add("locked");
@@ -1097,6 +1108,7 @@ function close(dragged){
     closeTimer=null;
     sbg.classList.remove("on","closing");
     sheet.innerHTML="";
+    sheet.classList.remove("entry");
     sheet.style.transition=""; sheet.style.transform=""; sheet.style.height="";
     sbg.style.transition=""; sbg.style.background="";
     closing=false;

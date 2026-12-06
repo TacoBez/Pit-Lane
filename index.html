@@ -22,6 +22,12 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{-webkit-text-size-adjust:100%}
 html,body{margin:0;padding:0}
+/* The tab switch slides #view sideways; without clipping, that briefly made the
+   page wider than the screen and the whole page shook. clip (not hidden) keeps
+   window scrolling intact. The stable gutter stops the desktop scrollbar from
+   appearing or vanishing between short and long tabs. */
+html{overflow-x:clip;scrollbar-gutter:stable}
+body{overflow-x:clip}
 body{
   background:var(--bg); color:var(--txt);
   font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
@@ -440,8 +446,8 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc)}
 <div class="sheet-bg" id="sbg"><div class="sheet" id="sheet"></div></div>
 
 <script>
-var APP_VER="0.14.2";
-var APP_BUILD="19";
+var APP_VER="0.14.3";
+var APP_BUILD="20";
 var APP_FULL=APP_VER+" ("+APP_BUILD+")";
 var INBOX=(function(){
   var q={},m=/[?&](mi|d|v|scuid|scerr)=([^&]*)/g,r;

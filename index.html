@@ -577,6 +577,244 @@ body.rp-on{overflow:hidden}
   .rp-paper{width:auto;margin:0;padding:0;box-shadow:none;border-radius:0;zoom:1!important}
 }
 .rp-open{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 13px;padding:12px;font-size:14px}
+/* Full-screen flow: welcome slides and guided vehicle setup */
+.flow{position:fixed;inset:0;z-index:48;background:var(--bg);overflow-y:auto;overflow-x:hidden;display:none;
+  -webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.flow.on{display:block;animation:fadeIn .3s ease-out}
+.flow.fl-out{animation:fadeOut .26s ease-in forwards}
+.flow:before{content:"";position:fixed;left:50%;top:-30vh;width:140vw;height:66vh;transform:translateX(-50%);
+  background:radial-gradient(closest-side,rgba(var(--acc-rgb),.2),rgba(var(--acc-rgb),0));pointer-events:none}
+body.flowing{overflow:hidden}
+body.flowing .fab{display:none}
+.fl-in{position:relative;max-width:560px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;
+  padding:calc(14px + env(safe-area-inset-top)) 18px calc(22px + env(safe-area-inset-bottom))}
+.fd-fwd>*{animation:swl .32s cubic-bezier(.32,.72,0,1) both}
+.fd-back>*{animation:swr .32s cubic-bezier(.32,.72,0,1) both}
+.fl-top{display:flex;align-items:center;gap:12px;min-height:40px}
+.fl-sp{width:38px;flex:0 0 auto}
+button.fl-back{flex:0 0 auto;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card2);
+  color:var(--txt);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;animation:none}
+button.fl-back:active{transform:scale(.92)}
+.fl-skip{flex:0 0 auto;border:1px solid var(--line);background:var(--card2);color:var(--txt);border-radius:999px;
+  height:38px;padding:0 16px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.fl-prog{flex:1;height:4px;border-radius:3px;background:var(--card2);overflow:hidden}
+.fl-prog i{display:block;height:100%;background:var(--acc);border-radius:3px;transition:width .4s cubic-bezier(.32,.72,0,1)}
+.fl-h{margin:0;font-size:clamp(25px,7vw,32px);line-height:1.12;letter-spacing:-.025em;font-weight:800}
+.fl-h-top{margin:22px 0 18px}
+.fl-p{margin:10px 0 0;color:var(--dim);font-size:15px;line-height:1.5}
+.fl-foot{margin-top:auto;padding-top:22px}
+.fl-sticky{position:sticky;bottom:0;padding:16px 0 calc(4px + env(safe-area-inset-bottom));
+  background:linear-gradient(to top,var(--bg) 70%,var(--bg-t))}
+.fl-cta{width:100%;border:none;border-radius:14px;background:var(--acc);color:var(--on-acc);font:inherit;font-size:16px;
+  font-weight:750;padding:17px;cursor:pointer;box-shadow:0 10px 28px rgba(var(--acc-rgb),.28)}
+.fl-cta:active{transform:scale(.98)}
+.fl-foot-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.fl-pill{border:none;border-radius:999px;background:var(--txt);color:var(--bg);font:inherit;font-size:15px;font-weight:750;
+  padding:15px 26px;cursor:pointer}
+.fl-pill:active{transform:scale(.96)}
+.fl-dots{display:flex;gap:6px}
+.fl-dots i{width:7px;height:7px;border-radius:4px;background:var(--line);transition:width .3s ease,background .3s ease}
+.fl-dots i.on{width:22px;background:var(--txt)}
+.fl-alt{background:none;border:none;color:var(--dim);font:inherit;font-size:14px;padding:16px 0 4px;cursor:pointer;
+  text-decoration:underline;text-underline-offset:3px}
+/* Welcome */
+.fl-welcome{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-top:8vh}
+.fl-wlogo{width:128px;height:128px;border-radius:30px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(150deg,var(--card2),var(--bg2));border:1px solid var(--line);
+  box-shadow:0 24px 60px rgba(var(--acc-rgb),.22);animation:wPop .7s cubic-bezier(.3,1.3,.5,1) both}
+.fl-wlogo svg{transform:translateY(4px)}
+@keyframes wPop{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
+.fl-wname{margin-top:26px;font-size:40px;font-weight:850;letter-spacing:-.035em;animation:swl .5s .15s cubic-bezier(.32,.72,0,1) both}
+.fl-wtag{margin-top:8px;color:var(--dim);font-size:16px;animation:swl .5s .25s cubic-bezier(.32,.72,0,1) both}
+/* Intro art */
+.fl-art{flex:1;min-height:300px;margin:14px -4px 0;border-radius:24px;border:1px solid var(--line);
+  background:radial-gradient(120% 80% at 50% 0%,rgba(var(--acc-rgb),.16),var(--bg2) 70%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px 16px;overflow:hidden}
+.fl-copy{padding:26px 4px 0}
+.ia-odo{display:flex;align-items:baseline;gap:6px}
+.ia-odo span{font-size:42px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.ia-odo em{font-style:normal;color:var(--dim);font-size:15px}
+.ia-gauges{display:flex;gap:14px}
+.ia-g{position:relative;width:86px;height:86px;animation:gIn .5s cubic-bezier(.32,.72,0,1) both}
+.ia-g>svg{width:100%;height:100%;fill:none;stroke-width:7;stroke-linecap:round}
+.ia-tr{stroke:var(--card2)}
+.ia-v{animation:gFill 1.2s .2s cubic-bezier(.32,.72,0,1) both}
+@keyframes gFill{from{stroke-dasharray:0 999}}
+.ia-g i{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--txt)}
+.ia-hist{width:100%;max-width:340px;display:flex;flex-direction:column;gap:10px}
+.ia-h{display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:auto auto;column-gap:12px;align-items:center;
+  background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;animation:gIn .5s cubic-bezier(.32,.72,0,1) both}
+.ia-h i{grid-row:1/3;width:38px;height:38px;border-radius:10px;background:rgba(var(--acc-rgb),.13);color:var(--acc);
+  display:flex;align-items:center;justify-content:center}
+.ia-h b{font-size:14.5px}
+.ia-h span{grid-column:2;font-size:12px;color:var(--dim2)}
+.ia-h em{grid-column:3;grid-row:1/3;font-style:normal;font-weight:700;font-variant-numeric:tabular-nums}
+.ia-cars{display:flex;flex-direction:column;align-items:center;gap:22px;color:var(--txt)}
+.ia-cars>span{display:inline-block;animation:gIn .5s cubic-bezier(.32,.72,0,1) both}
+.ia-cars>span .vt-art{width:180px;height:auto}
+.ia-icons{display:flex;gap:16px;color:var(--acc)}
+/* Vehicle type */
+.vt-list{display:flex;flex-direction:column;gap:10px}
+.vt{position:relative;display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;color:var(--txt);
+  border:1px solid var(--line);border-radius:16px;padding:18px 16px 18px 18px;cursor:pointer;overflow:hidden;
+  background:linear-gradient(120deg,var(--card2),var(--card) 60%);animation:gIn .45s cubic-bezier(.32,.72,0,1) both}
+.vt:after{content:"";position:absolute;right:-40px;top:-50px;width:160px;height:160px;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(var(--acc-rgb),.15),rgba(var(--acc-rgb),0));pointer-events:none}
+.vt.on{border-color:rgba(var(--acc-rgb),.6)}
+.vt:active{transform:scale(.98)}
+.vt-t{flex:1;min-width:0}
+.vt-t b{display:block;font-size:18px;font-weight:750;letter-spacing:-.01em}
+.vt-t span{display:block;color:var(--dim);font-size:13px;margin-top:2px}
+.vt .vt-art{flex:0 0 auto;width:96px;height:42px;color:var(--dim)}
+.vt.on .vt-art{color:var(--acc)}
+/* Search lists */
+.fl-search{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:0 14px;color:var(--dim2)}
+.fl-search:focus-within{border-color:var(--acc)}
+.fl-search input{border:none;background:none;padding:0;height:50px;min-height:0}
+.fl-lbl{font-size:13px;font-weight:650;color:var(--dim);margin:20px 0 9px}
+.fl-chips{display:flex;flex-wrap:wrap;gap:8px}
+.fl-chip{border:1px solid var(--line);background:var(--card2);color:var(--txt);border-radius:999px;padding:10px 16px;
+  font:inherit;font-size:14.5px;font-weight:650;cursor:pointer}
+.fl-chip.on,.fl-chip:active{border-color:var(--acc);background:rgba(var(--acc-rgb),.14)}
+.fl-rows{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.fl-row{display:flex;align-items:center;gap:13px;width:100%;border:none;background:none;color:var(--txt);font:inherit;
+  font-size:15.5px;font-weight:600;text-align:left;padding:11px 14px;cursor:pointer}
+.fl-row+.fl-row{box-shadow:inset 0 1px 0 var(--line)}
+.fl-row:active,.fl-row.on{background:var(--card2)}
+.fl-row i{margin-left:auto;color:var(--dim2);display:flex}
+.fl-av{flex:0 0 auto;width:34px;height:34px;border-radius:10px;background:var(--card2);border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;color:var(--dim)}
+.fl-use .fl-av{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+.fl-empty{padding:18px;color:var(--dim2);font-size:14px;text-align:center}
+.fl-years{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.fl-yr{border:1px solid var(--line);background:var(--card);color:var(--txt);border-radius:12px;padding:14px 0;font:inherit;
+  font-size:15.5px;font-weight:650;cursor:pointer;font-variant-numeric:tabular-nums}
+.fl-yr.on,.fl-yr:active{border-color:var(--acc);background:rgba(var(--acc-rgb),.14)}
+/* Details */
+.fl-veh{margin:-6px 0 4px;color:var(--dim);font-size:14px}
+.fl-veh b{font-weight:650}
+.fl-odo input{font-size:20px;font-weight:700}
+.fl-seg{display:flex;flex-wrap:wrap;gap:7px}
+.fl-seg button{border:1px solid var(--line);background:var(--card);color:var(--dim);border-radius:10px;padding:10px 13px;
+  font:inherit;font-size:14px;font-weight:650;cursor:pointer}
+.fl-seg button.on{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+/* Questions */
+.fl-qi{display:flex;justify-content:center;margin:30px 0 26px}
+.fl-qi span{width:92px;height:92px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--txt);
+  border:2px dashed rgba(var(--acc-rgb),.75);background:rgba(var(--acc-rgb),.08);animation:qSpin 14s linear infinite}
+.fl-qi span svg{animation:qSpin 14s linear infinite reverse}
+@keyframes qSpin{to{transform:rotate(360deg)}}
+.fl-qh{text-align:center}
+.fl-qs{text-align:center;margin-bottom:22px}
+.fl-opts{display:flex;flex-direction:column;gap:10px}
+.fl-opt{width:100%;border:1px solid var(--line);background:var(--card);color:var(--txt);border-radius:16px;padding:19px 16px;
+  font:inherit;cursor:pointer;text-align:center;animation:gIn .4s cubic-bezier(.32,.72,0,1) both;
+  transition:transform .13s ease,background .18s ease,border-color .18s ease}
+.fl-opt b{display:block;font-size:16px;font-weight:650}
+.fl-opt span{display:block;font-size:13px;color:var(--dim);margin-top:3px}
+.fl-opt:active{transform:scale(.98)}
+.fl-opt.on{border-color:var(--acc);background:rgba(var(--acc-rgb),.14)}
+/* Building */
+.fl-build{flex:1;display:flex;align-items:center;justify-content:center}
+.fb-card{width:100%;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px 0 8px;
+  box-shadow:0 24px 60px rgba(0,0,0,.4)}
+.fb-ring{position:relative;width:88px;height:88px;margin:0 auto}
+.fb-ring svg{width:100%;height:100%;fill:none;stroke-width:5}
+.fb-tr{stroke:var(--card2)}
+.fb-sp{stroke:var(--acc);stroke-linecap:round;stroke-dasharray:60 200;transform-origin:40px 40px;animation:s 1s linear infinite}
+.fb-ring span{position:absolute;inset:14px;border-radius:50%;background:var(--card2);display:flex;align-items:center;justify-content:center}
+.fb-t{text-align:center;font-size:19px;font-weight:750;margin-top:16px}
+.fb-s{text-align:center;color:var(--dim);font-size:14px;margin-top:3px}
+.fb-bar{height:3px;background:var(--card2);margin:20px 0 6px}
+.fb-bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .45s ease}
+.fb-list{padding:6px 22px 14px}
+.fb-r{display:flex;align-items:center;gap:13px;padding:9px 0;font-size:14.5px;color:var(--dim2);transition:color .25s ease}
+.fb-r.run,.fb-r.done{color:var(--txt)}
+.fb-dot{flex:0 0 auto;width:24px;height:24px;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center}
+.fb-r.run .fb-dot{border-color:var(--acc);border-top-color:transparent;animation:s .8s linear infinite}
+.fb-r.done .fb-dot{border-color:var(--acc);background:var(--acc);color:var(--on-acc);animation:pop .3s ease}
+/* Plan */
+.pl-veh{flex:1;min-width:0;text-align:center}
+.pl-veh b{display:block;font-size:16px;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl-veh span{display:block;font-size:12px;color:var(--dim)}
+.pl-eye{margin-top:24px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+.pl-h{margin-top:6px}
+.pl-redo{display:inline-flex;align-items:center;gap:7px;margin:12px 0 18px;border:none;background:none;color:var(--dim);
+  font:inherit;font-size:14px;font-weight:600;padding:4px 0;cursor:pointer}
+.pl-stats{display:grid;grid-template-columns:repeat(3,1fr);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 4px}
+.pl-stats>div{text-align:center;padding:0 4px;min-width:0}
+.pl-stats>div+div{box-shadow:inset 1px 0 0 var(--line)}
+.pl-stats b{display:block;font-size:18px;font-weight:750;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pl-stats b.acc{color:var(--acc)}
+.pl-stats span{display:block;font-size:11.5px;color:var(--dim);margin-top:2px}
+.pl-today{display:flex;align-items:center;gap:14px;margin:22px 0 6px 2px}
+.pl-today b{display:block;font-size:13px;color:var(--dim)}
+.pl-today span{display:block;font-size:14px;color:var(--dim2);font-variant-numeric:tabular-nums}
+.pl-pin{width:16px;height:16px;border-radius:50%;border:3px solid var(--acc);flex:0 0 auto;margin-left:3px}
+.pl-list{position:relative;display:flex;flex-direction:column;gap:10px;padding-left:34px}
+.pl-list:before{content:"";position:absolute;left:12px;top:-6px;bottom:20px;width:2px;background:var(--line)}
+.pl-row{position:relative;display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);
+  border-radius:16px;padding:14px 14px 14px 16px;cursor:pointer;animation:gIn .4s cubic-bezier(.32,.72,0,1) both;
+  transition:opacity .2s ease,border-color .2s ease}
+.pl-row.next{border-color:rgba(var(--acc-rgb),.5);background:linear-gradient(120deg,rgba(var(--acc-rgb),.1),var(--card) 60%)}
+.pl-ic{position:absolute;left:-34px;top:50%;margin-top:-13px;width:26px;height:26px;border-radius:50%;background:var(--bg);
+  display:flex;align-items:center;justify-content:center;color:var(--dim)}
+.pl-ic svg{width:19px;height:19px}
+.pl-row.next .pl-ic{color:var(--acc)}
+.pl-b{flex:1;min-width:0}
+.pl-n{font-size:16px;font-weight:700;display:flex;align-items:center;gap:8px}
+.pl-n em{font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--acc);
+  background:rgba(var(--acc-rgb),.14);border-radius:6px;padding:3px 6px}
+.pl-iv{font-size:12.5px;font-weight:650;color:var(--acc);margin-top:2px}
+.pl-life{display:flex;align-items:center;gap:9px;margin-top:8px;font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums}
+.pl-life span{white-space:nowrap}
+.lbar{flex:1;max-width:140px;height:5px;border-radius:3px;background:var(--card2);overflow:hidden;display:block}
+.lbar i{display:block;height:100%;border-radius:3px}
+.pl-nx{font-size:12px;color:var(--dim2);margin-top:4px}
+.pl-ck{flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:var(--acc);color:var(--on-acc);display:flex;
+  align-items:center;justify-content:center;transition:background .2s ease,color .2s ease}
+.pl-row.off{opacity:.45}
+.pl-row.off .pl-ck{background:transparent;border:2px solid var(--line);color:transparent}
+.pl-fine{font-size:12px;color:var(--dim2);margin:16px 2px 0;line-height:1.5}
+/* Service grid and quick log */
+.sg-search{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:10px;
+  padding:0 12px;color:var(--dim2);margin-bottom:12px}
+.sg-search:focus-within{border-color:var(--acc)}
+.sg-search input{border:none;background:none;padding:0;height:44px;min-height:0}
+.sg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding-bottom:20px}
+@media(max-width:360px){.sg-grid{grid-template-columns:repeat(2,1fr)}}
+.sg-t{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:7px;min-width:0;
+  border:1px solid var(--line);background:var(--card);color:var(--txt);border-radius:14px;padding:16px 6px 12px;
+  font:inherit;cursor:pointer;text-align:center;transition:transform .13s ease}
+.sg-t:active{transform:scale(.95)}
+.sg-ic{color:var(--acc);height:30px;display:flex;align-items:center}
+.sg-t b{font-size:12.5px;font-weight:650;line-height:1.25;min-height:31px;display:flex;align-items:center}
+.sg-w{font-size:11px;color:var(--dim2);line-height:1.2}
+.sg-t.st-o .sg-w{color:#ff7d7d}
+.sg-t.st-s .sg-w{color:#f2c161}
+.sg-x{border-style:dashed;background:transparent}
+.sg-x .sg-ic{color:var(--dim)}
+.ql-hd{position:relative;text-align:center;padding-top:2px;margin-bottom:6px}
+.ql-hd h3{margin:8px 0 2px}
+.ql-hd .sub{margin:0}
+.ql-ic{display:inline-flex;width:64px;height:64px;border-radius:18px;align-items:center;justify-content:center;
+  color:var(--acc);background:rgba(var(--acc-rgb),.12)}
+button.ql-bk{position:absolute;left:0;top:0;width:34px;height:34px}
+.ql-x{position:absolute;right:0;top:0}
+.ql-seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:9px;padding:3px}
+.ql-seg button{border:none;background:none;color:var(--dim);font:inherit;font-size:14px;font-weight:650;padding:10px;border-radius:7px;cursor:pointer}
+.ql-seg button.on{background:var(--acc);color:var(--on-acc)}
+.ql-lrow{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:14px 0 6px}
+.ql-lrow label{margin:0 0 4px}
+.ql-more{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:16px;border:1px solid var(--line);
+  background:var(--card);color:var(--txt);border-radius:9px;padding:14px;font:inherit;font-size:14.5px;font-weight:650;cursor:pointer}
+.ql-more svg{transition:transform .2s ease}
+.ql-more.open svg{transform:rotate(180deg)}
+.icp{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.icp button{aspect-ratio:1;border:1px solid var(--line);background:var(--card);color:var(--dim);border-radius:10px;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.icp button.on{border-color:var(--acc);color:var(--acc);background:rgba(var(--acc-rgb),.12)}
 </style>
 </head>
 <body>
@@ -608,14 +846,15 @@ body.rp-on{overflow:hidden}
 </div></div>
 
 <div class="garage gone hide" id="garage" aria-label="Your garage"></div>
+<div class="flow" id="flow"></div>
 
 <div class="sheet-bg" id="sbg"><div class="sheet" id="sheet"></div></div>
 
 <script>
 /* No zooming anywhere (Bez): stop iOS pinch zoom; html touch-action:manipulation stops double-tap zoom. */
 ["gesturestart","gesturechange","gestureend"].forEach(function(e){document.addEventListener(e,function(ev){ev.preventDefault();},{passive:false});});
-var APP_VER="0.16.9";
-var APP_BUILD="37";
+var APP_VER="0.17.0";
+var APP_BUILD="38";
 var APP_FULL=APP_VER+" ("+APP_BUILD+")";
 var INBOX=(function(){
   var q={},m=/[?&](mi|d|v|scuid|scerr)=([^&]*)/g,r;
@@ -624,7 +863,7 @@ var INBOX=(function(){
 })();
 if(location.search)try{history.replaceState(null,"",location.pathname);}catch(e){}
 var SET_DEF={shop:"",defaultTab:"due",warnMi:0,warnMonths:1,
-  theme:"black",accent:"#e5484d",accentV:2,currentVehicle:""};
+  theme:"black",accent:"#e5484d",accentV:2,currentVehicle:"",onboarded:false};
 var THEMES={
   red:{n:"Red",bg:"#130a0b",bg2:"#1b0f10",card:"#221416",card2:"#2b1a1c",line:"#3a2427",
     txt:"#f3e9ea",dim:"#b39c9f",dim2:"#836b6e"},
@@ -1540,7 +1779,7 @@ function switchEntry(t){
   var h0=sheet.offsetHeight;
   sheet.style.height="";
   swapDir=(t==="other")?"swl":"swr";
-  if(t==="service")openLog(null,true); else openIssue(null,true);
+  if(t==="service")openSvcGrid(); else openIssue(null,true);
   var h1=sheet.offsetHeight;
   if(!h0||!h1||Math.abs(h1-h0)<4)return;
   sheet.style.height=h0+"px";
@@ -2130,81 +2369,7 @@ function loadExample(){
     toast("Example vehicle loaded");
   }).catch(function(){toast("Couldn\u2019t load the example \u2014 check the connection");});
 }
-function openAddVehicle(){
-  var cur=state.veh&&state.veh.name?state.veh.name:"the current vehicle";
-  open(sheetHead("Add a vehicle","")+
-    '<label>Name</label><input id="nvNm" placeholder="Vehicle name">'+
-    '<label>Year, make and model</label><input id="nvYm" placeholder="2024 Toyota Tacoma">'+
-    '<div class="grid2"><div><label>Current mileage</label><input id="nvMi" type="number" inputmode="numeric" placeholder="Miles"></div>'+
-    '<div><label>As of</label><input id="nvAs" type="date" value="'+today()+'"></div></div>'+
-    '<label>Start tracking from</label><input id="nvSt" type="number" inputmode="numeric" placeholder="Current mileage">'+
-    '<div class="hint">Every clock starts here, so you only have to log services from today onward \u2014 '+
-    'nothing reads overdue on day one. Put 0 instead if you own the full history and want to log it. '+
-    'Any service you log below this mileage overrides it for that item.</div>'+
-    '<label>VIN</label><input id="nvVn">'+
-    '<label>License plate</label><input id="nvPl">'+
-    '<label>Maintenance list</label><select id="nvSrc">'+
-      '<option value="default">Standard list \u2014 recommended</option>'+
-      (state.items.length?'<option value="copy">Copy from '+esc(cur)+'</option>':"")+
-      '<option value="none">Start empty</option></select>'+
-    '<div class="hint">The standard list is a sensible baseline of '+DEFAULT_ITEMS.length+
-    ' items with common intervals and no part numbers. Intervals vary by vehicle, so check the '+
-    'owner\u2019s manual and adjust them in Settings \u2192 Intervals. Copying brings across this '+
-    'vehicle\u2019s items, intervals and part numbers with every clock reset to zero.</div>'+
-    '<div class="sheet-btns"><button class="btn btn-s" id="x">Cancel</button>'+
-    '<button class="btn btn-p" id="s">Add vehicle</button></div>');
-  document.getElementById("x").onclick=function(){close();};
-  document.getElementById("s").onclick=function(){
-    var nm=val("nvNm"); if(!nm){toast("Give the vehicle a name");return;}
-    var id="v"+uid();
-    var sMi=num("nvSt"); if(sMi===null||sMi===""||isNaN(sMi))sMi=num("nvMi")||0;
-    var v={id:id,name:nm,yearModel:val("nvYm"),vin:val("nvVn"),plate:val("nvPl"),
-      mileage:num("nvMi")||0,asOf:val("nvAs")||today(),created:today(),
-      startMi:Number(sMi)||0,startDate:val("nvAs")||today()};
-    var mode=val("nvSrc")||"default";
-    var src=[];
-    if(mode==="copy")src=state.items.slice();
-    else if(mode==="default")src=defaultItems();
-    save("vehicles/"+id,v);
-    state.vehicles.push(v);
-    state.vid=id; state.veh=v;
-    state.items=[];state.history=[];state.issues=[];state.exp={};
-    src.forEach(function(it){
-      var c={};for(var k in it)c[k]=it[k];
-      c.lastMi=0;c.lastDate="";c.lastMeasure=null;
-      if(!c.id)c.id=uid();
-      save("items/"+c.id,c);
-      state.items.push(c);
-    });
-    state.settings.currentVehicle=id; saveSettings();
-    close(); render(); hideGarage();
-    setTimeout(function(){openFirstHistory(v,mode);},300);
-  };
-}
-
-function openFirstHistory(v,mode){
-  var msg;
-  if(mode==="none")msg="There are no maintenance items yet. Add them from the Ledger tab.";
-  else if(mode==="copy")msg="The maintenance list came across with its intervals and part numbers. "+
-    "Every clock starts at the mileage you entered, so nothing reads overdue \u2014 add past services only "+
-    "if you have them.";
-  else msg="The standard list is in with common intervals and no part numbers. Every clock starts at the "+
-    "mileage you entered, so nothing reads overdue \u2014 add past services only if you have them. Check "+
-    "the owner\u2019s manual and fix any interval that is wrong for this vehicle in Settings \u2192 Intervals.";
-  open(sheetHead(esc(v.name)+" added","Now put in whatever service history you know.")+
-    '<div class="note">'+msg+'</div>'+
-    '<div class="hint" style="margin-top:14px"><b>Two ways to fill in the past</b><br><br>'+
-    '<b>If you have receipts</b> \u2014 log each visit with its real date and mileage. '+
-    'Tick what was done and the clocks set themselves. Oldest first works best.<br><br>'+
-    '<b>If you only half remember</b> \u2014 skip the receipts and open each item in the Ledger, '+
-    'then set Last done to your best guess of mileage and date. Rough beats blank.<br><br>'+
-    '<b>If you have nothing</b> \u2014 do nothing. Everything already counts from the mileage you '+
-    'entered, so the first service you log takes over from there.</div>'+
-    '<div class="sheet-btns"><button class="btn btn-s" id="x">Later</button>'+
-    '<button class="btn btn-p" id="s">Log a past service</button></div>');
-  document.getElementById("x").onclick=close;
-  document.getElementById("s").onclick=function(){close();setTimeout(function(){openLog(null);},240);};
-}
+function openAddVehicle(){startSetup();}
 
 function openOdo(){
   open('<h3>Update odometer</h3>'+
@@ -2772,8 +2937,8 @@ function openLog(d,tabbed){
     '<label>Parts used</label><input id="lPt" value="'+esc(d.pt||"")+'">'+
     costFields("l",d.pc,d.lc)+
     '<label>Notes</label><textarea id="lNo">'+esc(d.no||"")+'</textarea>'+
-    '<div class="sheet-btns"><button class="btn btn-s" id="x">Cancel</button><button class="btn btn-p" id="s">Save</button></div>');
-  document.getElementById("x").onclick=close;
+    '<div class="sheet-btns"><button class="btn btn-s" id="x">'+(d.back?"Back":"Cancel")+'</button><button class="btn btn-p" id="s">Save</button></div>');
+  document.getElementById("x").onclick=d.back?function(){sheetNav("pop",function(){openSvcGrid();});}:close;
   if(tabbed)bindEntry("service");
   bindCost("l");
   document.getElementById("addNew").onclick=function(){openAdd(grabLog());};
@@ -2808,31 +2973,43 @@ function openLog(d,tabbed){
       if(lr==null||rr==null||lr<=0||rr<=0){toast("Enter both rear pad measurements");return;}
       meas.lr=lr; meas.rr=rr;
     }
-    var rec={id:uid(),date:dt,mileage:mi,items:names,itemIds:ids,shop:val("lSh"),parts:val("lPt"),notes:val("lNo")};
-    merge(rec,costParts(num("lPc"),num("lLc")));
-    if(m.front||m.rear)rec.measures=meas;
-    state.history.push(rec); save("history/"+rec.id,rec);
-    var kept=[];
-    ids.forEach(function(i){var it=state.items.filter(function(x){return x.id===i;})[0]; if(!it)return;
-      if(!isNewerService(it,dt,mi)){kept.push(it);return;}
-      var patch={lastMi:mi,lastDate:dt};
-      if(it.measure==="front"&&meas.lf!=null)patch.lastMeasure={a:meas.lf,b:meas.rf,date:dt,mi:mi};
-      if(it.measure==="rear"&&meas.lr!=null)patch.lastMeasure={a:meas.lr,b:meas.rr,date:dt,mi:mi};
-      merge(it,patch); save("items/"+it.id,it);});
-    if(m.front&&kept.indexOf(m.front)<0&&makeBrakeIssue(m.front,"front",[meas.lf,meas.rf],mi,dt))flagged.push("front");
-    if(m.rear&&kept.indexOf(m.rear)<0&&makeBrakeIssue(m.rear,"rear",[meas.lr,meas.rr],mi,dt))flagged.push("rear");
-    if(mi>(Number(state.veh.mileage)||0)){merge(state.veh,{mileage:mi,asOf:dt});save("vehicles/"+state.vid,state.veh);}
-    close();
-    if(flagged.length){
-      state.tab="due"; state.tabTouched=true; setTab(); render();
-      toast(flagged.join(" and ")+" pads at or under 3mm \u2014 issue opened");
-    }else{
-      state.tab="hist"; setTab(); render();
-      if(kept.length)toast("Logged \u2014 "+kept.map(function(x){return x.component;}).join(", ")+
-        (kept.length>1?" have":" has")+" a newer service, so "+(kept.length>1?"their clocks":"its clock")+" stayed put");
-      else if(m.front||m.rear)toast("Service and pad measurements logged");
-    }
+    var res=commitService({ids:ids,dt:dt,mi:mi,shop:val("lSh"),parts:val("lPt"),notes:val("lNo"),
+      pc:num("lPc"),lc:num("lLc"),meas:meas});
+    close(); afterService(res);
   };
+}
+/* Saves one service visit: the history record, item clocks, brake issues and odometer. */
+function commitService(o){
+  var ids=o.ids||[], dt=o.dt, mi=o.mi, meas=o.meas||{}, flagged=[], kept=[];
+  var names=ids.map(function(i){var it=itemById(i);return it?it.component:"";}).filter(Boolean);
+  var m=measuredItems(ids);
+  var rec={id:uid(),date:dt,mileage:mi,items:names,itemIds:ids,shop:o.shop||"",parts:o.parts||"",notes:o.notes||""};
+  merge(rec,costParts(o.pc,o.lc));
+  if(m.front||m.rear)rec.measures=meas;
+  state.history.push(rec); save("history/"+rec.id,rec);
+  ids.forEach(function(i){var it=itemById(i); if(!it)return;
+    if(!isNewerService(it,dt,mi)){kept.push(it);return;}
+    var patch={lastMi:mi,lastDate:dt};
+    if(it.measure==="front"&&meas.lf!=null)patch.lastMeasure={a:meas.lf,b:meas.rf,date:dt,mi:mi};
+    if(it.measure==="rear"&&meas.lr!=null)patch.lastMeasure={a:meas.lr,b:meas.rr,date:dt,mi:mi};
+    merge(it,patch); save("items/"+it.id,it);});
+  if(m.front&&kept.indexOf(m.front)<0&&makeBrakeIssue(m.front,"front",[meas.lf,meas.rf],mi,dt))flagged.push("front");
+  if(m.rear&&kept.indexOf(m.rear)<0&&makeBrakeIssue(m.rear,"rear",[meas.lr,meas.rr],mi,dt))flagged.push("rear");
+  if(mi>(Number(state.veh.mileage)||0)){merge(state.veh,{mileage:mi,asOf:dt});save("vehicles/"+state.vid,state.veh);}
+  return {flagged:flagged,kept:kept,measured:!!(m.front||m.rear),rec:rec};
+}
+function afterService(res,stay){
+  if(res.flagged.length){
+    state.tab="due"; state.tabTouched=true; setTab(); render();
+    toast(res.flagged.join(" and ")+" pads at or under 3mm \u2014 issue opened");
+    return;
+  }
+  if(!stay){state.tab="hist"; setTab();}
+  render();
+  if(res.kept.length)toast("Logged \u2014 "+res.kept.map(function(x){return x.component;}).join(", ")+
+    (res.kept.length>1?" have":" has")+" a newer service, so "+(res.kept.length>1?"their clocks":"its clock")+" stayed put");
+  else if(res.measured)toast("Service and pad measurements logged");
+  else if(stay)toast("Saved");
 }
 
 function openAdd(back){
@@ -2964,7 +3141,7 @@ document.querySelectorAll(".tab").forEach(function(b){
     gotoTab(k,n>i?-1:1);
   };});
 document.getElementById("btnOdo").onclick=function(){if(guard())openOdo();};
-document.getElementById("btnLog").onclick=function(){if(guard())openLog(null,true);};
+document.getElementById("btnLog").onclick=function(){if(guard()){state.svcQ="";openSvcGrid();}};
 document.getElementById("btnSet").onclick=function(){if(guard())openSettings();};
 function guard(){if(state.ro){toast("This view is read-only");return false;}return true;}
 function merge(o,p){for(var k in p)o[k]=p[k];}
@@ -3367,11 +3544,597 @@ function pickVehicle(id){
   render(); hideGarage();
 }
 
+/* ---------- PR: onboarding ---------- */
+/* ---------- Icons for services (simple line art, our own) ---------- */
+function ic(p,sz){return '<svg viewBox="0 0 24 24" width="'+(sz||24)+'" height="'+(sz||24)+'" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';}
+var ICP={
+  oil:'<path d="M4 10h9l3 3v6.2a.8.8 0 0 1-.8.8H4.8a.8.8 0 0 1-.8-.8z"/><path d="M7 10V7.5h4V10"/><path d="M16 13l3.5-3"/><path d="M20.5 15.6a1.5 1.5 0 0 1-3 0c0-1 1.5-2.8 1.5-2.8s1.5 1.8 1.5 2.8z"/>',
+  filter:'<rect x="3" y="7" width="18" height="10" rx="2"/><path d="M7 7v10M10.3 7v10M13.7 7v10M17 7v10"/>',
+  cabin:'<path d="M3 8h10.5a2.5 2.5 0 1 0-2.5-2.5"/><path d="M3 12h14.5a2.5 2.5 0 1 1-2.5 2.5"/><path d="M3 16h7"/>',
+  coolant:'<path d="M12 3a2 2 0 0 1 2 2v9.4a4 4 0 1 1-4 0V5a2 2 0 0 1 2-2z"/><path d="M12 10v7"/>',
+  plug:'<path d="M12 2v2.5"/><rect x="9" y="4.5" width="6" height="4" rx="1"/><path d="M10 8.5h4v5h-4z"/><path d="M9 13.5h6l-1 4h-4z"/><path d="M12 17.5V21"/>',
+  belt:'<circle cx="7" cy="8" r="3.2"/><circle cx="17" cy="16" r="3.2"/><path d="M4.3 9.8l10 8.4M9.7 6.2l10 8.4"/>',
+  battery:'<rect x="3" y="7" width="18" height="12" rx="2"/><path d="M7 7V5h3v2M14 7V5h3v2M6.5 13h3.5M14 13h3.5M15.75 11.25v3.5"/>',
+  brake:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/><path d="M4.6 8.2A8.6 8.6 0 0 1 8.2 4.6" stroke-width="3.4"/>',
+  fluid:'<path d="M12 3s6 6.4 6 10.8a6 6 0 0 1-12 0C6 9.4 12 3 12 3z"/><path d="M9.2 14.2a2.8 2.8 0 0 0 2.8 2.8"/>',
+  gear:'<circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/>',
+  tire:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M12 3v5.5M12 15.5V21M3 12h5.5M15.5 12H21"/>',
+  rotate:'<circle cx="12" cy="12" r="4.5"/><path d="M20 12a8 8 0 0 1-14 5.3M4 12a8 8 0 0 1 14-5.3"/><path d="M18.5 3v4h-4M5.5 21v-4h4"/>',
+  align:'<rect x="3.5" y="5" width="5" height="14" rx="2"/><rect x="15.5" y="5" width="5" height="14" rx="2"/><path d="M8.5 12h7M12 9.5v5"/>',
+  shock:'<path d="M12 2v3M12 19v3M8 5h8M8 19h8"/><path d="M8.5 7.5l7 1.8-7 1.8 7 1.8-7 1.8 7 1.8"/>',
+  bushing:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/><path d="M12 3.5v2M12 18.5v2"/>',
+  wiper:'<path d="M3 18a13 13 0 0 1 18 0"/><path d="M12 18 18.5 7"/>',
+  chain:'<rect x="2.5" y="9" width="10" height="6" rx="3"/><rect x="11.5" y="9" width="10" height="6" rx="3"/>',
+  wash:'<path d="M5 15l1.6-4.2A2 2 0 0 1 8.5 9.5h7a2 2 0 0 1 1.9 1.3L19 15"/><rect x="3.5" y="15" width="17" height="4" rx="1.5"/><path d="M8 5.5v1M12 4v1M16 5.5v1"/>',
+  light:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z"/>',
+  key:'<circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l2 2M14 9l2 2"/>',
+  wrench:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.1L3 17.7 6.3 21l6.3-6.3a4 4 0 0 0 5.1-5.4l-2.6 2.6-2.5-.6-.6-2.5z"/>',
+  many:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>'
+};
+var ICON_PICK=["wrench","oil","filter","fluid","brake","tire","rotate","align","shock","bushing","gear","plug",
+  "belt","battery","coolant","cabin","wiper","chain","wash","light","key"];
+function iconKey(it){
+  if(it&&it.icon&&ICP[it.icon])return it.icon;
+  var n=String(it&&it.component||"").toLowerCase();
+  var R=[[/cabin/,"cabin"],[/air filter|fuel filter|filter/,"filter"],[/oil/,"oil"],[/coolant|antifreeze/,"coolant"],
+    [/spark|plug/,"plug"],[/belt/,"belt"],[/battery/,"battery"],[/brake fluid/,"fluid"],[/diff|transfer|trans|gear/,"gear"],
+    [/fluid/,"fluid"],[/brake|pad|rotor/,"brake"],[/rotation/,"rotate"],[/align/,"align"],[/tire|tyre|balance|wheel/,"tire"],
+    [/shock|strut|spring|suspension/,"shock"],[/bushing|bearing|joint/,"bushing"],[/wiper/,"wiper"],[/chain|sprocket/,"chain"],
+    [/wash|detail|wax/,"wash"],[/bulb|light/,"light"]];
+  for(var i=0;i<R.length;i++)if(R[i][0].test(n))return R[i][1];
+  return "wrench";
+}
+function itemIcon(it,sz){return ic(ICP[iconKey(it)],sz);}
+
+/* ---------- Full-screen flow: welcome slides and guided vehicle setup ---------- */
+var flow=document.getElementById("flow"), FW=null;
+function flowShow(html,dir){
+  flow.innerHTML='<div class="fl-in'+(dir?" fd-"+dir:"")+'">'+html+'</div>';
+  if(!flow.classList.contains("on")){flow.classList.add("on");document.body.classList.add("flowing");}
+  flow.scrollTop=0;
+}
+function flowHide(){
+  flow.classList.add("fl-out");
+  setTimeout(function(){flow.classList.remove("on","fl-out");flow.innerHTML="";document.body.classList.remove("flowing");},260);
+}
+var BACKICON='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>';
+var CHECK='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+
+/* Welcome: shown once, on a fresh install with an empty garage. */
+var INTRO=[
+  {t:"Know what’s due",d:"Every item counts down by miles and by time, so you always know what’s coming up.",art:"gauges"},
+  {t:"Every service in one place",d:"Log what was done, who did it and what it cost. Print a clean history when you sell.",art:"history"},
+  {t:"Start with your vehicle",d:"Answer a few quick questions and Pit Lane builds a service plan for it.",art:"cars"}
+];
+function introArt(k){
+  if(k==="gauges"){
+    var g=[[.72,"var(--green)","oil"],[.35,"var(--amber)","filter"],[.9,"var(--acc)","tire"]];
+    return '<div class="ia-odo"><span>24,180</span><em>mi</em></div><div class="ia-gauges">'+g.map(function(x,i){
+      var L=2*Math.PI*30*0.75;
+      return '<div class="ia-g" style="animation-delay:'+(i*120)+'ms"><svg viewBox="0 0 72 72"><circle cx="36" cy="36" r="30" class="ia-tr" stroke-dasharray="'+L+' 999" transform="rotate(135 36 36)"/>'+
+        '<circle cx="36" cy="36" r="30" class="ia-v" style="stroke:'+x[1]+';--L:'+L+';--V:'+(L*x[0])+'" stroke-dasharray="'+(L*x[0])+' 999" transform="rotate(135 36 36)"/></svg><i>'+ic(ICP[x[2]],22)+'</i></div>';
+    }).join("")+'</div>';
+  }
+  if(k==="history"){
+    var r=[["Oil change","Mar 4","$68.40"],["Tire rotation","Jan 19","$25.00"],["Front brakes","Nov 2","$412.10"]];
+    return '<div class="ia-hist">'+r.map(function(x,i){
+      return '<div class="ia-h" style="animation-delay:'+(i*110)+'ms"><i>'+ic(ICP[["oil","rotate","brake"][i]],20)+'</i><b>'+x[0]+'</b><span>'+x[1]+'</span><em>'+x[2]+'</em></div>';
+    }).join("")+'</div>';
+  }
+  return '<div class="ia-cars">'+["car","truck","suv"].map(function(t,i){
+    return '<span style="animation-delay:'+(i*120)+'ms">'+vtypeArt(t)+'</span>';}).join("")+
+    '<div class="ia-icons">'+["oil","plug","brake","tire","filter"].map(function(k){return ic(ICP[k],22);}).join("")+'</div></div>';
+}
+function openIntro(i,dir){
+  i=i||0;
+  if(i===0){
+    flowShow('<div class="fl-welcome">'+
+      '<div class="fl-wlogo">'+gLogo(58,96,"var(--bg)")+'</div>'+
+      '<div class="fl-wname">Pit Lane</div>'+
+      '<div class="fl-wtag">Keep your vehicle’s story in one place.</div></div>'+
+      '<div class="fl-foot"><button class="fl-cta" id="flGo">Continue</button></div>',dir);
+    document.getElementById("flGo").onclick=function(){openIntro(1,"fwd");};
+    return;
+  }
+  var s=INTRO[i-1], last=i===INTRO.length;
+  flowShow('<div class="fl-art">'+introArt(s.art)+'</div>'+
+    '<div class="fl-copy"><h1 class="fl-h">'+esc(s.t)+'</h1><p class="fl-p">'+esc(s.d)+'</p></div>'+
+    '<div class="fl-foot fl-foot-row"><div class="fl-dots">'+INTRO.map(function(_,j){return '<i'+(j===i-1?' class="on"':"")+'></i>';}).join("")+'</div>'+
+    (last?'<button class="fl-pill" id="flGo">Add your vehicle</button>':'<button class="fl-pill" id="flGo">Next</button>')+'</div>'+
+    (last?'<button class="fl-alt" id="flEx">Look around with an example first</button>':""),dir);
+  document.getElementById("flGo").onclick=function(){
+    if(!last){openIntro(i+1,"fwd");return;}
+    introDone(); startSetup();
+  };
+  var ex=document.getElementById("flEx");
+  if(ex)ex.onclick=function(){introDone();flowHide();loadExample();};
+  flowSwipe(function(){if(!last)openIntro(i+1,"fwd");},function(){openIntro(i-1,"back");});
+}
+function introDone(){state.settings.onboarded=true;saveSettings();}
+function flowSwipe(next,prev){
+  var x0=null,y0=0;
+  flow.ontouchstart=function(e){x0=e.touches[0].clientX;y0=e.touches[0].clientY;};
+  flow.ontouchend=function(e){
+    if(x0==null)return; var dx=e.changedTouches[0].clientX-x0, dy=e.changedTouches[0].clientY-y0; x0=null;
+    if(Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*1.4)return;
+    if(dx<0&&next)next(); else if(dx>0&&prev)prev();
+  };
+}
+
+/* ---------- Guided vehicle setup ---------- */
+var VTYPES=[
+  {k:"car",n:"Car",d:"Sedans, coupes, hatchbacks"},
+  {k:"suv",n:"SUV",d:"SUVs and crossovers"},
+  {k:"truck",n:"Truck",d:"Pickups and work trucks"},
+  {k:"van",n:"Van",d:"Minivans and cargo vans"},
+  {k:"moto",n:"Motorcycle",d:"Street, cruiser and sport bikes"},
+  {k:"other",n:"Other",d:"RVs, ATVs and the rest"}
+];
+function vtypeArt(k){
+  var W='<circle cx="15" cy="21" r="4"/><circle cx="49" cy="21" r="4"/>';
+  var P={
+    car:'<path d="M11 21H4v-4.5l7-2.2 7.5-6h16.5l9 6.2 12.5 1.8 3 4.7h-6.5M19 21h26"/>'+W,
+    suv:'<path d="M11 21H4v-6.5l4-1 4.5-7h29l8.5 7 8 1 2 6.5h-6M19 21h26"/>'+W,
+    truck:'<path d="M11 21H4v-6.5l5-1.5 6-7h13.5v8.5H61v6.5h-8M19 21h26M28.5 15H9"/>'+W,
+    van:'<path d="M11 21H4V8.5L7.5 5H44l10 8.5 7 2V21h-8M19 21h26"/>'+W,
+    moto:'<circle cx="13" cy="19" r="6"/><circle cx="51" cy="19" r="6"/><path d="M13 19l9-8.5h12.5l5.5 8.5H27M34.5 10.5l5-4.5h6M51 19l-8-12"/>',
+    other:'<path d="M11 21H4V5h50l7 8v8h-8M19 21h26M43 5v8h18M10 9h8v5h-8zM24 9h8v5h-8z"/>'+W
+  };
+  return '<svg viewBox="0 0 64 28" class="vt-art" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+P[k]+'</svg>';
+}
+var MAKES=["Acura","Alfa Romeo","Audi","BMW","Buick","Cadillac","Chevrolet","Chrysler","Dodge","Fiat","Ford","Genesis",
+  "GMC","Honda","Hyundai","Infiniti","Jaguar","Jeep","Kia","Land Rover","Lexus","Lincoln","Lucid","Mazda","Mercedes-Benz",
+  "Mini","Mitsubishi","Nissan","Polestar","Porsche","Ram","Rivian","Subaru","Tesla","Toyota","Volkswagen","Volvo"];
+var MOTO_MAKES=["BMW","Ducati","Harley-Davidson","Honda","Indian","Kawasaki","KTM","Royal Enfield","Suzuki","Triumph","Yamaha"];
+var POPULAR={car:["Toyota","Honda","Ford","Chevrolet","Hyundai","Nissan","Tesla","BMW"],
+  suv:["Toyota","Honda","Ford","Jeep","Subaru","Chevrolet","Kia","Mazda"],
+  truck:["Toyota","Ford","Chevrolet","Ram","GMC","Nissan"],
+  van:["Honda","Toyota","Chrysler","Ford","Mercedes-Benz","Ram"],
+  moto:["Honda","Yamaha","Harley-Davidson","Kawasaki","Suzuki","BMW"],
+  other:["Ford","Chevrolet","Ram","Mercedes-Benz","Toyota","Honda"]};
+var MODELS={
+  Toyota:["4Runner","Camry","Corolla","GR86","Highlander","Land Cruiser","Prius","RAV4","Sequoia","Sienna","Supra","Tacoma","Tundra"],
+  Honda:["Accord","Civic","CR-V","HR-V","Odyssey","Passport","Pilot","Ridgeline"],
+  Ford:["Bronco","Bronco Sport","Escape","Expedition","Explorer","F-150","F-250","Maverick","Mustang","Ranger","Transit"],
+  Chevrolet:["Blazer","Camaro","Colorado","Corvette","Equinox","Malibu","Silverado 1500","Silverado 2500HD","Suburban","Tahoe","Traverse"],
+  Ram:["1500","2500","3500","ProMaster"],
+  GMC:["Acadia","Canyon","Sierra 1500","Sierra 2500HD","Terrain","Yukon"],
+  Nissan:["Altima","Frontier","Pathfinder","Rogue","Sentra","Titan","Z"],
+  Hyundai:["Elantra","Ioniq 5","Kona","Palisade","Santa Cruz","Santa Fe","Sonata","Tucson"],
+  Kia:["Carnival","EV6","Forte","K5","Sorento","Sportage","Telluride"],
+  Subaru:["Ascent","Crosstrek","Forester","Impreza","Outback","WRX"],
+  Mazda:["CX-30","CX-5","CX-50","CX-90","Mazda3","MX-5 Miata"],
+  Jeep:["Cherokee","Compass","Gladiator","Grand Cherokee","Wrangler"],
+  Tesla:["Cybertruck","Model 3","Model S","Model X","Model Y"],
+  BMW:["3 Series","5 Series","M3","X3","X5"],
+  Volkswagen:["Atlas","Golf GTI","ID.4","Jetta","Tiguan"],
+  Lexus:["ES","GX","IS","NX","RX"],
+  "Mercedes-Benz":["C-Class","E-Class","GLC","GLE","Sprinter"],
+  Chrysler:["Pacifica"],Dodge:["Challenger","Charger","Durango"],Audi:["A4","Q5","Q7"],Rivian:["R1S","R1T"]
+};
+var EV_MAKES=["Tesla","Rivian","Polestar","Lucid"];
+var ENGINES=["Gas","Diesel","Hybrid","Plug-in hybrid","Electric"];
+var DRIVES=["FWD","RWD","AWD","4WD"];
+
+function startSetup(){
+  FW={step:"type",type:"",make:"",model:"",year:"",engine:"",drive:"",mi:"",name:"",vin:"",plate:"",
+    oil:"",air:"",tires:"",use:"",off:{}};
+  flowStep("type");
+}
+function flowTop(back,title,skip){
+  var steps=["type","make","model","year","details","q"], ix=steps.indexOf(FW.step==="q"?"q":FW.step);
+  return '<div class="fl-top">'+
+    (back?'<button class="fl-back" id="flBack" aria-label="Back">'+BACKICON+'</button>':'<span class="fl-sp"></span>')+
+    '<div class="fl-prog"><i style="width:'+Math.round(((ix<0?5:ix)+1)/6*100)+'%"></i></div>'+
+    (skip?'<button class="fl-skip" id="flSkip">Skip</button>':'<button class="fl-back" id="flX" aria-label="Close">'+XICON+'</button>')+
+  '</div>'+(title?'<h1 class="fl-h fl-h-top">'+title+'</h1>':"");
+}
+function flowBind(back){
+  var b=document.getElementById("flBack"); if(b)b.onclick=back;
+  var x=document.getElementById("flX");
+  if(x)x.onclick=function(){
+    if(!FW.make){flowHide();return;}
+    askConfirm("Stop adding this vehicle?","Nothing has been saved yet.","Stop",flowHide);
+  };
+  flowSwipe(null,back||null);
+}
+var STEP_BACK={make:"type",model:"make",year:"model",details:"year"};
+function flowStep(st,dir){
+  FW.step=st;
+  var back=STEP_BACK[st]?function(){flowStep(STEP_BACK[st],"back");}:null;
+  if(st==="type")stepType(dir);
+  else if(st==="make")stepMake(dir);
+  else if(st==="model")stepModel(dir);
+  else if(st==="year")stepYear(dir);
+  else if(st==="details")stepDetails(dir);
+  if(st!=="make"&&st!=="model")flowBind(back);
+}
+function stepType(dir){
+  flowShow(flowTop(false,"What are you adding?")+
+    '<div class="vt-list">'+VTYPES.map(function(t,i){
+      return '<button class="vt'+(FW.type===t.k?" on":"")+'" data-vt="'+t.k+'" style="animation-delay:'+(i*45)+'ms">'+
+        '<span class="vt-t"><b>'+t.n+'</b><span>'+t.d+'</span></span>'+vtypeArt(t.k)+'</button>';
+    }).join("")+'</div>',dir);
+  flow.querySelectorAll("[data-vt]").forEach(function(el){el.onclick=function(){
+    var k=el.getAttribute("data-vt");
+    if(k!==FW.type){FW.type=k;FW.drive="";}
+    flowStep("make","fwd");
+  };});
+}
+/* A searchable list page used for make and model. */
+function listPage(o){
+  flowShow(flowTop(true,o.title)+
+    '<div class="fl-search"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>'+
+    '<input id="flQ" placeholder="'+esc(o.ph)+'" autocomplete="off" autocapitalize="words" value="'+esc(o.cur||"")+'"></div>'+
+    (o.pop&&o.pop.length?'<div class="fl-lbl">Popular</div><div class="fl-chips" id="flPop">'+o.pop.map(function(m){
+      return '<button class="fl-chip'+(m===o.cur?" on":"")+'" data-pick="'+esc(m)+'">'+esc(m)+'</button>';}).join("")+'</div>':"")+
+    '<div class="fl-lbl" id="flAllL">'+esc(o.allLabel)+'</div><div class="fl-rows" id="flRows"></div>',o.dir);
+  var q=document.getElementById("flQ");
+  function draw(){
+    var t=q.value.trim(), tl=t.toLowerCase();
+    var list=o.all.filter(function(m){return !tl||m.toLowerCase().indexOf(tl)>=0;});
+    var exact=o.all.some(function(m){return m.toLowerCase()===tl;});
+    var h=list.map(function(m){return '<button class="fl-row'+(m===o.cur?" on":"")+'" data-pick="'+esc(m)+'"><span class="fl-av">'+esc(m.charAt(0))+'</span>'+esc(m)+'<i>'+ARROW+'</i></button>';}).join("");
+    if(t&&!exact)h='<button class="fl-row fl-use" data-pick="'+esc(t)+'"><span class="fl-av">+</span>Use “'+esc(t)+'”<i>'+ARROW+'</i></button>'+h;
+    if(!h)h='<div class="fl-empty">Type the name above</div>';
+    document.getElementById("flRows").innerHTML=h;
+    var pp=document.getElementById("flPop"); if(pp)pp.style.display=t?"none":"";
+    var al=document.getElementById("flAllL"); al.style.display=(t||!o.all.length)?"none":"";
+    bindPicks();
+  }
+  function bindPicks(){flow.querySelectorAll("[data-pick]").forEach(function(el){el.onclick=function(){o.pick(el.getAttribute("data-pick"));};});}
+  q.oninput=draw;
+  q.onkeydown=function(e){if(e.key==="Enter"&&q.value.trim()){e.preventDefault();o.pick(q.value.trim());}};
+  draw();
+  flowBind(o.back);
+}
+function stepMake(dir){
+  var moto=FW.type==="moto", all=moto?MOTO_MAKES:MAKES;
+  listPage({title:"Which make?",ph:"Search makes",cur:FW.make,pop:POPULAR[FW.type]||POPULAR.car,all:all,allLabel:"All makes",dir:dir,
+    back:function(){flowStep("type","back");},
+    pick:function(m){
+      var cm=all.filter(function(x){return x.toLowerCase()===m.toLowerCase();})[0]||m;
+      if(cm!==FW.make){FW.make=cm;FW.model="";FW.engine=EV_MAKES.indexOf(cm)>=0?"Electric":"";}
+      flowStep("model","fwd");
+    }});
+}
+function stepModel(dir){
+  var all=FW.type==="moto"?[]:(MODELS[FW.make]||[]);
+  listPage({title:"Which "+esc(FW.make)+"?",ph:all.length?"Search models":"Model name",cur:FW.model,pop:[],all:all,allLabel:"Models",dir:dir,
+    back:function(){flowStep("make","back");},
+    pick:function(m){FW.model=m;flowStep("year","fwd");}});
+  if(!all.length)setTimeout(function(){var q=document.getElementById("flQ");if(q)q.focus();},350);
+}
+function stepYear(dir){
+  var y=new Date().getFullYear()+1, ys=[];
+  for(var i=y;i>=1970;i--)ys.push(i);
+  flowShow(flowTop(true,"What year is your "+esc(FW.model)+"?")+
+    '<div class="fl-years">'+ys.map(function(n){return '<button class="fl-yr'+(String(n)===String(FW.year)?" on":"")+'" data-yr="'+n+'">'+n+'</button>';}).join("")+'</div>',dir);
+  flow.querySelectorAll("[data-yr]").forEach(function(el){el.onclick=function(){FW.year=el.getAttribute("data-yr");flowStep("details","fwd");};});
+}
+function defDrive(){return {car:"FWD",suv:"AWD",truck:"4WD",van:"FWD"}[FW.type]||"";}
+function segRow(id,opts,cur){
+  return '<div class="fl-seg" id="'+id+'">'+opts.map(function(o){return '<button data-v="'+esc(o)+'"'+(o===cur?' class="on"':"")+'>'+esc(o)+'</button>';}).join("")+'</div>';
+}
+function stepDetails(dir){
+  if(!FW.engine)FW.engine="Gas";
+  if(!FW.drive)FW.drive=defDrive();
+  var moto=FW.type==="moto";
+  flowShow(flowTop(true,"A few details")+
+    '<div class="fl-veh"><b>'+esc(FW.year+" "+FW.make+" "+FW.model)+'</b></div>'+
+    '<label>Odometer</label><div class="ivf fl-odo"><input id="fMi" type="number" inputmode="numeric" placeholder="Current miles" value="'+esc(FW.mi)+'"><span class="iu">mi</span></div>'+
+    '<label>Engine</label>'+segRow("fEn",ENGINES,FW.engine)+
+    (moto?"":'<label>Drive</label>'+segRow("fDr",DRIVES,FW.drive))+
+    '<label>Nickname</label><input id="fNm" placeholder="'+esc(FW.model)+'" value="'+esc(FW.name)+'">'+
+    '<div class="grid2"><div><label>VIN</label><input id="fVn" value="'+esc(FW.vin)+'" autocapitalize="characters"></div>'+
+    '<div><label>License plate</label><input id="fPl" value="'+esc(FW.plate)+'" autocapitalize="characters"></div></div>'+
+    '<div class="fl-foot"><button class="fl-cta" id="flGo">Continue</button></div>',dir);
+  ["fEn","fDr"].forEach(function(id){var w=document.getElementById(id); if(!w)return;
+    w.querySelectorAll("button").forEach(function(b){b.onclick=function(){
+      w.querySelectorAll("button").forEach(function(x){x.classList.remove("on");}); b.classList.add("on");
+      if(id==="fEn")FW.engine=b.getAttribute("data-v"); else FW.drive=b.getAttribute("data-v");
+    };});});
+  if(!FW.mi)setTimeout(function(){var m=document.getElementById("fMi");if(m)m.focus();},380);
+  document.getElementById("flGo").onclick=function(){
+    var mi=num("fMi");
+    if(mi==null||mi<0){toast("Enter the odometer reading");return;}
+    FW.mi=mi; FW.name=val("fNm"); FW.vin=val("fVn"); FW.plate=val("fPl");
+    askQ(0,"fwd");
+  };
+}
+/* Quick questions: each one sets where a clock starts. */
+function questions(){
+  var ev=FW.engine==="Electric", moto=FW.type==="moto", m=esc(FW.model||"vehicle"), q=[];
+  if(!ev)q.push({k:"oil",icon:"oil",t:"When was your "+m+"’s last oil change?",o:[["a","Under 1,000 mi ago"],["b","1,000 – 3,000 mi ago"],["c","Over 3,000 mi ago"],["n","Not sure"]]});
+  if(!ev)q.push({k:"air",icon:"filter",t:"And the engine air filter?",o:[["a","Under 5,000 mi ago"],["b","5,000 – 10,000 mi ago"],["c","Over 10,000 mi ago"],["n","Not sure"]]});
+  if(!moto)q.push({k:"tires",icon:"rotate",t:"Last tire rotation?",o:[["a","Under 2,000 mi ago"],["b","2,000 – 5,000 mi ago"],["c","Over 5,000 mi ago"],["n","Not sure"]]});
+  q.push({k:"use",icon:"road",t:"How is your "+m+" driven?",sub:"Hard use needs service sooner.",o:[["norm","Everyday driving","Commuting, errands, a mix"],["hwy","Mostly highway","Long, steady trips"],["hard","Towing or off-road","Also lots of short trips or dust"]]});
+  return q;
+}
+var ROAD='<path d="M8 21 10.5 3M16 21 13.5 3"/><path d="M12 6v2M12 11v2M12 16v2" stroke="var(--acc)"/>';
+function askQ(i,dir){
+  var qs=questions(), q=qs[i];
+  if(!q){buildPlan();return;}
+  FW.step="q";
+  flowShow(flowTop(true,"",true)+
+    '<div class="fl-qi"><span>'+ic(q.icon==="road"?ROAD:ICP[q.icon],34)+'</span></div>'+
+    '<h1 class="fl-h fl-qh">'+q.t+'</h1>'+(q.sub?'<p class="fl-p fl-qs">'+esc(q.sub)+'</p>':'<p class="fl-p fl-qs">A rough guess is fine.</p>')+
+    '<div class="fl-opts">'+q.o.map(function(o,j){
+      return '<button class="fl-opt'+(FW[q.k]===o[0]?" on":"")+'" data-o="'+o[0]+'" style="animation-delay:'+(j*45)+'ms"><b>'+esc(o[1])+'</b>'+(o[2]?'<span>'+esc(o[2])+'</span>':"")+'</button>';
+    }).join("")+'</div>',dir);
+  flowBind(function(){if(i)askQ(i-1,"back");else flowStep("details","back");});
+  document.getElementById("flSkip").onclick=function(){FW[q.k]=q.k==="use"?"norm":"n";askQ(i+1,"fwd");};
+  flow.querySelectorAll("[data-o]").forEach(function(el){el.onclick=function(){
+    FW[q.k]=el.getAttribute("data-o"); el.classList.add("on");
+    setTimeout(function(){askQ(i+1,"fwd");},140);
+  };});
+}
+/* Which standard items fit this vehicle, with intervals tuned to how it's driven. */
+function planItems(){
+  var t=FW.type, en=FW.engine, dr=FW.type==="moto"?"":(FW.drive||defDrive()), use=FW.use||"norm";
+  var drop={};
+  function no(a){a.forEach(function(k){drop[k]=1;});}
+  if(en==="Electric")no(["oil","oil-filter","air-filter","spark-plugs","serpentine-belt","trans-fluid"]);
+  if(en==="Diesel")no(["spark-plugs"]);
+  if(t==="moto")no(["front-diff","rear-diff","transfer-case","trans-fluid","tire-rotation","tire-balance","alignment","cabin-filter","wipers","bushings"]);
+  else if(dr==="FWD")no(["front-diff","rear-diff","transfer-case"]);
+  else if(dr==="RWD")no(["front-diff","transfer-case"]);
+  else if(dr==="AWD")no(["transfer-case"]);
+  var out=defaultItems().filter(function(it){return !drop[it.id];});
+  if(en==="Diesel")out.push({id:"fuel-filter",component:"Fuel Filter",module:"ENGINE",intervalMi:15000,intervalMonths:12,intervalUnit:"months",sort:8,lastMi:0,lastDate:"",notes:"Diesels need clean fuel. Drain the water separator if there is one."});
+  if(t==="moto")out.push({id:"chain",component:"Chain Clean and Lube",module:"DRIVETRAIN",intervalMi:600,intervalMonths:0,intervalUnit:"months",sort:5,lastMi:0,lastDate:"",notes:"Sooner after riding in rain. Check slack while you are there."});
+  if(en==="Electric")out.forEach(function(it){if(it.measure)it.intervalMi=it.intervalMi*2;});
+  if(use==="hard"){
+    var f={oil:.75,"oil-filter":.75,"air-filter":.5,"cabin-filter":.75,"trans-fluid":.5,"front-diff":.5,"rear-diff":.5,"transfer-case":.5,"brake-fluid":.75,"fuel-filter":.5};
+    out.forEach(function(it){if(f[it.id]&&it.intervalMi)it.intervalMi=Math.round(it.intervalMi*f[it.id]/250)*250;});
+  }
+  var ago={oil:{a:500,b:2000,c:4000},air:{a:2500,b:7500,c:12500},tires:{a:1000,b:3500,c:6000}};
+  var map={oil:"oil","oil-filter":"oil","air-filter":"air","tire-rotation":"tires"};
+  out.forEach(function(it){
+    var q=map[it.id], a=q&&ago[q][FW[q]]; if(!a)return;
+    var mi=Math.max(0,FW.mi-a); it.lastMi=mi;
+    var mo=Math.max(1,Math.round(a/1000)), d=new Date(); d.setMonth(d.getMonth()-mo);
+    it.lastDate=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+  });
+  return out;
+}
+function setupVeh(){
+  var y=FW.year, ym=[y,FW.make,FW.model].filter(Boolean).join(" ");
+  return {name:FW.name||FW.model||FW.make||"My vehicle",yearModel:ym,year:y,make:FW.make,model:FW.model,
+    vtype:FW.type,engine:FW.engine,drive:FW.type==="moto"?"":FW.drive,use:FW.use||"norm",
+    vin:FW.vin,plate:FW.plate,mileage:FW.mi,asOf:today(),created:today(),startMi:FW.mi,startDate:today()};
+}
+/* Works out each item's next due point as if the vehicle were already saved. */
+function planRows(items,v){
+  var keep=state.veh; state.veh=v;
+  try{
+    return items.map(function(it){
+      var c=calc(it), b=itemBasis(it), mo=Number(it.intervalMonths)||0, dd=null;
+      if(mo&&b.date){var d=new Date(b.date+"T12:00:00");d.setMonth(d.getMonth()+mo);dd=d;}
+      return {it:it,c:c,dd:dd};
+    }).sort(function(a,b){return (b.c.pct-a.c.pct)||String(a.it.component).localeCompare(b.it.component);});
+  }finally{state.veh=keep;}
+}
+function monYr(d){return d?["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.getMonth()]+" "+d.getFullYear():"";}
+function lifeBar(c){
+  var left=Math.max(0,Math.min(1,1-c.pct)), col=c.status==="overdue"?"var(--red)":(c.status==="soon"?"var(--amber)":"var(--green)");
+  return '<span class="lbar"><i style="width:'+Math.max(3,Math.round(left*100))+'%;background:'+col+'"></i></span>';
+}
+function buildPlan(){
+  FW.step="build";
+  var v=setupVeh(), nm=esc([FW.make,FW.model].filter(Boolean).join(" "));
+  var ts=["Reading odometer · "+nf(FW.mi)+" mi",
+    "Matching a "+esc(FW.year)+" "+nm,
+    FW.engine==="Electric"?"Leaving out oil, filters and plugs":("Setting up for "+esc(FW.engine.toLowerCase())+(FW.drive&&FW.type!=="moto"?" and "+esc(FW.drive):"")),
+    FW.use==="hard"?"Shortening intervals for hard use":"Using standard intervals",
+    "Building your plan"];
+  flowShow('<div class="fl-build"><div class="fb-card">'+
+    '<div class="fb-ring"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="35" class="fb-tr"/><circle cx="40" cy="40" r="35" class="fb-sp"/></svg>'+
+      '<span>'+gLogo(22,36,"var(--card)")+'</span></div>'+
+    '<div class="fb-t">Building your service plan</div><div class="fb-s">for your '+nm+'</div>'+
+    '<div class="fb-bar"><i id="fbBar"></i></div>'+
+    '<div class="fb-list">'+ts.map(function(t,i){return '<div class="fb-r" id="fbR'+i+'"><span class="fb-dot"></span>'+t+'</div>';}).join("")+'</div>'+
+    '</div></div>',"fwd");
+  flow.ontouchstart=flow.ontouchend=null;
+  var i=0;
+  (function tick(){
+    if(FW.step!=="build")return;
+    if(i>0){var p=document.getElementById("fbR"+(i-1)); if(p){p.classList.remove("run");p.classList.add("done");p.querySelector(".fb-dot").innerHTML=CHECK;}}
+    var bar=document.getElementById("fbBar"); if(bar)bar.style.width=Math.round(i/ts.length*100)+"%";
+    if(i>=ts.length){setTimeout(showPlan,260);return;}
+    var r=document.getElementById("fbR"+i); if(r)r.classList.add("run");
+    i++; setTimeout(tick,520);
+  })();
+}
+function showPlan(){
+  FW.step="plan";
+  var v=setupVeh(), items=planItems(), rows=planRows(items,v);
+  var off=FW.off;
+  function on(){return rows.filter(function(r){return !off[r.it.id];});}
+  function stats(){
+    var a=on(), miN=null, last=null;
+    a.forEach(function(r){
+      if(r.c.remain!=null&&(miN===null||r.c.remain<miN))miN=r.c.remain;
+      if(r.dd&&(!last||r.dd>last))last=r.dd;
+    });
+    return '<div class="pl-stats"><div><b>'+a.length+'</b><span>services planned</span></div>'+
+      '<div><b class="acc">'+(miN==null?"—":(miN<=0?"Now":nf(miN)+" mi"))+'</b><span>to the next one</span></div>'+
+      '<div><b>'+(last?monYr(last):"—")+'</b><span>planned through</span></div></div>';
+  }
+  var nextId=null, best=null;
+  rows.forEach(function(r){if(r.c.remain!=null&&(best===null||r.c.remain<best)){best=r.c.remain;nextId=r.it.id;}});
+  flowShow('<div class="fl-top"><button class="fl-back" id="flBack" aria-label="Back">'+BACKICON+'</button>'+
+      '<div class="pl-veh"><b>'+esc(v.name)+'</b><span>'+esc(v.yearModel)+' · '+nf(FW.mi)+' mi</span></div>'+
+      '<button class="fl-back" id="flX" aria-label="Close">'+XICON+'</button></div>'+
+    '<div class="pl-eye">Your plan</div>'+
+    '<h1 class="fl-h pl-h">Here’s what your '+esc(FW.model||v.name)+' needs next</h1>'+
+    '<button class="pl-redo" id="plRedo">'+REFRESH.replace(/17/g,"14")+'Change my answers</button>'+
+    '<div id="plStats">'+stats()+'</div>'+
+    '<div class="pl-today"><span class="pl-pin"></span><div><b>Today</b><span>'+nf(FW.mi)+' mi</span></div></div>'+
+    '<div class="pl-list">'+rows.map(function(r,i){
+      var it=r.it, c=r.c, nx=[];
+      if(c.next!=null)nx.push(nf(c.next)+" mi");
+      if(r.dd)nx.push(monYr(r.dd));
+      var left=c.status==="overdue"?c.why:(c.remain!=null?nf(c.remain)+" mi left":(r.dd?"Due "+monYr(r.dd):""));
+      return '<div class="pl-row'+(off[it.id]?" off":"")+(it.id===nextId?" next":"")+'" data-pl="'+esc(it.id)+'" style="animation-delay:'+Math.min(i*35,500)+'ms">'+
+        '<span class="pl-ic">'+itemIcon(it,22)+'</span>'+
+        '<div class="pl-b"><div class="pl-n">'+esc(it.component)+(it.id===nextId?'<em>Next</em>':"")+'</div>'+
+        '<div class="pl-iv">'+esc(ivText(it).replace(/^every/,"Every"))+'</div>'+
+        '<div class="pl-life">'+lifeBar(c)+'<span>'+esc(left)+'</span></div>'+
+        (nx.length?'<div class="pl-nx">Next: '+esc(nx.join(" · "))+'</div>':"")+'</div>'+
+        '<span class="pl-ck">'+CHECK+'</span></div>';
+    }).join("")+'</div>'+
+    '<div class="pl-fine">A starter plan from typical intervals. Check your owner’s manual and adjust anything in the Ledger.</div>'+
+    '<div class="fl-foot fl-sticky"><button class="fl-cta" id="flGo"></button></div>',"fwd");
+  function label(){var n=on().length;document.getElementById("flGo").textContent=n?("Add "+n+" reminder"+(n>1?"s":"")):"Add vehicle without reminders";}
+  label();
+  flow.querySelectorAll("[data-pl]").forEach(function(el){el.onclick=function(){
+    var id=el.getAttribute("data-pl"); if(off[id])delete off[id]; else off[id]=1;
+    el.classList.toggle("off",!!off[id]); document.getElementById("plStats").innerHTML=stats(); label();
+  };});
+  flowBind(function(){var qs=questions();askQ(qs.length-1,"back");});
+  document.getElementById("plRedo").onclick=function(){askQ(0,"back");};
+  document.getElementById("flGo").onclick=function(){finishSetup(on().map(function(r){return r.it;}));};
+}
+function finishSetup(items){
+  var v=setupVeh(), id="v"+uid(); v.id=id;
+  save("vehicles/"+id,v);
+  state.vehicles.push(v);
+  state.vid=id; state.veh=v; state.items=[];state.history=[];state.issues=[];state.exp={};
+  items.forEach(function(it){var c={};for(var k in it)c[k]=it[k];if(!c.id)c.id=uid();
+    save("items/"+c.id,c);state.items.push(c);});
+  state.settings.currentVehicle=id; saveSettings();
+  state.tab="due"; setTab();
+  FW=null; render(); hideGarage(); flowHide();
+  setTimeout(function(){toast(v.name+" added");},300);
+}
+
+/* ---------- Service grid: pick what was done, then a short log sheet ---------- */
+function openSvcGrid(dir){
+  var q=state.svcQ||"";
+  var list=state.items.slice().sort(function(a,b){var ca=calc(a),cb=calc(b);
+    if(ORDER[ca.status]!==ORDER[cb.status])return ORDER[ca.status]-ORDER[cb.status];
+    return (cb.pct-ca.pct)||String(a.component).localeCompare(String(b.component));});
+  if(dir)swapDir=dir;
+  open(entryHead("service","")+
+    '<div class="sg-search"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>'+
+      '<input id="sgQ" placeholder="Search" value="'+esc(q)+'" autocomplete="off"></div>'+
+    '<div class="sg-grid" id="sgGrid"></div>');
+  bindEntry("service");
+  function draw(){
+    var t=(document.getElementById("sgQ").value||"").trim().toLowerCase(); state.svcQ=t;
+    var h=list.filter(function(it){return !t||String(it.component).toLowerCase().indexOf(t)>=0;}).map(function(it){
+      var c=calc(it), cls=c.status==="overdue"?"st-o":(c.status==="soon"?"st-s":"");
+      return '<button class="sg-t '+cls+'" data-sg="'+esc(it.id)+'"><span class="sg-ic">'+itemIcon(it,28)+'</span>'+
+        '<b>'+esc(it.component)+'</b><span class="sg-w">'+esc(c.why)+'</span></button>';
+    }).join("");
+    if(!t)h+='<button class="sg-t sg-x" id="sgMany"><span class="sg-ic">'+ic(ICP.many,28)+'</span><b>Several at once</b><span class="sg-w">One visit, many items</span></button>'+
+      '<button class="sg-t sg-x" id="sgNew"><span class="sg-ic">'+ic(ICP.plus,28)+'</span><b>Custom</b><span class="sg-w">Your own item</span></button>';
+    else if(!h)h='<button class="sg-t sg-x" id="sgNew"><span class="sg-ic">'+ic(ICP.plus,28)+'</span><b>Add “'+esc(t)+'”</b><span class="sg-w">Track it as a new item</span></button>';
+    document.getElementById("sgGrid").innerHTML=h;
+    sheet.querySelectorAll("[data-sg]").forEach(function(el){el.onclick=function(){
+      var id=el.getAttribute("data-sg"); sheetNav("push",function(){openQuickLog(id);});};});
+    var m=document.getElementById("sgMany"); if(m)m.onclick=function(){sheetNav("push",function(){openLog({back:true});});};
+    var n=document.getElementById("sgNew"); if(n)n.onclick=function(){var nm=document.getElementById("sgQ").value.trim();
+      sheetNav("push",function(){openCustom(nm);});};
+  }
+  var inp=document.getElementById("sgQ"); inp.oninput=draw;
+  draw();
+}
+function openQuickLog(id,carry){
+  var it=itemById(id); if(!it)return;
+  carry=carry||{};
+  var mNow=Number(state.veh.mileage)||0, shop=state.settings.shop||"";
+  var by=carry.by||(shop?"shop":"me"), cm=carry.cm||"total";
+  open('<div class="ql-hd"><button class="fl-back ql-bk" id="qlBack" aria-label="Back">'+BACKICON+'</button>'+
+      '<span class="ql-ic">'+itemIcon(it,34)+'</span><h3>'+esc(it.component)+'</h3>'+
+      '<div class="sub">'+esc(state.veh.name||"")+(mNow?'  ·  '+nf(mNow)+' mi':"")+'</div>'+
+      '<button class="sheetx ql-x" id="sheetX" aria-label="Close">'+XICON+'</button></div>'+
+    '<div class="grid2"><div><label>Odometer</label><input id="lMi" type="number" inputmode="numeric" value="'+esc(carry.mi!=null?carry.mi:(mNow||""))+'"></div>'+
+      '<div><label>Date</label><input id="lDt" type="date" value="'+esc(carry.dt||today())+'"></div></div>'+
+    '<label>Done by</label><div class="ql-seg" id="qlBy"><button data-v="me"'+(by==="me"?' class="on"':"")+'>Myself</button><button data-v="shop"'+(by==="shop"?' class="on"':"")+'>A shop</button></div>'+
+    '<div id="qlShop"'+(by==="shop"?"":' style="display:none"')+'><input id="lSh" placeholder="Shop or dealership" value="'+esc(carry.sh!=null?carry.sh:shop)+'" style="margin-top:10px"></div>'+
+    '<div class="ql-lrow"><label>Cost</label><div class="seg" id="qlCm"><button data-v="total"'+(cm==="total"?' class="on"':"")+'>Total</button><button data-v="split"'+(cm==="split"?' class="on"':"")+'>Parts and labor</button></div></div>'+
+    '<div id="qlTot"'+(cm==="total"?"":' style="display:none"')+'><input id="lTc" type="number" inputmode="decimal" placeholder="0.00"></div>'+
+    '<div id="qlSplit"'+(cm==="split"?"":' style="display:none"')+'>'+costFields("l")+'</div>'+
+    '<label>Remind me every</label>'+ivControl("q",it)+
+    (it.measure?'<label>Brake pad thickness (mm)</label><div class="grid2">'+
+      '<div><input id="m1" type="number" inputmode="decimal" placeholder="'+(it.measure==="rear"?"Left rear":"Left front")+'"></div>'+
+      '<div><input id="m2" type="number" inputmode="decimal" placeholder="'+(it.measure==="rear"?"Right rear":"Right front")+'"></div></div>':"")+
+    '<button class="ql-more" id="qlMore">More details'+CHEVICON+'</button>'+
+    '<div id="qlMoreB" style="display:none"><label>Parts used</label><input id="lPt" placeholder="Parts">'+
+      '<label>Notes</label><textarea id="lNo" placeholder="Notes"></textarea></div>'+
+    '<div class="sheet-btns"><button class="btn btn-s" id="qlNext">Save and next</button><button class="btn btn-p" id="s">Save</button></div>');
+  sheet.classList.add("entry");
+  function seg(wid,fn){var w=document.getElementById(wid);w.querySelectorAll("button").forEach(function(b){b.onclick=function(){
+    w.querySelectorAll("button").forEach(function(x){x.classList.remove("on");});b.classList.add("on");fn(b.getAttribute("data-v"));};});}
+  seg("qlBy",function(v){by=v;document.getElementById("qlShop").style.display=v==="shop"?"":"none";});
+  seg("qlCm",function(v){cm=v;document.getElementById("qlTot").style.display=v==="total"?"":"none";
+    document.getElementById("qlSplit").style.display=v==="split"?"":"none";});
+  bindCost("l");
+  document.getElementById("qlMore").onclick=function(){var b=document.getElementById("qlMoreB"),o=b.style.display==="none";
+    b.style.display=o?"":"none";this.classList.toggle("open",o);if(o)growAll();};
+  document.getElementById("qlBack").onclick=function(){sheetNav("pop",function(){openSvcGrid();});};
+  function go(next){
+    var mi=num("lMi"),dt=val("lDt")||today();
+    if(mi==null){toast("Enter the odometer reading");return;}
+    var meas={};
+    if(it.measure){
+      var a=num("m1"),b=num("m2");
+      if(a==null||b==null||a<=0||b<=0){toast("Enter both pad measurements");return;}
+      if(it.measure==="front"){meas.lf=a;meas.rf=b;}else{meas.lr=a;meas.rr=b;}
+    }
+    var iv=readIv("q"); if(iv){merge(it,iv);save("items/"+it.id,it);}
+    var pc,lc; if(cm==="total"){pc=num("lTc");lc=0;}else{pc=num("lPc");lc=num("lLc");}
+    var res=commitService({ids:[it.id],dt:dt,mi:mi,shop:by==="shop"?val("lSh"):"Myself",parts:val("lPt"),notes:val("lNo"),pc:pc,lc:lc,meas:meas});
+    if(next&&!res.flagged.length){
+      render(); toast(it.component+" saved");
+      state.svcQ="";
+      sheetNav("pop",function(){openSvcGrid();});
+      return;
+    }
+    close(); afterService(res);
+  }
+  document.getElementById("s").onclick=function(){go(false);};
+  document.getElementById("qlNext").onclick=function(){go(true);};
+}
+/* Custom item: your own name and an icon, tracked like any other. */
+function openCustom(name){
+  var pick="wrench";
+  open('<div class="ql-hd"><button class="fl-back ql-bk" id="qlBack" aria-label="Back">'+BACKICON+'</button>'+
+      '<span class="ql-ic" id="cuIc">'+ic(ICP[pick],34)+'</span><h3>Custom item</h3>'+
+      '<button class="sheetx ql-x" id="sheetX" aria-label="Close">'+XICON+'</button></div>'+
+    '<label>Name</label><input id="aNm" placeholder="Item name" value="'+esc(name?name.charAt(0).toUpperCase()+name.slice(1):"")+'">'+
+    '<label>Icon</label><div class="icp">'+ICON_PICK.map(function(k){return '<button data-ic="'+k+'"'+(k===pick?' class="on"':"")+'>'+ic(ICP[k],22)+'</button>';}).join("")+'</div>'+
+    '<label>Group</label><select id="aMd"><option>ENGINE</option><option>BRAKES</option><option>DRIVETRAIN</option>'+
+    '<option>SUSPENSION</option><option selected>MISCELLANEOUS</option></select>'+
+    '<label>Remind me every</label>'+ivControl("a",{})+
+    '<div class="sheet-btns"><button class="btn btn-s" id="x">Back</button><button class="btn btn-p" id="s">Add and log it</button></div>');
+  sheet.classList.add("entry");
+  sheet.querySelectorAll("[data-ic]").forEach(function(b){b.onclick=function(){
+    sheet.querySelectorAll("[data-ic]").forEach(function(x){x.classList.remove("on");});b.classList.add("on");
+    pick=b.getAttribute("data-ic"); document.getElementById("cuIc").innerHTML=ic(ICP[pick],34);};});
+  var back=function(){sheetNav("pop",function(){openSvcGrid();});};
+  document.getElementById("qlBack").onclick=back; document.getElementById("x").onclick=back;
+  document.getElementById("s").onclick=function(){
+    var n=val("aNm"); if(!n){toast("Give the item a name");return;}
+    var it={id:uid(),component:n,module:val("aMd")||"MISCELLANEOUS",icon:pick,intervalMi:0,intervalMonths:0,lastMi:0,lastDate:"",sort:900};
+    merge(it,readIv("a")||{});
+    state.items.push(it); save("items/"+it.id,it); render();
+    sheetNav("push",function(){openQuickLog(it.id);});
+  };
+}
+
 applyAppearance();
 render();
 /* Open on the garage, unless a link brought an odometer reading or a car link to apply. */
 if(!state.vehicles.length||!(INBOX.mi||INBOX.scuid||INBOX.scerr)){
   garage.classList.remove("gone","hide"); document.body.classList.add("garaged"); renderGarage();
+}
+if(!state.settings.onboarded){
+  if(state.vehicles.length){state.settings.onboarded=true;saveSettings();}
+  else openIntro(0);
 }
 setTimeout(applyInbox,120);
 setTimeout(function(){

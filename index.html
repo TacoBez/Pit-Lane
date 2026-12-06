@@ -172,7 +172,8 @@ h2.sec .dot{width:7px;height:7px;border-radius:50%;flex:0 0 auto}
   transition:opacity .22s ease,transform .3s cubic-bezier(.32,.72,0,1)}
 .fab-in{pointer-events:auto}
 body.nofab .fab{opacity:0;transform:translateY(140%) scale(.8);pointer-events:none}
-body.nofab{padding-bottom:calc(26px + env(safe-area-inset-bottom))}
+/* Padding stays constant across tabs: changing it reflowed the page on every
+   switch, which read as a twitch. The button animates out; the space stays. */
 .fab-in{display:flex;gap:9px}
 .fabplus svg{display:block}
 .fabplus{width:58px;height:58px;border-radius:19px;border:none;background:var(--acc);color:var(--on-acc);
@@ -439,8 +440,8 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc)}
 <div class="sheet-bg" id="sbg"><div class="sheet" id="sheet"></div></div>
 
 <script>
-var APP_VER="0.14.1";
-var APP_BUILD="18";
+var APP_VER="0.14.2";
+var APP_BUILD="19";
 var APP_FULL=APP_VER+" ("+APP_BUILD+")";
 var INBOX=(function(){
   var q={},m=/[?&](mi|d|v|scuid|scerr)=([^&]*)/g,r;

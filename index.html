@@ -439,11 +439,11 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc)}
 <div class="sheet-bg" id="sbg"><div class="sheet" id="sheet"></div></div>
 
 <script>
-var APP_VER="0.13.0";
-var APP_BUILD="16";
+var APP_VER="0.14.0";
+var APP_BUILD="17";
 var APP_FULL=APP_VER+" ("+APP_BUILD+")";
 var INBOX=(function(){
-  var q={},m=/[?&](mi|d|v)=([^&]*)/g,r;
+  var q={},m=/[?&](mi|d|v|scuid|scerr)=([^&]*)/g,r;
   while((r=m.exec(location.search)))q[r[1]]=decodeURIComponent(r[2].replace(/\+/g," "));
   return q;
 })();
@@ -1229,6 +1229,7 @@ function setField(k,v){state.settings[k]=v;}
 function openSettings(){
   var rows=[
     ["vehicle","Vehicle","Name, model, VIN, plate"],
+    ["car","Connected car","Read the odometer from the vehicle itself"],
     ["intervals","Intervals","How often each item comes due"],
     ["reminders","Reminders","How early an item starts warning you"],
     ["service","Service defaults","Shop that prefills a new log"],
@@ -1256,6 +1257,7 @@ function openSettings(){
     el.onclick=function(){
       var k=el.getAttribute("data-set");
       if(k==="vehicle")setVehicle();
+      else if(k==="car")setCar();
       else if(k==="intervals")setIntervals();
       else if(k==="reminders")setReminders();
       else if(k==="service")setService();
@@ -1277,6 +1279,71 @@ function panel(title,sub,body,onSave){
   if(sv&&onSave)sv.onclick=function(){onSave();saveSettings();render();openSettings();};
 }
 
+function carLinked(){return !!(state.settings&&state.settings.scuid);}
+function setCar(){
+  var uid=(state.settings&&state.settings.scuid)||"";
+  var last=(state.settings&&state.settings.scAt)||"";
+  var h=sheetHead("Connected car",
+    uid?"Linked. Pit Lane can read the odometer straight from the vehicle."
+       :"Link the vehicle once and the odometer updates itself.");
+  if(!uid){
+    h+='<div class="hint" style="margin-top:2px">You sign in on the manufacturer\u2019s own page \u2014 '+
+      'Pit Lane never sees that password. The only permission requested is reading the odometer: '+
+      'it cannot unlock anything, start anything, or see where you are. '+
+      'Needs an active connected-services subscription on a 2015 or newer vehicle.</div>'+
+      '<div class="sheet-btns"><button class="btn btn-s" id="x2">Cancel</button>'+
+      '<button class="btn btn-p" id="lk">Link vehicle</button></div>';
+  }else{
+    h+='<div class="kv"><span>Status</span><span>Linked</span></div>'+
+      '<div class="kv"><span>Last read</span><span>'+esc(last?fdate(last):"\u2014")+'</span></div>'+
+      '<div class="hint" style="margin-top:8px">Pit Lane checks once a day when you open it, '+
+      'and you can pull a fresh reading any time.</div>'+
+      '<div class="sheet-btns"><button class="btn btn-s" id="ul">Unlink</button>'+
+      '<button class="btn btn-p" id="rf">Read odometer now</button></div>';
+  }
+  open(h);
+  document.getElementById("x").onclick=close;
+  var c=document.getElementById("x2"); if(c)c.onclick=close;
+  var lk=document.getElementById("lk");
+  if(lk)lk.onclick=function(){location.href="/api/connect";};
+  var ul=document.getElementById("ul");
+  if(ul)ul.onclick=function(){
+    askConfirm("Unlink the vehicle?","Your mileage history stays. You just go back to entering readings yourself.",
+      "Unlink",function(){
+        merge(state.settings,{scuid:"",scvid:"",scAt:""});
+        save("state/settings",state.settings); close(); toast("Vehicle unlinked");
+      });
+  };
+  var rf=document.getElementById("rf");
+  if(rf)rf.onclick=function(){
+    rf.disabled=true; rf.textContent="Reading\u2026";
+    pullOdometer(true,function(ok,msg){
+      rf.disabled=false; rf.textContent="Read odometer now";
+      if(ok)close();
+      toast(msg);
+    });
+  };
+}
+function pullOdometer(manual,cb){
+  var st=state.settings||{};
+  if(!st.scuid){if(cb)cb(false,"No vehicle linked");return;}
+  var url="/api/odometer?u="+encodeURIComponent(st.scuid)+
+    (st.scvid?("&v="+encodeURIComponent(st.scvid)):"");
+  fetch(url,{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){
+    if(!j||j.error){if(cb)cb(false,j&&j.error?j.error:"Could not reach the vehicle");return;}
+    var mi=Number(j.miles)||0;
+    if(!mi){if(cb)cb(false,"The vehicle returned no reading");return;}
+    var upd={scAt:today()};
+    if(j.vehicleId)upd.scvid=j.vehicleId;
+    merge(state.settings,upd); save("state/settings",state.settings);
+    var cur=Number(state.veh.mileage)||0;
+    if(mi===cur){render();if(cb)cb(true,"Already up to date \u00b7 "+nf(mi)+" mi");return;}
+    if(mi<cur&&!manual){render();if(cb)cb(false,"Vehicle reported a lower reading; left alone");return;}
+    merge(state.veh,{mileage:mi,asOf:today()});
+    save("vehicles/"+state.vid,state.veh);
+    render(); if(cb)cb(true,nf(mi)+" mi from the vehicle");
+  })["catch"](function(){ if(cb)cb(false,"Could not reach the vehicle"); });
+}
 function setVehicle(){
   var v=state.veh||{};
   panel("Vehicle","Details for "+esc(v.name||"this vehicle")+". The name shows at the top of the app.",
@@ -2434,7 +2501,17 @@ document.getElementById("logoBtn").onclick=function(){
 };
 
 function applyInbox(){
-  if(!INBOX||!INBOX.mi)return;
+  if(!INBOX)return;
+  if(INBOX.scerr){var e=INBOX.scerr;INBOX={};toast("Linking failed: "+e);return;}
+  if(INBOX.scuid){
+    var uid=INBOX.scuid; INBOX={};
+    merge(state.settings,{scuid:uid,scvid:"",scAt:""});
+    save("state/settings",state.settings);
+    toast("Vehicle linked \u2014 reading odometer\u2026");
+    pullOdometer(true,function(ok,msg){toast(msg);});
+    return;
+  }
+  if(!INBOX.mi)return;
   var mi=parseInt(String(INBOX.mi).replace(/[^0-9]/g,""),10);
   var dt=/^\d{4}-\d{2}-\d{2}$/.test(INBOX.d||"")?INBOX.d:today();
   var want=(INBOX.v||"").toLowerCase();
@@ -2464,6 +2541,12 @@ function applyInbox(){
 applyAppearance();
 render();
 setTimeout(applyInbox,120);
+setTimeout(function(){
+  var st=state.settings||{};
+  if(!st.scuid)return;
+  if(st.scAt===today())return;
+  pullOdometer(false,function(){});
+},1500);
 setTimeout(moveInd,60);
 window.addEventListener("load",moveInd);
 </script>

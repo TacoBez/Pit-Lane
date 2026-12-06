@@ -180,8 +180,8 @@ body.nofab{padding-bottom:calc(26px + env(safe-area-inset-bottom))}
   box-shadow:0 10px 26px rgba(0,0,0,.45);-webkit-tap-highlight-color:transparent;
   transition:transform .16s cubic-bezier(.32,.72,0,1),filter .16s ease}
 .fabplus:active{transform:scale(.88);filter:brightness(.9)}
-.atabs{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:10px;
-  padding:3px;gap:3px;flex:1;min-width:0}
+.atabs{display:flex;background:var(--card);border:1px solid var(--line);border-radius:11px;
+  padding:3px;gap:3px;width:100%;margin-bottom:14px}
 .atab{flex:1;min-width:0;text-align:center;padding:9px 10px;border-radius:8px;font-size:13.5px;
   font-weight:650;color:var(--dim);cursor:pointer;border:none;background:none;font-family:inherit;
   white-space:nowrap;transition:color .2s ease,background .2s ease}
@@ -389,6 +389,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc)}
   *,*:before,*:after{animation-duration:.01ms !important;transition-duration:.01ms !important}
 }
 .ld{text-align:center;padding:60px 20px;color:var(--dim2)}
+.sp-s{width:16px;height:16px;border-width:2px}
 .sp{display:inline-block;width:22px;height:22px;border:2.5px solid var(--line);border-top-color:var(--acc);border-radius:50%;animation:s .8s linear infinite}
 @keyframes s{to{transform:rotate(360deg)}}
 .banner{background:rgba(74,158,239,.1);border:1px solid rgba(74,158,239,.25);color:#9ecbf5;
@@ -426,8 +427,8 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc)}
 <div class="sheet-bg" id="sbg"><div class="sheet" id="sheet"></div></div>
 
 <script>
-var APP_VER="0.11.2";
-var APP_BUILD="13";
+var APP_VER="0.11.3";
+var APP_BUILD="14";
 var APP_FULL=APP_VER+" ("+APP_BUILD+")";
 if(location.search.indexOf("v=")>=0){try{history.replaceState(null,"",location.pathname);}catch(e){}}
 var SET_DEF={shop:"",defaultTab:"due",warnMi:0,warnMonths:1,
@@ -1028,13 +1029,11 @@ function sheetHead(title,sub){
     '<button class="sheetx" id="sheetX" aria-label="Close">'+XICON+'</button></div>';
 }
 function entryHead(active,sub){
-  return '<div class="sheet-hd" style="align-items:center;gap:10px">'+
-    '<div class="atabs" id="atabs">'+
+  return '<div class="atabs" id="atabs">'+
       '<button class="atab'+(active==="service"?" on":"")+'" data-atab="service">Service</button>'+
       '<button class="atab'+(active==="other"?" on":"")+'" data-atab="other">Other</button>'+
     '</div>'+
-    '<button class="sheetx" id="sheetX" aria-label="Close">'+XICON+'</button></div>'+
-    '<div class="sub">'+esc(sub||"")+'</div>';
+    '<div class="sub" style="margin-bottom:10px">'+esc(sub||"")+'</div>';
 }
 function bindEntry(active){
   state.addTab=active;
@@ -1065,6 +1064,7 @@ function switchEntry(t){
 }
 var entryTimer=null;
 var swapDir="";
+var REFRESH='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>';
 function delRow(label){
   return '<button class="delbtn" id="trashBtn">'+TRASH+'<span>'+esc(label)+'</span></button>';
 }
@@ -1214,7 +1214,7 @@ function openSettings(){
     }).join("")+
     '<button class="mrow" id="updBtn"><span class="mrow-t"><b>Check for updates</b>'+
       '<span id="updSub">You\u2019re on '+esc(APP_FULL)+'</span></span>'+
-      '<span class="mrow-c"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg></span></button>'+
+      '<span class="mrow-c" id="updC">'+REFRESH+'</span></button>'+
     '</div>'+
     '<div class="appname">Pit Lane<br><span style="letter-spacing:.08em;font-weight:600">version '+
       esc(APP_FULL)+'</span></div>'+
@@ -2330,10 +2330,47 @@ function ingest(){
   }
 })();
 
+function updStage(txt,spin){
+  var sub=document.getElementById("updSub"); if(sub)sub.textContent=txt;
+  var c=document.getElementById("updC");
+  if(c)c.innerHTML=spin?'<span class="sp sp-s"></span>':REFRESH;
+}
+function serverBuild(cb){
+  var done=false, fin=function(v){if(done)return;done=true;cb(v);};
+  setTimeout(function(){fin(null);},7000);
+  try{
+    if(!window.fetch||location.protocol==="file:"){fin(null);return;}
+    fetch(location.pathname.replace(/[^\/]*$/,"")+"index.html?__chk="+Date.now(),
+      {cache:"no-store"})
+      .then(function(r){return r.ok?r.text():null;})
+      .then(function(t){
+        if(!t){fin(null);return;}
+        var m=/var APP_BUILD="(\d+)"/.exec(t);
+        fin(m?m[1]:null);
+      })["catch"](function(){fin(null);});
+  }catch(e){fin(null);}
+}
 function hardUpdate(btn){
-  var sub=document.getElementById("updSub");
-  if(sub)sub.textContent="Looking for a newer build\u2026";
   if(btn)btn.disabled=true;
+  updStage("Checking for updates\u2026",true);
+  var t0=Date.now();
+  serverBuild(function(b){
+    var wait=Math.max(0,900-(Date.now()-t0));
+    setTimeout(function(){
+      if(b!=null&&String(b)===String(APP_BUILD)){
+        updStage("You\u2019re on the latest version",false);
+        setTimeout(function(){
+          if(btn)btn.disabled=false;
+          updStage("You\u2019re on "+APP_FULL,false);
+        },2600);
+        return;
+      }
+      updStage(b!=null?("Updating to build "+b+"\u2026"):"Updating\u2026",true);
+      setTimeout(applyUpdate,650);
+    },wait);
+  });
+}
+function applyUpdate(){
   window.__swReloading=true;
   var jobs=[];
   try{

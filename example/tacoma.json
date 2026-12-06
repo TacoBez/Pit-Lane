@@ -17,7 +17,7 @@
         "Engine Oil Filter"
       ],
       "mileage": 529,
-      "notes": "Synthetic oil & filter change — filter 90915-YZZN1, gasket 90430-12031, 5qt 0W-20. Break-in change. Multi-point inspection.",
+      "notes": "Break-in oil change with a multi-point inspection.",
       "shop": "Toyota dealer"
     },
     "example-tacoma__hist__h20260314": {
@@ -33,7 +33,7 @@
         "Engine Oil Filter"
       ],
       "mileage": 1971,
-      "notes": "Synthetic oil & filter change — filter 90915-YZZN1, 6qt 0W-20. OEM filter requested. Multi-point inspection.",
+      "notes": "Oil and filter change with the factory filter.",
       "shop": "Toyota dealer"
     },
     "example-tacoma__hist__h20260505": {
@@ -51,7 +51,7 @@
         "Tire Rotation"
       ],
       "mileage": 5030,
-      "notes": "ToyotaCare 10K service — oil & filter change, tire rotation, fluid top-off, wiper and brake visual, maint light reset. Warranty: both rear door window runs ordered (68142-AK010, 68152-AK010) for warped seal at top of rear passenger windows. Drivability: one-off pop from front when stopping — test drove, suspension torque and lubrication checked, nothing found. A/C: front seats cooling only in bottom section confirmed as normal for this model year. $0 under ToyotaCare.",
+      "notes": "10K service with oil, rotation and top-offs. Rear window seals ordered under warranty.",
       "shop": "Toyota dealer"
     },
     "example-tacoma__hist__h20260815": {
@@ -77,7 +77,7 @@
         "Bushings & Bearings"
       ],
       "mileage": 9716,
-      "notes": "ToyotaCare 15K service + oil & filter change + engine air filter replaced (17801-0P051, air box cleaned). Propeller shaft bolts re-torqued. Ball joints, brake lines, driveshaft boots, exhaust, front and rear diff oil, intercooler, radiator, steering gear and linkage all inspected OK. MULTIPOINT: brake linings LF 10mm, RF 10mm, LR 8mm, RR 8mm; tire tread 9/32 all four; pressures 35psi all four; battery good; every line green.",
+      "notes": "15K service plus a new engine air filter. Every inspection point came back green.",
       "shop": "Toyota dealer"
     },
     "example-tacoma__hist__h20261204": {
@@ -99,12 +99,12 @@
         "Rear Brakes"
       ],
       "mileage": 14769,
-      "notes": "ToyotaCare 20K service — oil & filter change, tire rotation, brake visual, fluid levels, maint light reset. Tires balanced ($53.95 — the only charge). Rear window run channel seals ordered as SOP part. DECLINED: four-wheel alignment (recommended by dealer). MULTIPOINT — all green, nothing yellow or red: brake linings LF 10mm, RF 10mm, LR 8mm, RR 8mm; tire tread 8/32 all four; pressures 35psi all four; battery good; cabin air filter green; engine air filter green; coolant, brake reservoir, transfer case, differential, driveshaft, CV boots, axle hub & bearings, steering linkage and suspension all OK; no fluid leaks; no open recalls.",
+      "notes": "20K service and a tire balance. Declined the alignment the dealer suggested.",
       "shop": "Toyota dealer"
     },
     "example-tacoma__iss__i-front-pop": {
       "id": "i-front-pop",
-      "notes": "Heard a pop from the front when coming to a stop. Happened once, very inconsistent. Dealer test drove it at 5,030mi and could not reproduce. Inspected suspension for abnormalities, checked torque on suspension components, checked lubrication — all good, no action taken. Nothing since. If it comes back, note the conditions (speed, temperature, braking hard or gentle) before the next visit.",
+      "notes": "One-off pop from the front when stopping. The dealer could not reproduce it.",
       "opened": "2026-05-05",
       "openedMi": 5030,
       "resolution": "Believed to be suspension settling in.",
@@ -115,7 +115,7 @@
     },
     "example-tacoma__iss__i-window-seals": {
       "id": "i-window-seals",
-      "notes": "Seal looks warped by the top window on both sides of the rear passenger doors. Dealer ordered both rear door window runs under warranty at 5,030mi (68142-AK010 and 68152-AK010, both special order). Still not installed at 14,769mi — the seals were ordered again that visit as an SOP part. Worth chasing the dealer for a status.",
+      "notes": "Rear window seals look warped. Replacements are on order under warranty.",
       "opened": "2026-05-05",
       "openedMi": 5030,
       "resolved": "",
@@ -133,7 +133,7 @@
       "lastDate": "2026-08-15",
       "lastMi": 9716,
       "module": "ENGINE",
-      "notes": "Replaced at 9,716mi along with an air box clean.",
+      "notes": "Replaced at 9,716 mi.",
       "part": "Genuine Toyota Engine Air Filter",
       "partNumber": "17801-0P051",
       "sort": 5
@@ -148,7 +148,7 @@
       "lastDate": "",
       "lastMi": 0,
       "module": "SUSPENSION",
-      "notes": "Never done. Four-wheel alignment was recommended by the dealer at 14,769mi and declined. Tires were balanced that visit instead. Tread was even at 9/32 all four at 9,716mi. Also check after new tires, a lift, or a bad pothole.",
+      "notes": "Never done. Recommended at 14,769 mi and declined.",
       "sort": 2
     },
     "example-tacoma__item__battery": {
@@ -161,7 +161,7 @@
       "lastDate": "2026-02-20",
       "lastMi": 0,
       "module": "ENGINE",
-      "notes": "Original battery. Tested Good at 9,716mi and again at 14,769mi. The 3-year clock will always arrive long before 100,000mi.",
+      "notes": "Original battery, tested good at 14,769 mi.",
       "sort": 7
     },
     "example-tacoma__item__brake-fluid": {
@@ -174,7 +174,7 @@
       "lastDate": "",
       "lastMi": 0,
       "module": "BRAKES",
-      "notes": "Check with brake strip every 25,000mi; check for clarity",
+      "notes": "Check clarity with a test strip.",
       "part": "Genuine Toyota Brake Fluid",
       "partNumber": "00475-1BF03",
       "sort": 3
@@ -189,7 +189,7 @@
       "lastDate": "2026-08-15",
       "lastMi": 9716,
       "module": "SUSPENSION",
-      "notes": "Inspect every 15,000mi. Ball joints, steering linkage, axle hub and bearings all inspected OK at 9,716mi.",
+      "notes": "All inspected OK at 9,716 mi.",
       "sort": 4
     },
     "example-tacoma__item__cabin-filter": {
@@ -202,7 +202,7 @@
       "lastDate": "",
       "lastMi": 0,
       "module": "MISCELLANEOUS",
-      "notes": "Original filter — never replaced. Inspected green by the dealer at 14,769mi, so no rush, but it is close to the 15,000mi mark.",
+      "notes": "Original filter, inspected green at 14,769 mi.",
       "part": "Genuine Toyota Cabin Air Filter",
       "partNumber": "87139-0C010",
       "sort": 1
@@ -240,7 +240,7 @@
       "lastMi": 14769,
       "measure": "front",
       "module": "BRAKES",
-      "notes": "Inspect pads, rotors and shims every 10,000mi; replace pads if under 3mm. Measured 10mm at 9,716mi and 10mm at 14,769mi — no measurable wear over 5,000mi.",
+      "notes": "Pads at 10 mm. Replace under 3 mm.",
       "partNumber": "Pads 04465-02580 | Rotors 43512-04060 | Shims 04945-02340",
       "sort": 1
     },
@@ -254,7 +254,7 @@
       "lastDate": "",
       "lastMi": 0,
       "module": "DRIVETRAIN",
-      "notes": "1st at 30,000mi; then 30,000mi if off-roading/towing, otherwise 50,000mi",
+      "notes": "First at 30,000 mi, then every 50,000 mi.",
       "part": "Gear Oil LF 75W-85",
       "sort": 1
     },
@@ -268,7 +268,7 @@
       "lastDate": "2026-12-04",
       "lastMi": 14769,
       "module": "ENGINE",
-      "notes": "Break-in: 1st 500mi | 2nd 1,500mi | 3rd 5,000mi",
+      "notes": "Break-in changes at 500, 1,500 and 5,000 mi.",
       "part": "0W-20 Valvoline Premium Full Synthetic Restore & Protect",
       "partNumber": "VAL 904538",
       "price": 35.99,
@@ -307,7 +307,7 @@
       "lastMi": 14769,
       "measure": "rear",
       "module": "BRAKES",
-      "notes": "Inspect pads, rotors and shims every 10,000mi; replace pads if under 3mm. Measured 8mm at 9,716mi and 8mm at 14,769mi.",
+      "notes": "Pads at 8 mm. Replace under 3 mm.",
       "partNumber": "Pads 04466-04010 | Rotors 42431-04100 | Shims 04948-02200",
       "sort": 2
     },
@@ -321,7 +321,7 @@
       "lastDate": "",
       "lastMi": 0,
       "module": "DRIVETRAIN",
-      "notes": "1st at 30,000mi; then 30,000mi if off-roading/towing, otherwise 50,000mi",
+      "notes": "First at 30,000 mi, then every 50,000 mi.",
       "part": "Gear Oil LF 75W-85",
       "sort": 2
     },
@@ -335,7 +335,7 @@
       "lastDate": "",
       "lastMi": 0,
       "module": "ENGINE",
-      "notes": "Every 100,000mi or sooner if cracked / chirping",
+      "notes": "Replace sooner if cracked or chirping.",
       "part": "Genuine Toyota Belt, V-Ribbed",
       "partNumber": "90916-A2031",
       "sort": 6
@@ -363,7 +363,7 @@
       "lastDate": "",
       "lastMi": 0,
       "module": "ENGINE",
-      "notes": "Don't use aftermarket spark plugs — ONLY Genuine Toyota",
+      "notes": "Use genuine Toyota plugs only.",
       "part": "Genuine Toyota Spark Plug",
       "partNumber": "90919-A1008",
       "sort": 4
@@ -377,7 +377,7 @@
       "lastDate": "2026-12-04",
       "lastMi": 14769,
       "module": "SUSPENSION",
-      "notes": "Every 10,000mi — your call, roughly every other rotation. Toyota doesn't schedule balancing at all, so this is a maintenance choice rather than a factory requirement. Last done at 14,769mi, so next is due at 24,769mi. Balance sooner than that with new tires or any time a vibration shows up: steering wheel shimmy at 55-70mph points front, a shake through the seat points rear.",
+      "notes": "Balance sooner with new tires or any vibration.",
       "sort": 1.5
     },
     "example-tacoma__item__tire-rotation": {
@@ -390,7 +390,7 @@
       "lastDate": "2026-12-04",
       "lastMi": 14769,
       "module": "SUSPENSION",
-      "notes": "Every 5,000mi or 6 months — matches Toyota's schedule; 4th gen owners commonly tie it to each oil change. 4TH GEN PATTERN: the 2024+ owner's manual shows front-to-back with each tire staying on its own side — not crossed like older gens. Lug torque is higher than previous generations, so check the manual before doing it yourself. Re-initialize TPMS after. Check tread depth at every rotation. Don't keep tires more than 6-7 years. Tread log: 9/32 all four at 9,716mi, 8/32 all four at 14,769mi — even wear, about 1/32 per 5,000mi. Pressures 35psi all four both visits.",
+      "notes": "Front to back, same side. Reset TPMS after.",
       "sort": 1
     },
     "example-tacoma__item__trans-fluid": {
@@ -403,7 +403,7 @@
       "lastDate": "",
       "lastMi": 0,
       "module": "DRIVETRAIN",
-      "notes": "Drain and fill — NOT a flush",
+      "notes": "Drain and fill, not a flush.",
       "part": "World Standard Automatic Transmission Fluid",
       "partNumber": "00289-ATFWS",
       "sort": 4
@@ -418,7 +418,7 @@
       "lastDate": "",
       "lastMi": 0,
       "module": "DRIVETRAIN",
-      "notes": "1st at 30,000mi; then 30,000mi if off-roading/towing, otherwise 50,000mi",
+      "notes": "First at 30,000 mi, then every 50,000 mi.",
       "part": "Gear Oil LF 75W-85",
       "sort": 3
     },

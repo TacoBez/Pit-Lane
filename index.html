@@ -894,8 +894,8 @@ button.ql-bk{position:absolute;left:0;top:0;width:34px;height:34px}
 <script>
 /* No zooming anywhere (Bez): stop iOS pinch zoom; html touch-action:manipulation stops double-tap zoom. */
 ["gesturestart","gesturechange","gestureend"].forEach(function(e){document.addEventListener(e,function(ev){ev.preventDefault();},{passive:false});});
-var APP_VER="0.18.0";
-var APP_BUILD="39";
+var APP_VER="0.18.1";
+var APP_BUILD="40";
 var APP_FULL=APP_VER+" ("+APP_BUILD+")";
 var INBOX=(function(){
   var q={},m=/[?&](mi|d|v|scuid|scerr)=([^&]*)/g,r;
@@ -904,7 +904,7 @@ var INBOX=(function(){
 })();
 if(location.search)try{history.replaceState(null,"",location.pathname);}catch(e){}
 var SET_DEF={shop:"",defaultTab:"due",warnMi:0,warnMonths:1,
-  theme:"black",accent:"#e5484d",accentV:2,currentVehicle:"",onboarded:false};
+  theme:"black",accent:"#e5484d",accentV:2,currentVehicle:"",onboarded:false,seenNew:""};
 var THEMES={
   red:{n:"Red",bg:"#130a0b",bg2:"#1b0f10",card:"#221416",card2:"#2b1a1c",line:"#3a2427",
     txt:"#f3e9ea",dim:"#b39c9f",dim2:"#836b6e"},
@@ -2022,6 +2022,7 @@ function openSettings(){
         '<span class="mrow-t"><b>'+esc(r[1])+'</b><span>'+esc(r[2])+'</span></span>'+
         '<span class="mrow-c">\u203A</span></button>';
     }).join("")+
+    '<button class="mrow" id="newBtn"><span class="mrow-t"><b>What\u2019s new</b><span>Guided setup, service grid, mods, fuel, documents, costs</span></span><span class="mrow-c">\u203A</span></button>'+
     '<button class="mrow" id="updBtn"><span class="mrow-t"><b>Check for updates</b>'+
       '<span id="updSub">You\u2019re on '+esc(APP_FULL)+'</span></span>'+
       '<span class="mrow-c" id="updC">'+REFRESH+'</span></button>'+
@@ -2031,6 +2032,7 @@ function openSettings(){
     '<div class="sheet-btns"><button class="btn btn-p" id="x">Done</button></div>');
   document.getElementById("x").onclick=close;
   document.getElementById("updBtn").onclick=function(){hardUpdate(this);};
+  document.getElementById("newBtn").onclick=function(){openWhatsNew();};
   sheet.querySelectorAll("[data-set]").forEach(function(el){
     el.onclick=function(){
       var k=el.getAttribute("data-set");
@@ -3701,7 +3703,7 @@ function openIntro(i,dir){
     introDone(); startSetup();
   };
   var ex=document.getElementById("flEx");
-  if(ex)ex.onclick=function(){introDone();flowHide();loadExample();};
+  if(ex)ex.onclick=function(){introDone();flowHide();var e=state.vehicles.filter(function(v){return v.example;})[0];if(e)pickVehicle(e.id);else loadExample();};
   flowSwipe(function(){if(!last)openIntro(i+1,"fwd");},function(){openIntro(i-1,"back");});
 }
 function introDone(){state.settings.onboarded=true;saveSettings();}
@@ -4241,6 +4243,8 @@ function ecoTxt(e){return e==null?"—":(Math.round(e*10)/10).toFixed(1);}
 /* Tiles under the odometer: mods, fuel, documents, costs. */
 function renderTiles(){
   var el=document.getElementById("vtiles"); if(!el)return;
+  /* render() runs once before the icon set further down this script exists. */
+  if(typeof ICP==="undefined"||!ICP||!ICP.coins)return;
   if(!state.vid){el.innerHTML="";return;}
   var fs=fuelStats(state.fuel||[]), docs=state.docs||[], warn=docs.some(function(d){return docLeft(d).n<=30;});
   var yr=String(new Date().getFullYear()), yt=costTotals(state.vid,yr).total;
@@ -4484,6 +4488,36 @@ function openCosts(yr){
   sheet.querySelectorAll("[data-yr]").forEach(function(b){b.onclick=function(){openCosts(b.getAttribute("data-yr"));};});
 }
 
+/* What's new: shown once to people who already had vehicles, and from Settings. */
+var NEW_VER="0.18";
+function openWhatsNew(){
+  state.settings.seenNew=NEW_VER; saveSettings();
+  var inV=!!state.vid&&!document.body.classList.contains("garaged");
+  var rows=[
+    ["svc","wrench","Log a service","Tap the red + on the Service Bay tab: pick from an icon grid, then Save or Save and next",inV],
+    ["mods","exhaust","Mods","Tiles under the odometer: mods, fuel, docs and costs",inV],
+    ["fuel","pump","Fuel log","Fill-ups with real fuel economy",inV],
+    ["docs","doc","Documents and renewals","Insurance and registration with days left",inV],
+    ["cost","coins","Costs","By year, per mile, and vehicle against vehicle",inV],
+    ["add","plus","Guided vehicle setup","Add a vehicle and get a service plan built for it",true],
+    ["tour","light","Welcome tour","See the intro slides again",true]
+  ];
+  open(sheetHead("What\u2019s new in Pit Lane","")+
+    '<div class="lr-list">'+rows.map(function(r){
+      return listRow(ICP[r[1]],r[2],esc(r[3]),r[4]?ARROW:"",'data-wn="'+r[0]+'"'+(r[4]?"":' disabled style="opacity:.5"'));
+    }).join("")+'</div>'+
+    (inV?"":'<div class="pl-fine">Open a vehicle from the garage to try the first five.</div>')+
+    '<div class="sheet-btns"><button class="btn btn-p" id="x">Got it</button></div>');
+  document.getElementById("x").onclick=close;
+  sheet.querySelectorAll("[data-wn]").forEach(function(el){el.onclick=function(){
+    var k=el.getAttribute("data-wn"); if(el.disabled)return;
+    if(k==="svc"){state.svcQ="";state.tab="due";setTab();render();openSvcGrid("swl");}
+    else if(k==="mods")openMods(); else if(k==="fuel")openFuel(); else if(k==="docs")openDocs(); else if(k==="cost")openCosts();
+    else if(k==="add"){close();startSetup();}
+    else if(k==="tour"){close();openIntro(0);}
+  };});
+}
+
 applyAppearance();
 render();
 /* Open on the garage, unless a link brought an odometer reading or a car link to apply. */
@@ -4492,8 +4526,9 @@ if(!state.vehicles.length||!(INBOX.mi||INBOX.scuid||INBOX.scerr)){
 }
 if(!state.settings.onboarded){
   if(state.vehicles.length){state.settings.onboarded=true;saveSettings();}
-  else openIntro(0);
+  else {state.settings.seenNew=NEW_VER;openIntro(0);}
 }
+if(state.vehicles.length&&state.settings.seenNew!==NEW_VER)setTimeout(openWhatsNew,700);
 setTimeout(applyInbox,120);
 setTimeout(function(){
   state.vehicles.forEach(function(v){

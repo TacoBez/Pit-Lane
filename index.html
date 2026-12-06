@@ -954,8 +954,8 @@ button.ql-bk{position:absolute;left:0;top:0;width:34px;height:34px}
 .lg-c:active{transform:scale(.95)}
 .lg-ring .ring{position:relative;display:block}
 .lg-ring .ring>svg{width:100%;height:100%;display:block}
-.lg-ring .r-tr{fill:none;stroke:var(--card2);stroke-width:2.6}
-.lg-ring .r-v{fill:none;stroke:var(--gc);stroke-width:2.6;stroke-linecap:round}
+.lg-ring .r-tr{fill:none;stroke:var(--card2);stroke-width:3;stroke-linecap:round}
+.lg-ring .r-v{fill:none;stroke:var(--gc);stroke-width:3;stroke-linecap:round;filter:drop-shadow(0 0 3px var(--gc))}
 .lg-ring .ring i{position:absolute;inset:7px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--ic,var(--gc));
   background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--ic,var(--gc)) 30%,transparent),color-mix(in srgb,var(--ic,var(--gc)) 7%,transparent))}
 .lg-nm{font-size:12.5px;font-weight:650;line-height:1.25;min-height:31px;display:flex;align-items:center;justify-content:center}
@@ -1065,9 +1065,12 @@ var ICON_PICK=["wrench","oil","filter","fluid","brake","tire","rotate","align","
 function iconKey(it){
   if(it&&it.icon&&ICP[it.icon])return it.icon;
   var n=String(it&&it.component||"").toLowerCase();
-  var R=[[/cabin/,"cabin"],[/air filter|fuel filter|filter/,"filter"],[/oil/,"oil"],[/coolant|antifreeze/,"coolant"],
-    [/spark|plug/,"plug"],[/belt/,"belt"],[/battery/,"battery"],[/brake fluid/,"fluid"],[/diff|transfer|trans|gear/,"gear"],
-    [/fluid/,"fluid"],[/brake|pad|rotor/,"brake"],[/rotation/,"rotate"],[/align/,"align"],[/tire|tyre|balance|wheel/,"tire"],
+  var R=[[/cabin/,"cabin"],[/oil filter/,"oilfilter"],[/fuel filter/,"fuelfilter"],[/air filter|filter/,"filter"],
+    [/brake fluid/,"brakefluid"],[/power steering|steering/,"steer"],[/oil/,"oil"],[/coolant|antifreeze/,"coolant"],
+    [/spark|plug/,"plug"],[/belt/,"belt"],[/battery/,"battery"],[/front diff/,"diffF"],[/rear diff|diff/,"diffR"],
+    [/transfer/,"tcase"],[/transmission|trans\b/,"trans"],[/gear/,"gear"],
+    [/fluid/,"fluid"],[/rear brake|rear pad|rear rotor/,"brakeR"],[/brake|pad|rotor/,"brakeF"],[/rotation/,"rotate"],[/balanc/,"balance"],
+    [/align/,"align"],[/tire|tyre|wheel/,"tire"],
     [/shock|strut|spring|suspension/,"shock"],[/bushing|bearing|joint/,"bushing"],[/wiper/,"wiper"],[/chain|sprocket/,"chain"],
     [/wash|detail|wax/,"wash"],[/bulb|light/,"light"]];
   for(var i=0;i<R.length;i++)if(R[i][0].test(n))return R[i][1];
@@ -1086,10 +1089,27 @@ ICP.check='<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9.5"/>';
 ICP.pump='<path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h14M7 8h6"/><path d="M15 10h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V8l-3-3"/>';
 ICP.coins='<ellipse cx="9" cy="7" rx="6" ry="2.5"/><path d="M3 7v4c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5V7"/><path d="M9 16.5c-3.3 0-6-1.1-6-2.5v4c0 1.4 2.7 2.5 6 2.5 1.6 0 3-.3 4.1-.7"/><ellipse cx="17" cy="14.5" rx="4" ry="2"/><path d="M13 14.5v3.5c0 1.1 1.8 2 4 2s4-.9 4-2v-3.5"/>';
 ICON_PICK=ICON_PICK.concat(["exhaust","audio","shield","chip","seat","lift"]);
+/* True-to-life details: front calipers are bigger than rear ones, the rear diff is bigger than the front,
+   and each filter, fluid and gearbox has its own shape. */
+ICP.brakeF='<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.4"/><path d="M4.3 8.6A8.8 8.8 0 0 1 15.4 3.9" stroke-width="4.6"/>';
+ICP.brakeR='<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.4"/><path d="M5.6 6.2A8.6 8.6 0 0 1 11 3.5" stroke-width="2.8"/>';
+ICP.brake=ICP.brakeF;
+ICP.oilfilter='<path d="M6 4.5h12V7H6z"/><path d="M7 7h10v11.5a2.5 2.5 0 0 1-2.5 2.5h-5A2.5 2.5 0 0 1 7 18.5z"/><path d="M10 7v14M14 7v14"/><path d="M12 4.5V2.5"/>';
+ICP.fuelfilter='<rect x="6.5" y="8" width="11" height="8" rx="2.5"/><path d="M2.5 12h4M17.5 12h4M10 8v8M14 8v8"/><path d="M20 10l1.5 2-1.5 2"/>';
+ICP.brakefluid='<path d="M7.5 7h9v11a2.5 2.5 0 0 1-2.5 2.5h-4A2.5 2.5 0 0 1 7.5 18z"/><path d="M9.5 3.5h5V7h-5z"/><path d="M7.5 11h3M12 13.5s1.8 2 1.8 3.1a1.8 1.8 0 0 1-3.6 0c0-1.1 1.8-3.1 1.8-3.1z"/>';
+ICP.steer='<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.4"/><path d="M3.2 10.6 9.6 11.6M14.4 11.6l6.4-1M12 14.4V21"/>';
+ICP.diffR='<circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2.2"/><path d="M1.5 12H6M18 12h4.5M12 6V2.5"/>';
+ICP.diffF='<circle cx="12" cy="12" r="4.2"/><circle cx="12" cy="12" r="1.5"/><path d="M2.5 12h5.3M16.2 12h5.3M12 7.8V4"/>';
+ICP.tcase='<rect x="6.5" y="6.5" width="11" height="11" rx="2.5"/><path d="M12 2v4.5M3 9.5h3.5M17.5 14.5H21"/><circle cx="12" cy="12" r="2.2"/>';
+ICP.trans='<circle cx="5" cy="5" r="1.7"/><circle cx="12" cy="5" r="1.7"/><circle cx="19" cy="5" r="1.7"/><circle cx="5" cy="19" r="1.7"/><circle cx="12" cy="19" r="1.7"/><path d="M5 6.7v10.6M12 6.7v10.6M19 6.7V12H5"/>';
+ICP.balance='<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M12 3v5.5M12 15.5V21M3 12h5.5M15.5 12H21"/><rect x="16.2" y="16.2" width="3.4" height="2.4" rx=".6" transform="rotate(45 17.9 17.4)"/>';
+ICON_PICK=ICON_PICK.concat(["brakeF","brakeR","oilfilter","fuelfilter","brakefluid","steer","diffF","diffR","tcase","trans","balance"]);
+NOFILL[ICP.trans]=1;
 NOFILL[ICP.plus]=NOFILL[ICP.many]=NOFILL[ICP.wiper]=NOFILL[ICP.belt]=NOFILL[ICP.shock]=NOFILL[ICP.align]=1;
 
 /* Each kind of part has its own colour, so grids read at a glance. */
-var ICOL={oil:"#f2a93b",filter:"#4aa3ff",cabin:"#38bdf8",coolant:"#22d3ee",plug:"#facc15",belt:"#a78bfa",battery:"#4ade80",
+var ICOL={oilfilter:"#f59e0b",fuelfilter:"#fb923c",brakefluid:"#f87171",steer:"#60a5fa",diffF:"#c084fc",diffR:"#a78bfa",
+  tcase:"#818cf8",trans:"#a78bfa",balance:"#e2e8f0",brakeF:"#ff6b6b",brakeR:"#fca5a5",oil:"#f2a93b",filter:"#4aa3ff",cabin:"#38bdf8",coolant:"#22d3ee",plug:"#facc15",belt:"#a78bfa",battery:"#4ade80",
   brake:"#ff6b6b",fluid:"#fb923c",gear:"#a78bfa",tire:"#cbd5e1",rotate:"#94a3b8",align:"#60a5fa",shock:"#f472b6",bushing:"#e879f9",
   wiper:"#22d3ee",chain:"#94a3b8",wash:"#38bdf8",light:"#facc15",key:"#fbbf24",exhaust:"#fb923c",audio:"#a78bfa",shield:"#4ade80",
   chip:"#22d3ee",seat:"#f472b6",lift:"#60a5fa",doc:"#60a5fa",card:"#4ade80",check:"#4ade80",pump:"#f2a93b",coins:"#4ade80"};
@@ -1118,9 +1138,11 @@ function gauge(frac,col,inner,size){
     '</svg><div class="gg-in">'+inner+'</div></div>';
 }
 function ring(frac,col,size,inner){
-  var C=2*Math.PI*15, v=Math.max(0,Math.min(1,frac));
+  /* Small version of the item gauge: an open dial with the gap at the bottom. */
+  var L=2*Math.PI*15*0.75, v=Math.max(0,Math.min(1,frac));
   return '<span class="ring" style="width:'+size+'px;height:'+size+'px;--gc:'+col+'"><svg viewBox="0 0 36 36" aria-hidden="true">'+
-    '<circle cx="18" cy="18" r="15" class="r-tr"/><circle cx="18" cy="18" r="15" class="r-v" stroke-dasharray="'+(C*v).toFixed(2)+' 999" transform="rotate(-90 18 18)"/></svg>'+
+    '<circle cx="18" cy="18" r="15" class="r-tr" stroke-dasharray="'+L.toFixed(2)+' 999" transform="rotate(135 18 18)"/>'+
+    (v>0?'<circle cx="18" cy="18" r="15" class="r-v" stroke-dasharray="'+(L*v).toFixed(2)+' 999" transform="rotate(135 18 18)"/>':"")+'</svg>'+
     (inner?'<i>'+inner+'</i>':"")+'</span>';
 }
 /* Life left for one item, as the big gauge on its page. */
@@ -1204,8 +1226,8 @@ function vehArt(k,cls){
 }
 /* No zooming anywhere (Bez): stop iOS pinch zoom; html touch-action:manipulation stops double-tap zoom. */
 ["gesturestart","gesturechange","gestureend"].forEach(function(e){document.addEventListener(e,function(ev){ev.preventDefault();},{passive:false});});
-var APP_VER="0.20.0";
-var APP_BUILD="45";
+var APP_VER="0.21.0";
+var APP_BUILD="47";
 var APP_FULL=APP_VER+" ("+APP_BUILD+")";
 var INBOX=(function(){
   var q={},m=/[?&](mi|d|v|scuid|scerr)=([^&]*)/g,r;
@@ -1536,7 +1558,7 @@ function itemCardSmall(it){
   var c=calc(it), none=(c.next==null&&!dueDateOf(it)), col=none?"var(--dim2)":stCol(c.status);
   var left=c.remain!=null?(c.remain<0?"Over "+nf(-c.remain)+" "+U():nf(c.remain)+" "+U()+" left"):(c.why||"As needed");
   return '<button class="lg-c st-'+c.status+'" style="--ic:'+icol(iconKey(it))+'" data-due="'+esc(it.id)+'">'+
-    '<span class="lg-ring">'+ring(none?0:(c.status==="overdue"?1:1-c.pct),col,60,itemIcon(it,24))+'</span>'+
+    '<span class="lg-ring">'+ring(none?1:(c.status==="overdue"?0.03:Math.max(1-c.pct,0.03)),col,64,itemIcon(it,24))+'</span>'+
     '<b class="lg-nm">'+esc(it.component)+'</b>'+
     '<span class="lg-left" style="color:'+(none?"var(--dim2)":col)+'">'+esc(left)+'</span></button>';
 }
@@ -2685,19 +2707,39 @@ function loadExample(){
     var oldId=st[vk].id||vk.slice(5), id="v"+uid();
     var p=String(st[vk].asOf||"").split("-"), n=today().split("-");
     var days=p.length===3?Math.round((new Date(+n[0],+n[1]-1,+n[2])-new Date(+p[0],+p[1]-1,+p[2]))/864e5):0;
-    var DF=["date","lastDate","opened","resolved","asOf","created","startDate"];
+    var DF=["date","lastDate","opened","resolved","asOf","created","startDate","start","expires"];
     for(var k in st){
       if(k!==vk&&k.indexOf(oldId+"__")!==0)continue;
       var c=JSON.parse(JSON.stringify(st[k]));
       DF.forEach(function(f){if(c[f])c[f]=shiftDate(c[f],days);});
       if(c.lastMeasure&&c.lastMeasure.date)c.lastMeasure.date=shiftDate(c.lastMeasure.date,days);
-      if(k===vk){c.id=id;c.example=true;LS.map["veh__"+id]=c;}
+      if(k===vk){c.id=id;c.example=true;c.exExtra=1;LS.map["veh__"+id]=c;}
       else LS.map[id+k.slice(oldId.length)]=c;
     }
     migrateCosts(); LS.flush();
     refresh(); pickVehicle(id);
     toast("Example vehicle loaded");
   }).catch(function(){toast("Couldn\u2019t load the example \u2014 check the connection");});
+}
+/* An example loaded before fuel, mods and documents existed gets those filled in once. */
+function topUpExample(){
+  var v=state.vehicles.filter(function(x){return x.example&&!x.exExtra;})[0]; if(!v)return;
+  fetch("example/tacoma.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(obj){
+    var st=obj&&obj.store; if(!st)return;
+    var vk=Object.keys(st).filter(function(k){return k.indexOf("veh__")===0;})[0]; if(!vk)return;
+    var oldId=st[vk].id||vk.slice(5), p=String(st[vk].asOf||"").split("-"), n=String(v.asOf||today()).split("-");
+    var days=p.length===3&&n.length===3?Math.round((new Date(+n[0],+n[1]-1,+n[2])-new Date(+p[0],+p[1]-1,+p[2]))/864e5):0;
+    var add=0;
+    for(var k in st){
+      var m=/__(fuel|mod|doc)__/.exec(k); if(!m||k.indexOf(oldId+"__")!==0)continue;
+      var nk=v.id+k.slice(oldId.length); if(LS.map[nk])continue;
+      var c=JSON.parse(JSON.stringify(st[k]));
+      ["date","start","expires"].forEach(function(f){if(c[f])c[f]=shiftDate(c[f],days);});
+      LS.map[nk]=c; add++;
+    }
+    var vr=LS.map["veh__"+v.id]; if(vr){vr.exExtra=1;} v.exExtra=1;
+    LS.flush(); if(add)refresh();
+  }).catch(function(){});
 }
 function openAddVehicle(){startSetup();}
 
@@ -4351,9 +4393,7 @@ function openQuickLog(id,carry){
       '<div><label>Date</label><input id="lDt" type="date" value="'+esc(carry.dt||today())+'"></div></div>'+
     '<label>Done by</label><div class="ql-seg" id="qlBy"><button data-v="me"'+(by==="me"?' class="on"':"")+'>Myself</button><button data-v="shop"'+(by==="shop"?' class="on"':"")+'>A shop</button></div>'+
     '<div id="qlShop"'+(by==="shop"?"":' style="display:none"')+'><input id="lSh" placeholder="Shop or dealership" value="'+esc(carry.sh!=null?carry.sh:shop)+'" style="margin-top:10px"></div>'+
-    '<div class="ql-lrow"><label>Cost</label><div class="seg" id="qlCm"><button data-v="total"'+(cm==="total"?' class="on"':"")+'>Total</button><button data-v="split"'+(cm==="split"?' class="on"':"")+'>Parts and labor</button></div></div>'+
-    '<div id="qlTot"'+(cm==="total"?"":' style="display:none"')+'><input id="lTc" type="number" inputmode="decimal" placeholder="0.00"></div>'+
-    '<div id="qlSplit"'+(cm==="split"?"":' style="display:none"')+'>'+costFields("l")+'</div>'+
+    costFields("l")+
     '<label>Remind me every</label>'+ivControl("q",it)+
     (it.measure?'<label>Brake pad thickness (mm)</label><div class="grid2">'+
       '<div><input id="m1" type="number" inputmode="decimal" placeholder="'+(it.measure==="rear"?"Left rear":"Left front")+'"></div>'+
@@ -4366,8 +4406,6 @@ function openQuickLog(id,carry){
   function seg(wid,fn){var w=document.getElementById(wid);w.querySelectorAll("button").forEach(function(b){b.onclick=function(){
     w.querySelectorAll("button").forEach(function(x){x.classList.remove("on");});b.classList.add("on");fn(b.getAttribute("data-v"));};});}
   seg("qlBy",function(v){by=v;document.getElementById("qlShop").style.display=v==="shop"?"":"none";});
-  seg("qlCm",function(v){cm=v;document.getElementById("qlTot").style.display=v==="total"?"":"none";
-    document.getElementById("qlSplit").style.display=v==="split"?"":"none";});
   bindCost("l");
   document.getElementById("qlMore").onclick=function(){var b=document.getElementById("qlMoreB"),o=b.style.display==="none";
     b.style.display=o?"":"none";this.classList.toggle("open",o);if(o)growAll();};
@@ -4382,7 +4420,7 @@ function openQuickLog(id,carry){
       if(it.measure==="front"){meas.lf=a;meas.rf=b;}else{meas.lr=a;meas.rr=b;}
     }
     var iv=readIv("q"); if(iv){merge(it,iv);save("items/"+it.id,it);}
-    var pc,lc; if(cm==="total"){pc=num("lTc");lc=0;}else{pc=num("lPc");lc=num("lLc");}
+    var pc=num("lPc"),lc=num("lLc");
     var res=commitService({ids:[it.id],dt:dt,mi:mi,shop:by==="shop"?val("lSh"):"Myself",parts:val("lPt"),notes:val("lNo"),pc:pc,lc:lc,meas:meas});
     if(next&&!res.flagged.length){
       render(); toast(it.component+" saved");
@@ -4781,6 +4819,7 @@ if(!state.settings.onboarded){
 }
 if(state.vehicles.length&&state.settings.seenNew!==NEW_VER)setTimeout(openWhatsNew,700);
 setTimeout(applyInbox,120);
+setTimeout(topUpExample,400);
 setTimeout(function(){
   state.vehicles.forEach(function(v){
     if(!v.scuid||v.scAt===today())return;

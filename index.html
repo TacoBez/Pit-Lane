@@ -947,6 +947,19 @@ button.ql-bk{position:absolute;left:0;top:0;width:34px;height:34px}
 .spk-dots i{position:absolute;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 2px var(--acc)}
 .spk-dots i.on{background:var(--acc);box-shadow:0 0 0 4px rgba(var(--acc-rgb),.25)}
 .spk-x{position:absolute;left:12px;right:12px;bottom:4px;display:flex;justify-content:space-between;font-size:10.5px;color:var(--dim2)}
+.lg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+@media(min-width:700px){.lg-grid{grid-template-columns:repeat(5,1fr)}}
+.lg-c{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;min-width:0;padding:14px 6px 12px;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r);color:var(--txt);font:inherit;cursor:pointer}
+.lg-c:active{transform:scale(.95)}
+.lg-ring .ring{position:relative;display:block}
+.lg-ring .ring>svg{width:100%;height:100%;display:block}
+.lg-ring .r-tr{fill:none;stroke:var(--card2);stroke-width:2.6}
+.lg-ring .r-v{fill:none;stroke:var(--gc);stroke-width:2.6;stroke-linecap:round}
+.lg-ring .ring i{position:absolute;inset:7px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--gc);
+  background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--gc) 26%,transparent),color-mix(in srgb,var(--gc) 6%,transparent))}
+.lg-nm{font-size:12.5px;font-weight:650;line-height:1.25;min-height:31px;display:flex;align-items:center;justify-content:center}
+.lg-left{font-size:11px;font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -1144,8 +1157,8 @@ function vehArt(k,cls){
 }
 /* No zooming anywhere (Bez): stop iOS pinch zoom; html touch-action:manipulation stops double-tap zoom. */
 ["gesturestart","gesturechange","gestureend"].forEach(function(e){document.addEventListener(e,function(ev){ev.preventDefault();},{passive:false});});
-var APP_VER="0.19.2";
-var APP_BUILD="43";
+var APP_VER="0.19.3";
+var APP_BUILD="44";
 var APP_FULL=APP_VER+" ("+APP_BUILD+")";
 var INBOX=(function(){
   var q={},m=/[?&](mi|d|v|scuid|scerr)=([^&]*)/g,r;
@@ -1473,44 +1486,13 @@ function itemCard(it){
 }
 
 function itemCardSmall(it){
-  var c=calc(it), open=!!state.exp[it.id];
-  var col=c.status==="overdue"?"var(--red)":c.status==="soon"?"var(--amber)":"var(--green)";
-  var right=(c.status==="overdue")?"DUE":(Math.round(c.pct*100)+"%");
-  var sub=[];
-  if(c.why&&c.why!=="As needed")sub.push(c.why); else sub.push("As needed");
-  sub.push(c.fromStart?lastLabel(it):(Number(it.lastMi)?("last "+nf(it.lastMi)+" "+U()):(it.lastDate?("last "+fdate(it.lastDate)):"never done")));
-
-  var h='<div class="item sm it-ic '+c.status+'" data-xp="'+esc(it.id)+'">'+
-    '<span class="ibd ibd-sm ibd-'+c.status+'">'+itemIcon(it,18)+'</span>'+
-    '<div class="sm-top"><div class="item-name">'+esc(it.component)+'</div>'+
-    '<div class="sm-pct" style="color:'+col+'">'+right+'</div></div>'+
-    '<div class="bar"><i style="width:'+Math.round(c.pct*100)+"%;background:"+col+'"></i></div>'+
-    '<div class="item-sub">'+esc(sub.join("  \u00b7  "))+'</div>';
-
-  if(open){
-    var dd=dueDateOf(it);
-    h+='<div class="xpd">';
-    if(c.next!=null)h+='<div class="kv"><span>Next due</span><span>'+nf(c.next)+' '+U()+'</span></div>';
-    if(dd)h+='<div class="kv"><span>Next due \u00b7 date</span><span>'+esc(fdate(dd))+'</span></div>';
-    h+='<div class="kv"><span>Interval</span><span>'+esc(ivText(it))+'</span></div>';
-    h+='<div class="kv"><span>'+(c.fromStart?"Tracked from":"Last service")+'</span><span>'+
-       esc(lastLabel(it))+'</span></div>';
-    if(it.lastMeasure&&it.lastMeasure.a!=null){
-      var lm=it.lastMeasure, la=(it.measure==="rear"?"LR":"LF"), lb=(it.measure==="rear"?"RR":"RF");
-      h+='<div class="kv"><span>Pad thickness</span><span>'+
-        '<b style="color:'+padColour(lm.a)+'">'+la+" "+lm.a+'mm</b>  \u00b7  '+
-        '<b style="color:'+padColour(lm.b)+'">'+lb+" "+lm.b+'mm</b>'+
-        (lm.date?'<br><span style="color:var(--dim2)">'+esc(fdate(lm.date))+'</span>':"")+'</span></div>';
-    }
-    if(it.part)h+='<div class="kv"><span>Part</span><span>'+esc(it.part)+'</span></div>';
-    if(it.partNumber)h+='<div class="kv"><span>Part number</span><span>'+esc(it.partNumber)+'</span></div>';
-    if(it.price!=null&&it.price!=="")h+='<div class="kv"><span>Price</span><span>'+esc(money(it.price))+'</span></div>';
-    if(it.notes)h+='<div class="note">'+esc(String(it.notes).replace(/\|/g," \u00b7 "))+'</div>';
-    h+='<button class="btn btn-s wide2" data-edit="'+esc(it.id)+'">Edit details</button></div>';
-  }
-  return h+'</div>';
+  var c=calc(it), none=(c.next==null&&!dueDateOf(it)), col=none?"var(--dim2)":stCol(c.status);
+  var left=c.remain!=null?(c.remain<0?"Over "+nf(-c.remain)+" "+U():nf(c.remain)+" "+U()+" left"):(c.why||"As needed");
+  return '<button class="lg-c st-'+c.status+'" data-due="'+esc(it.id)+'">'+
+    '<span class="lg-ring">'+ring(none?0:(c.status==="overdue"?1:1-c.pct),col,60,itemIcon(it,24))+'</span>'+
+    '<b class="lg-nm">'+esc(it.component)+'</b>'+
+    '<span class="lg-left" style="color:'+(none?"var(--dim2)":col)+'">'+esc(left)+'</span></button>';
 }
-
 function renderItems(onlyDue){
   var list=state.items.slice();
   if(!list.length)return '<div class="empty">Nothing tracked yet.</div>'+
@@ -1538,7 +1520,7 @@ function renderItems(onlyDue){
     var worst=g.reduce(function(w,it){var s=calc(it).status;return ORDER[s]<ORDER[w]?s:w;},"ok");
     var col=worst==="overdue"?"var(--red)":worst==="soon"?"var(--amber)":"var(--green)";
     return '<h2 class="sec"><span class="dot" style="background:'+col+'"></span>'+esc(modName(m))+"</h2>"+
-      '<div class="grid">'+g.map(itemCardSmall).join("")+"</div>";
+      '<div class="lg-grid">'+g.map(itemCardSmall).join("")+"</div>";
   }).join("")+'<button class="addcard" id="addItemCard">+ Track new item</button>';
 }
 
@@ -2703,10 +2685,12 @@ function openDueItem(id){
   if(it.partNumber)h+='<div class="kv"><span>Part number</span><span>'+esc(it.partNumber)+'</span></div>';
   if(it.price!=null&&it.price!=="")h+='<div class="kv"><span>Price</span><span>'+esc(money(it.price))+'</span></div>';
   if(it.notes)h+='<div class="note">'+esc(String(it.notes).replace(/\|/g," \u00b7 "))+'</div>';
+  h+='<button class="btn btn-s wide2" id="dEd">Edit details</button>';
   h+='<div class="sheet-btns"><button class="btn btn-s" id="x">Close</button>'+
      '<button class="btn btn-p" id="s">Service</button></div>';
   open(h);
   document.getElementById("x").onclick=close;
+  document.getElementById("dEd").onclick=function(){sheetNav("push",function(){openItem(it.id);});};
   document.getElementById("s").onclick=function(){
     if(!guard())return;
     close();

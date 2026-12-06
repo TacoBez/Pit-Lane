@@ -592,7 +592,7 @@ body.rp-on{overflow:hidden}
       <span class="tab-ind" id="tabInd"></span>
       <button class="tab" data-t="hist">History</button>
       <button class="tab tab-main on" data-t="due" id="tabDue">Service Bay</button>
-      <button class="tab" data-t="all">All items</button>
+      <button class="tab" data-t="all">Ledger</button>
     </div>
   </header>
   <div id="view"><div class="ld"><span class="sp"></span></div></div>
@@ -1936,7 +1936,7 @@ function setDisplay(){
   panel("Display","",
     '<label>Opening tab</label><select id="pTab">'+
       '<option value="due"'+(t==="due"?" selected":"")+'>Service Bay</option>'+
-      '<option value="all"'+(t==="all"?" selected":"")+'>All items</option>'+
+      '<option value="all"'+(t==="all"?" selected":"")+'>Ledger</option>'+
       '<option value="hist"'+(t==="hist"?" selected":"")+'>History</option></select>'+
     '',
     function(){setField("defaultTab",val("pTab"));state.tab=val("pTab");setTab();});
@@ -2182,7 +2182,7 @@ function openAddVehicle(){
 
 function openFirstHistory(v,mode){
   var msg;
-  if(mode==="none")msg="There are no maintenance items yet. Add them from the All items tab.";
+  if(mode==="none")msg="There are no maintenance items yet. Add them from the Ledger tab.";
   else if(mode==="copy")msg="The maintenance list came across with its intervals and part numbers. "+
     "Every clock starts at the mileage you entered, so nothing reads overdue \u2014 add past services only "+
     "if you have them.";
@@ -2194,7 +2194,7 @@ function openFirstHistory(v,mode){
     '<div class="hint" style="margin-top:14px"><b>Two ways to fill in the past</b><br><br>'+
     '<b>If you have receipts</b> \u2014 log each visit with its real date and mileage. '+
     'Tick what was done and the clocks set themselves. Oldest first works best.<br><br>'+
-    '<b>If you only half remember</b> \u2014 skip the receipts and open each item in All items, '+
+    '<b>If you only half remember</b> \u2014 skip the receipts and open each item in the Ledger, '+
     'then set Last done to your best guess of mileage and date. Rough beats blank.<br><br>'+
     '<b>If you have nothing</b> \u2014 do nothing. Everything already counts from the mileage you '+
     'entered, so the first service you log takes over from there.</div>'+

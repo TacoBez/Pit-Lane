@@ -14,8 +14,8 @@
 <title>Pit Lane</title>
 <style>
 :root{
-  --bg:#0d1117; --bg2:#151b23; --card:#1a2028; --card2:#20272f;
-  --line:#2b333d; --txt:#e8edf3; --dim:#9aa6b4; --dim2:#6b7684;
+  --bg:#000000; --bg2:#0a0a0a; --card:#131313; --card2:#1c1c1c;
+  --line:#282828; --txt:#f2f2f2; --dim:#a2a2a2; --dim2:#6e6e6e;
   --acc:#e5484d; --acc-rgb:229,72,77; --on-acc:#fff; --red:#ef4a4a; --amber:#e8a92b; --green:#36b86f; --blue:#4a9eef;
   --r:10px; --fabh:100px;
 }
@@ -623,21 +623,19 @@ var INBOX=(function(){
 })();
 if(location.search)try{history.replaceState(null,"",location.pathname);}catch(e){}
 var SET_DEF={shop:"",defaultTab:"due",warnMi:0,warnMonths:1,
-  theme:"midnight",accent:"#e5484d",accentV:2,currentVehicle:""};
+  theme:"black",accent:"#e5484d",accentV:2,currentVehicle:""};
 var THEMES={
-  midnight:{n:"Midnight",bg:"#0d1117",bg2:"#151b23",card:"#1a2028",card2:"#20272f",line:"#2b333d",
-    txt:"#e8edf3",dim:"#9aa6b4",dim2:"#6b7684"},
-  graphite:{n:"Graphite",bg:"#121212",bg2:"#1a1a1a",card:"#1f1f1f",card2:"#282828",line:"#353535",
-    txt:"#ededed",dim:"#a8a8a8",dim2:"#787878"},
+  red:{n:"Red",bg:"#130a0b",bg2:"#1b0f10",card:"#221416",card2:"#2b1a1c",line:"#3a2427",
+    txt:"#f3e9ea",dim:"#b39c9f",dim2:"#836b6e"},
   black:{n:"Black",bg:"#000000",bg2:"#0a0a0a",card:"#131313",card2:"#1c1c1c",line:"#282828",
     txt:"#f2f2f2",dim:"#a2a2a2",dim2:"#6e6e6e"},
-  forest:{n:"Forest",bg:"#0b1310",bg2:"#111b16",card:"#16211b",card2:"#1d2b23",line:"#293a31",
-    txt:"#e6efe9",dim:"#9ab0a4",dim2:"#6b8276"},
-  dune:{n:"Dune",bg:"#13100c",bg2:"#1c1813",card:"#221d17",card2:"#2b241c",line:"#3a3127",
-    txt:"#f0eae1",dim:"#b4a794",dim2:"#827666"},
-  daylight:{n:"Daylight",bg:"#f3f4f6",bg2:"#ffffff",card:"#ffffff",card2:"#e9ebef",line:"#dadde2",
+  graphite:{n:"Graphite",bg:"#121212",bg2:"#1a1a1a",card:"#1f1f1f",card2:"#282828",line:"#353535",
+    txt:"#ededed",dim:"#a8a8a8",dim2:"#787878"},
+  daylight:{n:"White",bg:"#f3f4f6",bg2:"#ffffff",card:"#ffffff",card2:"#e9ebef",line:"#dadde2",
     txt:"#15181c",dim:"#596069",dim2:"#848b94"}
 };
+/* Themes cut to Red, Black, Graphite, White (Bez, 0.16.8). Saved retired themes move to the closest. */
+var THEME_MOVED={midnight:"black",forest:"graphite",dune:"graphite"};
 var DEFAULT_ITEMS=[
   {id:"oil",component:"Engine Oil",module:"ENGINE",intervalMi:5000,intervalMonths:6,sort:1,
    notes:"Common interval for full synthetic. Check the owner's manual \u2014 some engines call for less."},
@@ -697,7 +695,8 @@ function hexRgb(h){
   return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)];
 }
 function applyAppearance(){
-  var t=THEMES[state.settings.theme]||THEMES.midnight;
+  if(THEME_MOVED[state.settings.theme])state.settings.theme=THEME_MOVED[state.settings.theme];
+  var t=THEMES[state.settings.theme]||THEMES.black;
   var r=document.documentElement.style;
   r.setProperty("--bg",t.bg); r.setProperty("--bg2",t.bg2);
   r.setProperty("--card",t.card); r.setProperty("--card2",t.card2);
@@ -1946,7 +1945,7 @@ function setDisplay(){
 
 function setAppearance(){
   function draw(){
-    var cur=state.settings.theme||"midnight",ac=state.settings.accent||"#e5484d";
+    var cur=state.settings.theme||"black",ac=state.settings.accent||"#e5484d";
     var tiles=Object.keys(THEMES).map(function(k){
       var t=THEMES[k];
       return '<button class="thm'+(k===cur?" on":"")+'" data-thm="'+k+'">'+
@@ -1961,7 +1960,7 @@ function setAppearance(){
         '" data-acc="'+h+'" style="background:'+h+'" aria-label="'+h+'"></button>';
     }).join("");
     panel("Appearance","",
-      '<label>Background</label><div class="swrap">'+tiles+'</div>'+
+      '<label>Theme</label><div class="swrap">'+tiles+'</div>'+
       '<label>Accent colour</label><div class="swrap">'+dots+'</div>',null);
     sheet.querySelectorAll("[data-thm]").forEach(function(el){
       el.onclick=function(){

@@ -899,7 +899,6 @@ button.ql-bk{position:absolute;left:0;top:0;width:34px;height:34px}
 .ih-dot{width:7px;height:7px;border-radius:50%}
 .ih-c b{display:block;font-size:18px;font-weight:750;margin-top:6px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ih-c>span:last-child{display:block;font-size:12px;color:var(--dim2);margin-top:1px}
-.odo-card{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,rgba(var(--acc-rgb),.16),transparent 62%),linear-gradient(160deg,var(--card2),var(--card))}
 .odo-art{flex:0 0 100%;display:flex;justify-content:center;margin:-2px 0 -4px}
 .odo-art:empty{display:none}
 .va{display:block;overflow:visible}
@@ -921,7 +920,6 @@ button.ql-bk{position:absolute;left:0;top:0;width:34px;height:34px}
 .oh-bar i{display:block;height:100%}
 .gc-art{display:flex;justify-content:center;margin:10px 0 4px;pointer-events:none}
 .va-card{width:72%;max-width:260px;height:auto;filter:drop-shadow(0 8px 12px rgba(0,0,0,.4))}
-.gcar .gc-odo{margin-top:0}
 .ea{display:flex;flex-direction:column;align-items:center;text-align:center;padding:30px 20px 26px;gap:6px}
 .ea-ic{width:84px;height:84px;border-radius:24px;display:flex;align-items:center;justify-content:center;color:var(--acc);margin-bottom:10px;
   background:radial-gradient(circle at 50% 35%,rgba(var(--acc-rgb),.30),rgba(var(--acc-rgb),.06) 70%);box-shadow:inset 0 0 0 1px rgba(var(--acc-rgb),.3),0 10px 30px rgba(var(--acc-rgb),.12)}
@@ -957,13 +955,11 @@ button.ql-bk{position:absolute;left:0;top:0;width:34px;height:34px}
     <div class="hdr"><button class="logobtn" id="logoBtn" aria-label="Back to your garage"><svg class="logo" viewBox="64 34 92 150" width="22" height="36" role="img" aria-label="App logo"><polygon points="102,82 118,82 125,147 95,147" fill="#e5342f"/><circle cx="110" cy="156" r="18" fill="#e5342f"/><rect x="74" y="43" width="72" height="67" rx="2" fill="#e5342f"/><rect x="74" y="50" width="72" height="4" fill="var(--bg)"/><rect x="74" y="59" width="72" height="4" fill="var(--bg)"/><circle cx="110" cy="89" r="10" fill="var(--bg)"/><circle cx="110" cy="156" r="8" fill="var(--bg)"/></svg><span class="ttl" id="vehBtn">Vehicle</span></button>
     <button class="gear" id="btnHome" title="Garage" aria-label="Back to your garage"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.2 12 3.8l8.5 6.4V20a1 1 0 0 1-1 1h-4.2v-6.2H8.7V21H4.5a1 1 0 0 1-1-1z"/></svg></button><button class="gear" id="btnSet" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.1"/><path d="M19.1 14.6a1.6 1.6 0 0 0 .32 1.77l.06.06a1.94 1.94 0 1 1-2.74 2.74l-.06-.06a1.6 1.6 0 0 0-1.77-.32 1.6 1.6 0 0 0-.97 1.47v.17a1.94 1.94 0 1 1-3.88 0v-.09a1.6 1.6 0 0 0-1.05-1.47 1.6 1.6 0 0 0-1.77.32l-.06.06a1.94 1.94 0 1 1-2.74-2.74l.06-.06a1.6 1.6 0 0 0 .32-1.77 1.6 1.6 0 0 0-1.47-.97H2.9a1.94 1.94 0 1 1 0-3.88h.09a1.6 1.6 0 0 0 1.47-1.05 1.6 1.6 0 0 0-.32-1.77l-.06-.06A1.94 1.94 0 1 1 6.82 3.3l.06.06a1.6 1.6 0 0 0 1.77.32h.08a1.6 1.6 0 0 0 .97-1.47V2.1a1.94 1.94 0 1 1 3.88 0v.09a1.6 1.6 0 0 0 .97 1.47 1.6 1.6 0 0 0 1.77-.32l.06-.06a1.94 1.94 0 1 1 2.74 2.74l-.06.06a1.6 1.6 0 0 0-.32 1.77v.08a1.6 1.6 0 0 0 1.47.97h.17a1.94 1.94 0 1 1 0 3.88h-.09a1.6 1.6 0 0 0-1.47.97z"/></svg></button></div>
     <div class="odo-card">
-      <div class="odo-art" id="odoArt"></div>
       <div>
         <div class="odo-num" id="odo">—</div>
         <div class="odo-lbl" id="odoAsOf">Odometer</div>
       </div>
       <button class="odo-edit" id="btnOdo">Update</button>
-      <div class="odo-health" id="odoHealth"></div>
     </div>
     <div class="vtiles" id="vtiles"></div>
     <div class="tabs">
@@ -1148,8 +1144,8 @@ function vehArt(k,cls){
 }
 /* No zooming anywhere (Bez): stop iOS pinch zoom; html touch-action:manipulation stops double-tap zoom. */
 ["gesturestart","gesturechange","gestureend"].forEach(function(e){document.addEventListener(e,function(ev){ev.preventDefault();},{passive:false});});
-var APP_VER="0.19.0";
-var APP_BUILD="41";
+var APP_VER="0.19.1";
+var APP_BUILD="42";
 var APP_FULL=APP_VER+" ("+APP_BUILD+")";
 var INBOX=(function(){
   var q={},m=/[?&](mi|d|v|scuid|scerr)=([^&]*)/g,r;
@@ -3752,7 +3748,6 @@ function gCard(v,i){
     '<div class="gc-top"><div class="gc-name">'+esc(v.name||"Untitled")+
       '<span class="gc-ym">'+esc(v.yearModel||"No year or model yet")+'</span></div>'+
       (cur?'<span class="gc-tag">Last viewed</span>':'<span class="gc-arrow">'+ARROW+'</span>')+'</div>'+
-    '<div class="gc-art">'+vehArt(vtypeOf(v),"va-card")+'</div>'+
     '<div class="gc-odo"><b>'+(mi?nf(mi):"—")+'</b><span>'+(v.unit==="km"?"km":"miles")+'</span></div>'+
     bar+'<div class="gc-st">'+chips.join("")+'</div>'+
     '<div class="gc-last">'+(s.last?"Last service "+fdate(s.last):"No services logged yet")+'</div></div>';
@@ -4711,7 +4706,7 @@ function openWhatsNew(){
   state.settings.seenNew=NEW_VER; saveSettings();
   var inV=!!state.vid&&!document.body.classList.contains("garaged"), canV=inV||state.vehicles.length>0;
   var rows=[
-    ["look","oil","A new look","Tap any item to see its life left on a gauge. Your vehicle, health bar and cost charts are up top",inV],
+    ["look","oil","A new look","Tap any item to see its life left on a gauge. Fuel and cost charts too",inV],
     ["svc","wrench","Log a service","Tap the red + on the Service Bay tab: pick from an icon grid, then Save or Save and next",inV],
     ["mods","exhaust","Mods","Tiles under the odometer: mods, fuel, docs and costs",inV],
     ["fuel","pump","Fuel log","Fill-ups with real fuel economy",inV],

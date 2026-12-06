@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#1c1c1c">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20220%20220%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20gradientUnits%3D%22userSpaceOnUse%22%20x1%3D%2212%22%20y1%3D%220%22%20x2%3D%22200%22%20y2%3D%22220%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231c1c1c%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%232e2e2e%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22220%22%20height%3D%22220%22%20rx%3D%2252%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Cg%20transform%3D%22translate%280%208%29%22%3E%3Cpolygon%20points%3D%22102%2C82%20118%2C82%20125%2C147%2095%2C147%22%20fill%3D%22%23e5342f%22%2F%3E%3Ccircle%20cx%3D%22110%22%20cy%3D%22156%22%20r%3D%2218%22%20fill%3D%22%23e5342f%22%2F%3E%3Crect%20x%3D%2274%22%20y%3D%2243%22%20width%3D%2272%22%20height%3D%2267%22%20rx%3D%222%22%20fill%3D%22%23e5342f%22%2F%3E%3Crect%20x%3D%2274%22%20y%3D%2250%22%20width%3D%2272%22%20height%3D%224%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Crect%20x%3D%2274%22%20y%3D%2259%22%20width%3D%2272%22%20height%3D%224%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Ccircle%20cx%3D%22110%22%20cy%3D%2289%22%20r%3D%2210%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Ccircle%20cx%3D%22110%22%20cy%3D%22156%22%20r%3D%228%22%20fill%3D%22url%28%23g%29%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -65,7 +65,7 @@ header{padding:calc(18px + env(safe-area-inset-top)) 0 10px}
 .tab-main{flex:1.65}
 @media(max-width:390px){.tab{font-size:12px;letter-spacing:-.01em}}
 .tab .pill{display:inline-block;min-width:17px;padding:0 4px;margin-left:5px;border-radius:6px;background:var(--red);color:#fff;font-size:10px;line-height:17px;font-weight:700}
-h2.sec{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim2);margin:22px 0 9px;font-weight:700;display:flex;align-items:center;gap:8px}
+h2.sec{font-size:18px;letter-spacing:-.01em;color:var(--txt);margin:26px 0 10px;font-weight:750;display:flex;align-items:center;gap:8px}
 h2.sec .dot{width:7px;height:7px;border-radius:50%;flex:0 0 auto}
 .grid{display:grid;gap:8px;grid-template-columns:1fr}
 @media(min-width:700px){.grid{grid-template-columns:1fr 1fr}}
@@ -101,12 +101,12 @@ h2.sec .dot{width:7px;height:7px;border-radius:50%;flex:0 0 auto}
 .xpd .kv{font-size:13px;padding:8px 0}
 .xpd .note{margin-top:11px}
 .wide2{width:100%;flex:none;margin-top:13px}
-.fhd{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim2);
+.fhd{font-size:16px;letter-spacing:-.01em;color:var(--txt);
   font-weight:700;margin:22px 0 2px;padding-top:14px;border-top:1px solid var(--line)}
 .fhd:first-of-type{border-top:none;padding-top:0;margin-top:18px}
 .totrow{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;
   padding:12px 13px;background:var(--acc-soft);border:1px solid var(--acc-line);border-radius:7px}
-.totrow span{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim2);font-weight:700}
+.totrow span{font-size:13px;color:var(--dim);font-weight:600}
 .totrow b{font-size:17px;font-variant-numeric:tabular-nums;color:var(--acc)}
 .item-meta{font-size:12.5px;color:var(--dim);margin-top:6px;font-variant-numeric:tabular-nums}
 .item-sub{font-size:11.5px;color:var(--dim2);margin-top:4px}
@@ -124,7 +124,7 @@ h2.sec .dot{width:7px;height:7px;border-radius:50%;flex:0 0 auto}
 .st-n{font-size:16px;font-weight:650;font-variant-numeric:tabular-nums}
 .st-l{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim2);margin-top:3px;font-weight:600}
 .sum-div{border-top:1px solid var(--line);margin:15px 0 12px}
-.sum-h{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim2);font-weight:700;margin-bottom:10px}
+.sum-h{font-size:15px;letter-spacing:-.01em;color:var(--txt);font-weight:700;margin-bottom:10px}
 .fr{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:13px}
 .fr-n{flex:0 0 auto;width:42%;max-width:190px;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .fr-b{flex:1;height:7px;background:var(--card2);border-radius:4px;overflow:hidden;min-width:20px}
@@ -207,7 +207,8 @@ body.nofab .fab{opacity:0;transform:translateY(140%) scale(.8);pointer-events:no
 .sheet.entry .sheet-btns{margin-top:auto}
 .sheet h3{margin:0 0 4px;font-size:19px}
 .sheet .sub{color:var(--dim2);font-size:13px;margin-bottom:16px}
-label{display:block;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim2);font-weight:700;margin:14px 0 6px}
+label{display:block;font-size:13px;letter-spacing:0;color:var(--dim);font-weight:600;margin:14px 0 6px}
+html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 input,select,textarea{width:100%;background:var(--card);border:1px solid var(--line);color:var(--txt);
   border-radius:7px;padding:12px;font-size:16px;font-family:inherit;line-height:1.45;
   min-height:49px;box-sizing:border-box}
@@ -337,7 +338,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc)}
   font-size:21px;line-height:1;cursor:pointer;position:relative;font-weight:300}
 .grow .arw:before{content:"";position:absolute;left:0;top:11px;bottom:11px;width:1px;background:var(--line)}
 .grow .arw:active{background:var(--acc-soft)}
-.mgrp{font-size:11px;letter-spacing:.11em;text-transform:uppercase;color:var(--dim2);
+.mgrp{font-size:16px;letter-spacing:-.01em;color:var(--txt);
   font-weight:700;margin:4px 0 8px}
 .swrap{display:flex;flex-wrap:wrap;gap:11px;margin-top:2px}
 .thm{width:78px;cursor:pointer;border:none;background:none;padding:0;font-family:inherit}
@@ -607,8 +608,10 @@ body.rp-on{overflow:hidden}
 <div class="sheet-bg" id="sbg"><div class="sheet" id="sheet"></div></div>
 
 <script>
-var APP_VER="0.16.5";
-var APP_BUILD="33";
+/* No zooming anywhere (Bez): stop iOS pinch zoom; html touch-action:manipulation stops double-tap zoom. */
+["gesturestart","gesturechange","gestureend"].forEach(function(e){document.addEventListener(e,function(ev){ev.preventDefault();},{passive:false});});
+var APP_VER="0.16.6";
+var APP_BUILD="34";
 var APP_FULL=APP_VER+" ("+APP_BUILD+")";
 var INBOX=(function(){
   var q={},m=/[?&](mi|d|v|scuid|scerr)=([^&]*)/g,r;
@@ -974,7 +977,7 @@ function itemCardSmall(it){
 function renderItems(onlyDue){
   var list=state.items.slice();
   if(!list.length)return '<div class="empty">Nothing tracked yet.</div>'+
-    '<button class="addcard" id="addItemCard">+ Add an item to track</button>'+
+    '<button class="addcard" id="addItemCard">+ Track new item</button>'+
     (hasExample()?"":'<button class="addcard" id="exCard">Or load an example vehicle to look around</button>');
   if(onlyDue){
     list=list.filter(function(it){return calc(it).status!=="ok";});
@@ -997,9 +1000,9 @@ function renderItems(onlyDue){
     var g=mods[m].slice().sort(function(a,b){return (a.sort||0)-(b.sort||0)||String(a.component).localeCompare(String(b.component));});
     var worst=g.reduce(function(w,it){var s=calc(it).status;return ORDER[s]<ORDER[w]?s:w;},"ok");
     var col=worst==="overdue"?"var(--red)":worst==="soon"?"var(--amber)":"var(--green)";
-    return '<h2 class="sec"><span class="dot" style="background:'+col+'"></span>'+esc(m)+"</h2>"+
+    return '<h2 class="sec"><span class="dot" style="background:'+col+'"></span>'+esc(modName(m))+"</h2>"+
       '<div class="grid">'+g.map(itemCardSmall).join("")+"</div>";
-  }).join("")+'<button class="addcard" id="addItemCard">+ Add an item to track</button>';
+  }).join("")+'<button class="addcard" id="addItemCard">+ Track new item</button>';
 }
 
 function itemById(id){return state.items.filter(function(x){return x.id===id;})[0];}
@@ -1065,7 +1068,7 @@ function spendSummary(list){
       '<div><div class="st-n">'+(perMi>0?(perMi*100).toFixed(1)+"\u00a2":"\u2014")+'</div><div class="st-l">Per mile</div></div>'+
     '</div></div>';
   if(rows.length){
-    s+='<div class="sum-div"></div><div class="sum-h">Work done \u00b7 times serviced</div>';
+    s+='<div class="sum-div"></div><div class="sum-h">Work done</div>';
     s+=rows.map(function(r){
       return '<div class="fr"><div class="fr-n">'+esc(r.n)+'</div>'+
         '<div class="fr-b"><i style="width:'+Math.round(r.c/max*100)+'%"></i></div>'+
@@ -1788,7 +1791,7 @@ function setCar(){
       'it cannot unlock anything, start anything, or see where you are. '+
       'Needs an active connected-services subscription on a 2015 or newer vehicle.</div>'+
       '<label style="margin-top:16px">Enter link code</label>'+
-      '<input id="lkc" placeholder="Paste the code from the link page">'+
+      '<input id="lkc" placeholder="Paste code">'+
       '<div class="hint">Only needed if the link page opened in Safari instead of here \u2014 '+
       'the two keep separate storage, so the code has to come across by hand.</div>'+
       '<div class="sheet-btns"><button class="btn btn-s" id="x2">Cancel</button>'+
@@ -1864,10 +1867,10 @@ function pullOdometer(manual,cb,vid){
 function setVehicle(){
   var v=state.veh||{};
   panel("Vehicle","",
-    '<label>Name</label><input id="vNm" placeholder="What you call it" value="'+esc(v.name||"")+'">'+
-    '<label>Year, make and model</label><input id="vYm" placeholder="Year, make, model, trim" value="'+esc(v.yearModel||"")+'">'+
-    '<label>VIN</label><input id="vVn" placeholder="optional" value="'+esc(v.vin||"")+'">'+
-    '<label>License plate</label><input id="vPl" placeholder="optional" value="'+esc(v.plate||"")+'">'+
+    '<label>Name</label><input id="vNm" placeholder="Vehicle name" value="'+esc(v.name||"")+'">'+
+    '<label>Year, make and model</label><input id="vYm" placeholder="2024 Toyota Tacoma" value="'+esc(v.yearModel||"")+'">'+
+    '<label>VIN</label><input id="vVn" value="'+esc(v.vin||"")+'">'+
+    '<label>License plate</label><input id="vPl" value="'+esc(v.plate||"")+'">'+
     '<div class="grid2" style="margin-top:4px"><div><label>Tracking starts at</label>'+
       '<input id="vSt" type="number" inputmode="numeric" placeholder="0" value="'+(Number(v.startMi)||"")+'"></div>'+
     '<div><label>On date</label><input id="vSd" type="date" value="'+esc(v.startDate||"")+'"></div></div>'+
@@ -1922,7 +1925,7 @@ function setReminders(){
 
 function setService(){
   panel("Service defaults","",
-    '<label>Default shop</label><input id="dSh" placeholder="Where you take it" value="'+esc(state.settings.shop||"")+'">'+
+    '<label>Default shop</label><input id="dSh" placeholder="Shop or dealership" value="'+esc(state.settings.shop||"")+'">'+
     '',
     function(){setField("shop",val("dSh"));});
 }
@@ -2127,16 +2130,16 @@ function loadExample(){
 function openAddVehicle(){
   var cur=state.veh&&state.veh.name?state.veh.name:"the current vehicle";
   open(sheetHead("Add a vehicle","")+
-    '<label>Name</label><input id="nvNm" placeholder="What you call it">'+
-    '<label>Year, make and model</label><input id="nvYm" placeholder="Year, make, model, trim">'+
-    '<div class="grid2"><div><label>Current mileage</label><input id="nvMi" type="number" inputmode="numeric" placeholder="e.g. 48000"></div>'+
-    '<div><label>As of date</label><input id="nvAs" type="date" value="'+today()+'"></div></div>'+
-    '<label>Start tracking from</label><input id="nvSt" type="number" inputmode="numeric" placeholder="defaults to the current mileage">'+
+    '<label>Name</label><input id="nvNm" placeholder="Vehicle name">'+
+    '<label>Year, make and model</label><input id="nvYm" placeholder="2024 Toyota Tacoma">'+
+    '<div class="grid2"><div><label>Current mileage</label><input id="nvMi" type="number" inputmode="numeric" placeholder="Miles"></div>'+
+    '<div><label>As of</label><input id="nvAs" type="date" value="'+today()+'"></div></div>'+
+    '<label>Start tracking from</label><input id="nvSt" type="number" inputmode="numeric" placeholder="Current mileage">'+
     '<div class="hint">Every clock starts here, so you only have to log services from today onward \u2014 '+
     'nothing reads overdue on day one. Put 0 instead if you own the full history and want to log it. '+
     'Any service you log below this mileage overrides it for that item.</div>'+
-    '<label>VIN</label><input id="nvVn" placeholder="optional">'+
-    '<label>License plate</label><input id="nvPl" placeholder="optional">'+
+    '<label>VIN</label><input id="nvVn">'+
+    '<label>License plate</label><input id="nvPl">'+
     '<label>Maintenance list</label><select id="nvSrc">'+
       '<option value="default">Standard list \u2014 recommended</option>'+
       (state.items.length?'<option value="copy">Copy from '+esc(cur)+'</option>':"")+
@@ -2203,7 +2206,7 @@ function openFirstHistory(v,mode){
 function openOdo(){
   open('<h3>Update odometer</h3>'+
     '<label>Current mileage</label><input id="fMi" type="number" inputmode="numeric" value="'+(Number(state.veh.mileage)||"")+'">'+
-    '<label>As of date</label><input id="fAs" type="date" value="'+esc(state.veh.asOf||today())+'">'+
+    '<label>As of</label><input id="fAs" type="date" value="'+esc(state.veh.asOf||today())+'">'+
     '<div class="sheet-btns"><button class="btn btn-s" id="x">Cancel</button><button class="btn btn-p" id="s">Save</button></div>');
   document.getElementById("x").onclick=close;
   document.getElementById("s").onclick=function(){
@@ -2217,7 +2220,7 @@ function openDueItem(id){
   var it=state.items.filter(function(x){return x.id===id;})[0]; if(!it)return;
   var c=calc(it), dd=dueDateOf(it);
   var word=c.status==="overdue"?"Overdue":(c.status==="soon"?"Coming up":"In interval");
-  var h=sheetHead(it.component,(it.module||"")+"  \u00b7  "+word);
+  var h=sheetHead(it.component,(it.module?modName(it.module)+"  \u00b7  ":"")+word);
   h+='<div class="kv"><span>Status</span><span>'+esc(c.why)+'</span></div>';
   if(c.next!=null)h+='<div class="kv"><span>Due at</span><span>'+nf(c.next)+' mi</span></div>';
   if(dd)h+='<div class="kv"><span>Due by</span><span>'+esc(fdate(dd))+'</span></div>';
@@ -2272,8 +2275,8 @@ function openServiceIt(id){
        (it.price!=null&&it.price!==""?' value="'+Number(it.price).toFixed(2)+'"':"")+'></div>'+
      '<div><label>Labor cost</label><input id="sLc" type="number" inputmode="decimal" placeholder="0.00"></div></div>'+
      '<div class="totrow"><span>Total</span><b id="sTot">'+money(Number(it.price)||0)+'</b></div>'+
-     '<label>Shop</label><input id="sSh" placeholder="Where you took it" value="'+esc(state.settings.shop||"")+'">'+
-     '<label>Notes</label><textarea id="sNo" placeholder="What was done, what they recommended, what to watch"></textarea>'+
+     '<label>Shop</label><input id="sSh" placeholder="Shop or dealership" value="'+esc(state.settings.shop||"")+'">'+
+     '<label>Notes</label><textarea id="sNo"></textarea>'+
      '<div class="sheet-btns"><button class="btn btn-s" id="x">Cancel</button>'+
      '<button class="btn btn-p" id="s">Save service</button></div>';
   open(h);
@@ -2335,29 +2338,26 @@ function openServiceIt(id){
 function openItem(id){
   var it=state.items.filter(function(x){return x.id===id;})[0]; if(!it)return;
   var c=calc(it);
-  var h=sheetHead(it.component,it.module||"");
+  var h=sheetHead(it.component,it.module?modName(it.module):"");
   h+='<div class="kv"><span>Status</span><span>'+esc(c.why)+'</span></div>';
   h+='<div class="kv"><span>Interval</span><span>'+esc(ivText(it))+'</span></div>';
   h+='<div class="kv"><span>'+(c.fromStart?"Tracked from":"Last service")+'</span><span>'+esc(lastLabel(it))+'</span></div>';
   var dd=dueDateOf(it);
-  if(c.next!=null)h+='<div class="kv"><span>Next due · miles</span><span>'+nf(c.next)+' mi</span></div>';
-  if(dd)h+='<div class="kv"><span>Next due · time</span><span>'+esc(fdate(dd))+'</span></div>';
-  if(c.next!=null&&dd)h+='<div class="kv"><span>Comes first</span><span>'+(c.driver==="time"?"the date":"the miles")+'</span></div>';
+  var nd=[]; if(c.next!=null)nd.push(nf(c.next)+" mi"); if(dd)nd.push(fdate(dd));
+  if(nd.length)h+='<div class="kv"><span>Next due</span><span>'+esc(nd.join(" or "))+'</span></div>';
   var groups=MODORDER.concat(modsPresent()); if(it.module)groups.push(it.module);
   groups=groups.filter(function(g,i){return groups.indexOf(g)===i;});
-  h+='<div class="fhd">Details</div>'+
-     '<label>Name</label><input id="eNm" value="'+esc(it.component||"")+'">'+
+  h+='<label>Name</label><input id="eNm" value="'+esc(it.component||"")+'">'+
      '<label>Group</label><select id="eMd">'+groups.map(function(g){
        return '<option value="'+esc(g)+'"'+(g===it.module?" selected":"")+'>'+esc(modName(g))+'</option>';}).join("")+'</select>'+
-     '<div class="grid2"><div><label>Part</label><input id="ePt" placeholder="optional" value="'+esc(it.part||"")+'"></div>'+
-     '<div><label>Part number</label><input id="ePn" placeholder="optional" value="'+esc(it.partNumber||"")+'"></div></div>'+
-     '<label>Price</label><input id="ePr" type="number" inputmode="decimal" placeholder="optional" value="'+
+     '<div class="grid2"><div><label>Part</label><input id="ePt" placeholder="Part name" value="'+esc(it.part||"")+'"></div>'+
+     '<div><label>Part number</label><input id="ePn" value="'+esc(it.partNumber||"")+'"></div></div>'+
+     '<label>Price</label><input id="ePr" type="number" inputmode="decimal" value="'+
        (it.price!=null&&it.price!==""?Number(it.price).toFixed(2):"")+'">'+
-     '<label>Notes</label><textarea id="eNo" placeholder="optional">'+esc(it.notes||"")+'</textarea>'+
-     '<div class="fhd">Last done and interval</div>';
-  h+='<label>Last done — mileage</label><input id="eLm" type="number" inputmode="numeric" value="'+(Number(it.lastMi)||"")+'">'+
-     '<label>Last done — date</label><input id="eDt" type="date" value="'+esc(it.lastDate||"")+'">'+
-     '<label>Interval — whichever comes first</label>'+ivControl("e",it)+
+     '<label>Notes</label><textarea id="eNo">'+esc(it.notes||"")+'</textarea>';
+  h+='<div class="grid2"><div><label>Last done</label><input id="eLm" type="number" inputmode="numeric" placeholder="Miles" value="'+(Number(it.lastMi)||"")+'"></div>'+
+     '<div><label>Date</label><input id="eDt" type="date" value="'+esc(it.lastDate||"")+'"></div></div>'+
+     '<label>Interval</label>'+ivControl("e",it)+
      delRow("Delete this item")+
      '<div class="sheet-btns"><button class="btn btn-s" id="x">Close</button><button class="btn btn-p" id="s">Save</button></div>';
   open(h);
@@ -2536,10 +2536,10 @@ function openHistEdit(id){
       '<div class="hint">Optional here. Anything at or under 3mm opens an issue.</div>'+
     '</div>'+
     '<div class="fhd">Work</div>'+
-    '<label>Shop</label><input id="hSh" placeholder="Where you took it" value="'+esc(r.shop||"")+'">'+
-    '<label>Parts used</label><input id="hPt" placeholder="Part name or number" value="'+esc(r.parts||"")+'">'+
+    '<label>Shop</label><input id="hSh" placeholder="Shop or dealership" value="'+esc(r.shop||"")+'">'+
+    '<label>Parts used</label><input id="hPt" value="'+esc(r.parts||"")+'">'+
     costFields("h",r.partsCost,r.laborCost)+
-    '<label>Notes</label><textarea id="hNo" placeholder="What was done, what they recommended, what to watch">'+esc(r.notes||"")+'</textarea>'+
+    '<label>Notes</label><textarea id="hNo">'+esc(r.notes||"")+'</textarea>'+
     '<div class="sheet-btns"><button class="btn btn-s" id="x">Cancel</button><button class="btn btn-p" id="s">Save</button></div>');
   document.getElementById("x").onclick=function(){openHist(r.id);};
   bindCost("h");
@@ -2629,14 +2629,14 @@ function openIssue(id,tabbed){
     if(r.resolution)h+='<div class="note"><b>How it was resolved</b><br>'+esc(r.resolution)+'</div>';
   }
 
-  h+='<label>What is it</label><input id="iTi" placeholder="Rear window seals on order" value="'+esc(r.title||"")+'">';
+  h+='<label>Issue</label><input id="iTi" value="'+esc(r.title||"")+'">';
   if(!done)h+='<label>Status</label><select id="iSt">'+
        '<option value="open"'+(st==="open"?" selected":"")+'>Open</option>'+
        '<option value="waiting"'+(st==="waiting"?" selected":"")+'>Waiting on a part</option>'+
        '<option value="watching"'+(st==="watching"?" selected":"")+'>Watching</option></select>';
-  h+='<div class="grid2"><div><label>Opened \u2014 date</label><input id="iDt" type="date" value="'+esc(r.opened||today())+'"></div>'+
-     '<div><label>Opened \u2014 mileage</label><input id="iMi" type="number" inputmode="numeric" value="'+(Number(r.openedMi)||"")+'"></div></div>'+
-     '<label>Notes</label><textarea id="iNo" placeholder="What the shop said, part numbers, what to watch for">'+esc(r.notes||"")+'</textarea>';
+  h+='<div class="grid2"><div><label>Opened</label><input id="iDt" type="date" value="'+esc(r.opened||today())+'"></div>'+
+     '<div><label>Mileage</label><input id="iMi" type="number" inputmode="numeric" value="'+(Number(r.openedMi)||"")+'"></div></div>'+
+     '<label>Notes</label><textarea id="iNo">'+esc(r.notes||"")+'</textarea>';
 
   if(!isNew)h+='<button class="btn '+(done?"btn-s":"btn-p")+' wide" id="resBtn">'+
     (done?"Reopen this issue":"Resolve this issue")+'</button>'+delRow("Delete this issue");
@@ -2690,7 +2690,7 @@ function openResolve(r){
   h+='<div class="hint" style="margin:0 0 4px">Opened '+esc(fdate(r.opened))+
      (Number(r.openedMi)?"  \u00b7  "+nf(r.openedMi)+" mi":"")+'</div>'+
      '<label>How was it resolved</label>'+
-     '<textarea id="rNo" placeholder="What actually fixed it, who did it, part numbers, what the shop said">'+esc(r.resolution||"")+'</textarea>'+
+     '<textarea id="rNo" placeholder="What fixed it">'+esc(r.resolution||"")+'</textarea>'+
      '<div class="grid2"><div><label>Date resolved</label><input id="rDt" type="date" value="'+esc(r.resolved||today())+'"></div>'+
      '<div><label>Mileage</label><input id="rMi" type="number" inputmode="numeric" value="'+
        (Number(r.resolvedMi)||Number(state.veh.mileage)||"")+'"></div></div>'+
@@ -2750,7 +2750,7 @@ function openLog(d,tabbed){
     '<div class="grid2"><div><label>Date</label><input id="lDt" type="date" value="'+esc(d.dt||today())+'"></div>'+
     '<div><label>Odometer</label><input id="lMi" type="number" inputmode="numeric" value="'+esc(d.mi!=null&&d.mi!==""?d.mi:(Number(state.veh.mileage)||""))+'"></div></div>'+
     '<label>What was done</label><div class="picks">'+(picks||'<div class="pick-d" style="padding:10px">Nothing tracked yet.</div>')+'</div>'+
-    '<button class="linkbtn" id="addNew">+ Something not on the list? Track it</button>'+
+    '<button class="linkbtn" id="addNew">+ Track new item</button>'+
     '<div id="mBox" style="display:none">'+
       '<label>Brake pad thickness (mm)</label>'+
       '<div id="mFrontRow" style="display:none"><div class="grid2">'+
@@ -2765,10 +2765,10 @@ function openLog(d,tabbed){
       'Shops commonly grade it 6mm and up green, 4\u20135mm yellow, 3mm or less red. '+
       'Anything at or under 3mm opens an issue automatically.</div>'+
     '</div>'+
-    '<label>Shop</label><input id="lSh" placeholder="Where you took it" value="'+esc(d.sh||"")+'">'+
-    '<label>Parts used</label><input id="lPt" placeholder="optional" value="'+esc(d.pt||"")+'">'+
+    '<label>Shop</label><input id="lSh" placeholder="Shop or dealership" value="'+esc(d.sh||"")+'">'+
+    '<label>Parts used</label><input id="lPt" value="'+esc(d.pt||"")+'">'+
     costFields("l",d.pc,d.lc)+
-    '<label>Notes</label><textarea id="lNo" placeholder="Measurements, what they recommended, what to watch">'+esc(d.no||"")+'</textarea>'+
+    '<label>Notes</label><textarea id="lNo">'+esc(d.no||"")+'</textarea>'+
     '<div class="sheet-btns"><button class="btn btn-s" id="x">Cancel</button><button class="btn btn-p" id="s">Save</button></div>');
   document.getElementById("x").onclick=close;
   if(tabbed)bindEntry("service");
@@ -2834,14 +2834,14 @@ function openLog(d,tabbed){
 
 function openAdd(back){
   open('<h3>Track a new item</h3>'+
-    '<label>Name</label><input id="aNm" placeholder="Wheel Alignment">'+
+    '<label>Name</label><input id="aNm" placeholder="Item name">'+
     '<label>Group</label><select id="aMd"><option>ENGINE</option><option>BRAKES</option><option>DRIVETRAIN</option>'+
     '<option selected>SUSPENSION</option><option>MISCELLANEOUS</option></select>'+
-    '<label>Interval — whichever comes first</label>'+ivControl("a",{})+
-    '<div class="grid2"><div><label>Last done (mi)</label><input id="aLm" type="number" inputmode="numeric"></div>'+
-    '<div><label>Last done (date)</label><input id="aLd" type="date"></div></div>'+
-    '<label>Part / part number</label><input id="aPn" placeholder="optional">'+
-    '<label>Notes</label><textarea id="aNo" placeholder="optional"></textarea>'+
+    '<label>Interval</label>'+ivControl("a",{})+
+    '<div class="grid2"><div><label>Last done</label><input id="aLm" type="number" inputmode="numeric" placeholder="Miles"></div>'+
+    '<div><label>Date</label><input id="aLd" type="date"></div></div>'+
+    '<label>Part</label><input id="aPn" placeholder="Part name or number">'+
+    '<label>Notes</label><textarea id="aNo"></textarea>'+
     '<div class="sheet-btns"><button class="btn btn-s" id="x">'+(back?"Back":"Cancel")+'</button>'+
     '<button class="btn btn-p" id="s">Add</button></div>');
   document.getElementById("x").onclick=function(){if(back)openLog(back);else close();};

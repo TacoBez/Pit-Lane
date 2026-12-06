@@ -14,8 +14,8 @@
 <title>Pit Lane</title>
 <style>
 :root{
-  --bg:#0d1117; --bg2:#151b23; --card:#1a2028; --card2:#20272f;
-  --line:#2b333d; --txt:#e8edf3; --dim:#9aa6b4; --dim2:#6b7684;
+  --bg:#000000; --bg2:#0a0a0a; --card:#131313; --card2:#1c1c1c;
+  --line:#282828; --txt:#f2f2f2; --dim:#a2a2a2; --dim2:#6e6e6e;
   --acc:#e5484d; --acc-rgb:229,72,77; --on-acc:#fff; --red:#ef4a4a; --amber:#e8a92b; --green:#36b86f; --blue:#4a9eef;
   --r:10px; --fabh:100px;
 }
@@ -38,7 +38,7 @@ body.locked .fab{display:none}
 @media(min-width:820px){.wrap{max-width:900px;padding:0 24px}}
 header{padding:calc(18px + env(safe-area-inset-top)) 0 10px}
 .ttl{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim2);font-weight:700;
-  background:none;border:none;padding:0;font-family:inherit;cursor:default;text-align:left;
+  background:none;border:none;padding:0;font-family:inherit;cursor:inherit;text-align:left;line-height:1.3;
   display:flex;align-items:center;gap:6px;min-width:0}
 .ttl span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ttl i{font-style:normal;font-size:11px;opacity:.7;flex:0 0 auto}
@@ -291,9 +291,9 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc)}
 .toast.out{opacity:0}
 .hdr{display:flex;align-items:center;gap:11px}
 .logo{flex:0 0 auto;display:block;pointer-events:none}
-.logobtn{flex:0 0 auto;padding:0;border:none;background:none;cursor:pointer;line-height:0;
+.logobtn{flex:0 1 auto;min-width:0;display:flex;align-items:center;gap:11px;padding:0;border:none;background:none;cursor:pointer;line-height:0;
   border-radius:6px;-webkit-tap-highlight-color:transparent;transition:transform .14s ease,opacity .14s ease}
-.logobtn:active{transform:scale(.9);opacity:.75}
+.logobtn:active{transform:scale(.97);opacity:.7}
 .gear{margin-left:auto;background:var(--card2);border:1px solid var(--line);color:var(--dim);
   border-radius:8px;width:38px;height:38px;cursor:pointer;flex:0 0 auto;padding:0;
   display:flex;align-items:center;justify-content:center}
@@ -494,6 +494,7 @@ body.garaged .fab{display:none}
 .g-feats{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:22px auto 0;max-width:380px}
 .g-feats span{font-size:11.5px;color:var(--dim);background:var(--card);border:1px solid var(--line);
   border-radius:14px;padding:6px 11px;font-weight:600}
+.g-exlink{font-size:12.5px;margin-top:10px;color:var(--dim2)}
 .g-foot{text-align:center;margin-top:26px}
 .g-foot button{background:none;border:none;color:var(--dim2);font:inherit;font-size:12.5px;font-weight:650;
   cursor:pointer;padding:8px 10px}
@@ -580,7 +581,7 @@ body.rp-on{overflow:hidden}
 <body>
 <div class="wrap">
   <header>
-    <div class="hdr"><button class="logobtn" id="logoBtn" aria-label="Back to your garage"><svg class="logo" viewBox="64 34 92 150" width="22" height="36" role="img" aria-label="App logo"><polygon points="102,82 118,82 125,147 95,147" fill="#e5342f"/><circle cx="110" cy="156" r="18" fill="#e5342f"/><rect x="74" y="43" width="72" height="67" rx="2" fill="#e5342f"/><rect x="74" y="50" width="72" height="4" fill="var(--bg)"/><rect x="74" y="59" width="72" height="4" fill="var(--bg)"/><circle cx="110" cy="89" r="10" fill="var(--bg)"/><circle cx="110" cy="156" r="8" fill="var(--bg)"/></svg></button><div class="ttl" id="vehBtn">Vehicle</div>
+    <div class="hdr"><button class="logobtn" id="logoBtn" aria-label="Back to your garage"><svg class="logo" viewBox="64 34 92 150" width="22" height="36" role="img" aria-label="App logo"><polygon points="102,82 118,82 125,147 95,147" fill="#e5342f"/><circle cx="110" cy="156" r="18" fill="#e5342f"/><rect x="74" y="43" width="72" height="67" rx="2" fill="#e5342f"/><rect x="74" y="50" width="72" height="4" fill="var(--bg)"/><rect x="74" y="59" width="72" height="4" fill="var(--bg)"/><circle cx="110" cy="89" r="10" fill="var(--bg)"/><circle cx="110" cy="156" r="8" fill="var(--bg)"/></svg><span class="ttl" id="vehBtn">Vehicle</span></button>
     <button class="gear" id="btnHome" title="Garage" aria-label="Back to your garage"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.2 12 3.8l8.5 6.4V20a1 1 0 0 1-1 1h-4.2v-6.2H8.7V21H4.5a1 1 0 0 1-1-1z"/></svg></button><button class="gear" id="btnSet" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.1"/><path d="M19.1 14.6a1.6 1.6 0 0 0 .32 1.77l.06.06a1.94 1.94 0 1 1-2.74 2.74l-.06-.06a1.6 1.6 0 0 0-1.77-.32 1.6 1.6 0 0 0-.97 1.47v.17a1.94 1.94 0 1 1-3.88 0v-.09a1.6 1.6 0 0 0-1.05-1.47 1.6 1.6 0 0 0-1.77.32l-.06.06a1.94 1.94 0 1 1-2.74-2.74l.06-.06a1.6 1.6 0 0 0 .32-1.77 1.6 1.6 0 0 0-1.47-.97H2.9a1.94 1.94 0 1 1 0-3.88h.09a1.6 1.6 0 0 0 1.47-1.05 1.6 1.6 0 0 0-.32-1.77l-.06-.06A1.94 1.94 0 1 1 6.82 3.3l.06.06a1.6 1.6 0 0 0 1.77.32h.08a1.6 1.6 0 0 0 .97-1.47V2.1a1.94 1.94 0 1 1 3.88 0v.09a1.6 1.6 0 0 0 .97 1.47 1.6 1.6 0 0 0 1.77-.32l.06-.06a1.94 1.94 0 1 1 2.74 2.74l-.06.06a1.6 1.6 0 0 0-.32 1.77v.08a1.6 1.6 0 0 0 1.47.97h.17a1.94 1.94 0 1 1 0 3.88h-.09a1.6 1.6 0 0 0-1.47.97z"/></svg></button></div>
     <div class="odo-card">
       <div>
@@ -612,8 +613,8 @@ body.rp-on{overflow:hidden}
 <script>
 /* No zooming anywhere (Bez): stop iOS pinch zoom; html touch-action:manipulation stops double-tap zoom. */
 ["gesturestart","gesturechange","gestureend"].forEach(function(e){document.addEventListener(e,function(ev){ev.preventDefault();},{passive:false});});
-var APP_VER="0.16.7";
-var APP_BUILD="35";
+var APP_VER="0.16.8";
+var APP_BUILD="36";
 var APP_FULL=APP_VER+" ("+APP_BUILD+")";
 var INBOX=(function(){
   var q={},m=/[?&](mi|d|v|scuid|scerr)=([^&]*)/g,r;
@@ -622,21 +623,19 @@ var INBOX=(function(){
 })();
 if(location.search)try{history.replaceState(null,"",location.pathname);}catch(e){}
 var SET_DEF={shop:"",defaultTab:"due",warnMi:0,warnMonths:1,
-  theme:"midnight",accent:"#e5484d",accentV:2,currentVehicle:""};
+  theme:"black",accent:"#e5484d",accentV:2,currentVehicle:""};
 var THEMES={
-  midnight:{n:"Midnight",bg:"#0d1117",bg2:"#151b23",card:"#1a2028",card2:"#20272f",line:"#2b333d",
-    txt:"#e8edf3",dim:"#9aa6b4",dim2:"#6b7684"},
-  graphite:{n:"Graphite",bg:"#121212",bg2:"#1a1a1a",card:"#1f1f1f",card2:"#282828",line:"#353535",
-    txt:"#ededed",dim:"#a8a8a8",dim2:"#787878"},
+  red:{n:"Red",bg:"#130a0b",bg2:"#1b0f10",card:"#221416",card2:"#2b1a1c",line:"#3a2427",
+    txt:"#f3e9ea",dim:"#b39c9f",dim2:"#836b6e"},
   black:{n:"Black",bg:"#000000",bg2:"#0a0a0a",card:"#131313",card2:"#1c1c1c",line:"#282828",
     txt:"#f2f2f2",dim:"#a2a2a2",dim2:"#6e6e6e"},
-  forest:{n:"Forest",bg:"#0b1310",bg2:"#111b16",card:"#16211b",card2:"#1d2b23",line:"#293a31",
-    txt:"#e6efe9",dim:"#9ab0a4",dim2:"#6b8276"},
-  dune:{n:"Dune",bg:"#13100c",bg2:"#1c1813",card:"#221d17",card2:"#2b241c",line:"#3a3127",
-    txt:"#f0eae1",dim:"#b4a794",dim2:"#827666"},
-  daylight:{n:"Daylight",bg:"#f3f4f6",bg2:"#ffffff",card:"#ffffff",card2:"#e9ebef",line:"#dadde2",
+  graphite:{n:"Graphite",bg:"#121212",bg2:"#1a1a1a",card:"#1f1f1f",card2:"#282828",line:"#353535",
+    txt:"#ededed",dim:"#a8a8a8",dim2:"#787878"},
+  daylight:{n:"White",bg:"#f3f4f6",bg2:"#ffffff",card:"#ffffff",card2:"#e9ebef",line:"#dadde2",
     txt:"#15181c",dim:"#596069",dim2:"#848b94"}
 };
+/* Themes cut to Red, Black, Graphite, White (Bez, 0.16.8). Saved retired themes move to the closest. */
+var THEME_MOVED={midnight:"black",forest:"graphite",dune:"graphite"};
 var DEFAULT_ITEMS=[
   {id:"oil",component:"Engine Oil",module:"ENGINE",intervalMi:5000,intervalMonths:6,sort:1,
    notes:"Common interval for full synthetic. Check the owner's manual \u2014 some engines call for less."},
@@ -696,7 +695,8 @@ function hexRgb(h){
   return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)];
 }
 function applyAppearance(){
-  var t=THEMES[state.settings.theme]||THEMES.midnight;
+  if(THEME_MOVED[state.settings.theme])state.settings.theme=THEME_MOVED[state.settings.theme];
+  var t=THEMES[state.settings.theme]||THEMES.black;
   var r=document.documentElement.style;
   r.setProperty("--bg",t.bg); r.setProperty("--bg2",t.bg2);
   r.setProperty("--card",t.card); r.setProperty("--card2",t.card2);
@@ -1945,7 +1945,7 @@ function setDisplay(){
 
 function setAppearance(){
   function draw(){
-    var cur=state.settings.theme||"midnight",ac=state.settings.accent||"#e5484d";
+    var cur=state.settings.theme||"black",ac=state.settings.accent||"#e5484d";
     var tiles=Object.keys(THEMES).map(function(k){
       var t=THEMES[k];
       return '<button class="thm'+(k===cur?" on":"")+'" data-thm="'+k+'">'+
@@ -1960,7 +1960,7 @@ function setAppearance(){
         '" data-acc="'+h+'" style="background:'+h+'" aria-label="'+h+'"></button>';
     }).join("");
     panel("Appearance","",
-      '<label>Background</label><div class="swrap">'+tiles+'</div>'+
+      '<label>Theme</label><div class="swrap">'+tiles+'</div>'+
       '<label>Accent colour</label><div class="swrap">'+dots+'</div>',null);
     sheet.querySelectorAll("[data-thm]").forEach(function(el){
       el.onclick=function(){
@@ -3297,7 +3297,8 @@ function renderGarage(still){
   }else{
     h+=
       '<div class="g-list">'+vs.map(gCard).join("")+
-      (gEditing?"":'<button class="g-add" id="gAdd" style="animation-delay:'+(60+vs.length*70)+'ms"><i>'+PLUS.replace(/18/g,"16")+'</i>Add a vehicle</button>')+'</div>';
+      (gEditing?"":'<button class="g-add" id="gAdd" style="animation-delay:'+(60+vs.length*70)+'ms"><i>'+PLUS.replace(/18/g,"16")+'</i>Add a vehicle</button>')+'</div>'+
+      (gEditing?"":'<button class="g-alt g-exlink" id="gEx">View example vehicle</button>');
   }
   h+='<div class="g-foot"><button id="gRest">Restore from a backup</button>'+
     '<input type="file" id="gFile" accept="application/json,.json" hidden>'+
@@ -3311,7 +3312,9 @@ function renderGarage(still){
   var ga=document.getElementById("gAdd"); if(ga)ga.onclick=addV;
   document.getElementById("gSet").onclick=function(){if(guard())openSettings();};
   var gx=document.getElementById("gEx");
-  if(gx)gx.onclick=function(){if(guard())loadExample();};
+  if(gx)gx.onclick=function(){if(!guard())return;
+    var ex=state.vehicles.filter(function(v){return v.example;})[0];
+    if(ex)pickVehicle(ex.id);else loadExample();};
   garage.querySelectorAll("[data-gveh]").forEach(function(el){
     el.onclick=function(){if(!gEditing)pickVehicle(el.getAttribute("data-gveh"));};
     el.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();el.onclick();}};

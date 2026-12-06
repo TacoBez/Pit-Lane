@@ -340,6 +340,12 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc)}
 .vs-m{flex:1 0 100%;padding-left:45px;padding-right:4px}
 .vs-m>span{display:block;font-size:12px;color:var(--dim);margin:0 0 5px}
 .vs-f.vs-mf{grid-template-columns:1fr 1fr;padding:0}
+.vs-f.vs-f1{grid-template-columns:1fr}
+.vs-c{flex:1 0 100%;padding:0 4px 0 45px}
+.vs-c .ql-lrow{margin:2px 0 6px}
+.vs-c .ql-lrow label{font-size:12px;color:var(--dim)}
+.vs-c .totrow{margin-top:8px}
+.vs-c .totrow b{flex:0 0 auto;font-size:15px;white-space:nowrap}
 .vs-empty{padding:16px;border:1px dashed var(--line);border-radius:12px;color:var(--dim);font-size:13.5px;text-align:center}
 .vs-adds{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 .btn[disabled]{opacity:.45;pointer-events:none}
@@ -1916,7 +1922,7 @@ function renderHist(){
         '<span class="hrow-mi">'+(Number(m.mileage)?nf(m.mileage)+" "+U():"")+'</span>'+
         '<span class="hrow-cost">'+(amt(m.cost)?esc(money(m.cost)):"")+'</span></div>'+
         '<div class="hm-sub"><span class="hm-ic">'+ic(modIcon(m.type),14,1)+'</span><span>'+esc(m.title||m.type)+'</span><i>Mod</i></div>'+
-        (mo?'<div class="xpd">'+(m.brand?'<div class="item-sub" style="margin:0 0 9px">'+esc(m.brand)+'</div>':"")+
+        (mo?'<div class="xpd">'+(Number(m.laborCost)>0?'<div class="item-sub" style="margin:0 0 9px">Parts '+esc(money(m.partsCost||0))+'  ·  Labor '+esc(money(m.laborCost))+'</div>':"")+(m.brand?'<div class="item-sub" style="margin:0 0 9px">'+esc(m.brand)+'</div>':"")+
           (m.notes?'<div class="item-sub" style="margin:0 0 9px">'+esc(m.notes)+'</div>':"")+
           '<button class="btn btn-s wide2" data-modv="'+esc(m.id)+'">View or edit</button></div>':"")+
         '</div></div>';}
@@ -4916,7 +4922,7 @@ function syncVisit(){
   if(!VISIT||!document.getElementById("vMi"))return;
   VISIT.mi=num("vMi")||""; VISIT.dt=val("vDt")||today(); VISIT.shop=val("vSh"); VISIT.notes=val("vNo");
   if(document.getElementById("vPc")){VISIT.pc=num("vPc")||"";VISIT.lc=num("vLc")||"";}
-  VISIT.mods.forEach(function(m,i){m.title=val("vmT"+i);m.cost=num("vmC"+i)||"";});
+  VISIT.mods.forEach(function(m,i){m.title=val("vmT"+i);if(document.getElementById("vm"+i+"Pc")){m.pc=num("vm"+i+"Pc")||"";m.lc=num("vm"+i+"Lc")||"";}});
   VISIT.svc.forEach(function(id,i){if(document.getElementById("vMa"+i))VISIT.meas[id]={a:num("vMa"+i),b:num("vMb"+i)};});
 }
 function openVisit(){
@@ -4932,8 +4938,8 @@ function openVisit(){
   var modRows=v.mods.map(function(m,i){
     return '<div class="vs-row vs-mod" style="--ic:#a78bfa"><span class="vs-ic">'+ic(modIcon(m.type),22)+'</span><b>'+esc(m.type)+'</b>'+
       '<button class="vs-x" data-vx="m'+i+'" aria-label="Remove">'+XICON+'</button>'+
-      '<div class="vs-f"><input id="vmT'+i+'" placeholder="What was done" value="'+esc(m.title)+'">'+
-      '<input id="vmC'+i+'" type="number" inputmode="decimal" placeholder="Cost" value="'+(amt(m.cost)?amt(m.cost).toFixed(2):"")+'"></div></div>';}).join("");
+      '<div class="vs-f vs-f1"><input id="vmT'+i+'" placeholder="What was done" value="'+esc(m.title)+'"></div>'+
+      '<div class="vs-c">'+costFields("vm"+i,m.pc,m.lc,"Mod cost")+'</div></div>';}).join("");
   open('<div class="ql-hd"><button class="fl-back ql-bk" id="qlBack" aria-label="Back">'+BACKICON+'</button><h3 style="margin-top:4px">New service</h3>'+
       '<button class="sheetx ql-x" id="sheetX" aria-label="Close">'+XICON+'</button></div>'+
     '<div class="grid2"><div><label>Odometer</label><input id="vMi" type="number" inputmode="numeric" value="'+esc(v.mi)+'"></div>'+
@@ -4947,6 +4953,7 @@ function openVisit(){
     '<label>Notes</label><textarea id="vNo" placeholder="Notes">'+esc(v.notes)+'</textarea>'+
     '<div class="sheet-btns"><button class="btn btn-p" id="s"'+(n?"":" disabled")+'>Save service'+(n>1?" ("+n+")":"")+'</button></div>');
   if(v.svc.length)bindCost("v");
+  v.mods.forEach(function(m,i){bindCost("vm"+i);});
   var w=document.getElementById("vBy");
   w.querySelectorAll("button").forEach(function(b){b.onclick=function(){
     w.querySelectorAll("button").forEach(function(x){x.classList.remove("on");}); b.classList.add("on");
@@ -4974,7 +4981,7 @@ function saveVisit(){
     if(it.measure==="front"){meas.lf=m.a;meas.rf=m.b;}else{meas.lr=m.a;meas.rr=m.b;}}
   if(v.svc.length)res=commitService({ids:v.svc.slice(),dt:dt,mi:mi,shop:shop,notes:v.notes,pc:v.pc,lc:v.lc,meas:meas});
   v.mods.forEach(function(m){
-    var r={id:uid(),type:m.type,title:m.title,date:dt,mileage:mi||"",brand:"",cost:m.cost||"",notes:v.svc.length?"":v.notes};
+    var r={id:uid(),type:m.type,title:m.title,date:dt,mileage:mi||"",brand:"",partsCost:m.pc||"",laborCost:m.lc||"",cost:((Number(m.pc)||0)+(Number(m.lc)||0))||"",notes:v.svc.length?"":v.notes};
     save("mods/"+r.id,r); state.mods=(state.mods||[]).concat([r]);});
   if(v.mods.length)bumpOdo(mi,dt);
   var parts=[];
@@ -5192,9 +5199,10 @@ function openModGrid(visit){
   document.getElementById("qlBack").onclick=function(){sheetNav("pop",function(){if(visit)visitBack();else openMods();});};
   sheet.querySelectorAll("[data-mt]").forEach(function(el){el.onclick=function(){
     var t=el.getAttribute("data-mt");
-    if(visit){VISIT.mods.push({type:t,title:"",cost:""});sheetNav("push",openVisit);return;}
+    if(visit){VISIT.mods.push({type:t,title:"",pc:"",lc:""});sheetNav("push",openVisit);return;}
     sheetNav("push",function(){openModLog(t,null);});};});
 }
+function modPL(m){var pc=m.partsCost,lc=m.laborCost;if(pc==null&&lc==null){pc=amt(m.cost);lc=0;}return [Number(pc)||0,Number(lc)||0];}
 function openModLog(type,id){
   var m=id?(state.mods||[]).filter(function(x){return x.id===id;})[0]:null;
   m=m||{type:type,title:"",date:today(),mileage:Number(state.veh.mileage)||"",brand:"",cost:"",notes:""};
@@ -5205,17 +5213,19 @@ function openModLog(type,id){
     '<div class="grid2"><div><label>Date</label><input id="mDt" type="date" value="'+esc(m.date||"")+'"></div>'+
       '<div><label>Odometer</label><input id="mMi" type="number" inputmode="numeric" value="'+esc(m.mileage||"")+'"></div></div>'+
     '<label>Brand or part</label><input id="mBr" placeholder="Brand or part" value="'+esc(m.brand)+'">'+
-    '<label>Cost</label><input id="mCo" type="number" inputmode="decimal" placeholder="0.00" value="'+(amt(m.cost)?amt(m.cost).toFixed(2):"")+'">'+
+    costFields("mo",modPL(m)[0],modPL(m)[1])+
     '<label>Notes</label><textarea id="mNo" placeholder="Notes">'+esc(m.notes)+'</textarea>'+
     (id?delRow("Delete this mod"):"")+
     '<div class="sheet-btns"><button class="btn btn-p" id="s">Save</button></div>');
+  bindCost("mo");
   document.getElementById("qlBack").onclick=function(){sheetNav("pop",function(){if(id)openMods();else openModGrid();});};
   if(id)document.getElementById("trashBtn").onclick=function(){askConfirm("Delete this mod?","It comes off the list and out of your costs.","Delete",function(){
     del("mods/"+id); state.mods=state.mods.filter(function(x){return x.id!==id;}); render(); sheetNav("pop",function(){openMods();});});};
   document.getElementById("s").onclick=function(){
     if(!guard())return;
     var r={id:id||uid(),type:m.type,title:val("mTi"),date:val("mDt")||today(),mileage:num("mMi")||"",brand:val("mBr"),
-      cost:num("mCo")||"",notes:val("mNo")};
+      partsCost:num("moPc")||"",laborCost:num("moLc")||"",notes:val("mNo")};
+    r.cost=((num("moPc")||0)+(num("moLc")||0))||"";
     save("mods/"+r.id,r);
     state.mods=(state.mods||[]).filter(function(x){return x.id!==r.id;}).concat([r]);
     bumpOdo(r.mileage,r.date);

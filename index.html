@@ -80,6 +80,7 @@ h2.sec .dot{width:7px;height:7px;border-radius:50%;flex:0 0 auto}
 .b-soon{background:rgba(232,169,43,.16);color:#f2c161}
 .b-ok{background:rgba(54,184,111,.14);color:#5fd394}
 .b-info{background:rgba(74,158,239,.15);color:#8cc3f5}
+.b-mute{background:var(--card2);color:var(--dim)}
 .chk{flex:0 0 auto;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);
   background:none;color:var(--dim2);display:flex;align-items:center;justify-content:center;
   cursor:pointer;padding:0;margin-left:4px;align-self:center}
@@ -399,7 +400,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc)}
 .sp-s{width:16px;height:16px;border-width:2px}
 .sp{display:inline-block;width:22px;height:22px;border:2.5px solid var(--line);border-top-color:var(--acc);border-radius:50%;animation:s .8s linear infinite}
 @keyframes s{to{transform:rotate(360deg)}}
-.banner{background:rgba(74,158,239,.1);border:1px solid rgba(74,158,239,.25);color:#9ecbf5;
+.banner{background:rgba(var(--acc-rgb),.1);border:1px solid rgba(var(--acc-rgb),.28);color:var(--txt);
   border-radius:7px;padding:11px 13px;font-size:12.5px;margin:12px 0}
 /* Garage: the landing screen. Pick a vehicle, or add the first one. */
 .garage{position:fixed;inset:0;z-index:45;background:var(--bg);overflow-y:auto;
@@ -610,8 +611,8 @@ body.rp-on{overflow:hidden}
 <script>
 /* No zooming anywhere (Bez): stop iOS pinch zoom; html touch-action:manipulation stops double-tap zoom. */
 ["gesturestart","gesturechange","gestureend"].forEach(function(e){document.addEventListener(e,function(ev){ev.preventDefault();},{passive:false});});
-var APP_VER="0.16.6";
-var APP_BUILD="34";
+var APP_VER="0.16.7";
+var APP_BUILD="35";
 var APP_FULL=APP_VER+" ("+APP_BUILD+")";
 var INBOX=(function(){
   var q={},m=/[?&](mi|d|v|scuid|scerr)=([^&]*)/g,r;
@@ -3255,9 +3256,9 @@ function gCard(v,i){
   var s=vehStats(v), mi=Number(v.mileage)||0, tot=s.over+s.soon+s.ok, chips=[];
   if(s.over)chips.push('<span class="b-overdue">'+s.over+' overdue</span>');
   if(s.soon)chips.push('<span class="b-soon">'+s.soon+' coming up</span>');
-  if(s.iss)chips.push('<span class="b-info">'+s.iss+' open issue'+(s.iss>1?"s":"")+'</span>');
+  if(s.iss)chips.push('<span class="b-overdue">'+s.iss+' open issue'+(s.iss>1?"s":"")+'</span>');
   if(!chips.length)chips.push(s.n?'<span class="b-ok">All caught up</span>':
-    '<span class="b-info">No items tracked yet</span>');
+    '<span class="b-mute">No items tracked yet</span>');
   var bar=tot?'<div class="gc-bar">'+
     (s.over?'<i style="flex:'+s.over+';background:var(--red)"></i>':"")+
     (s.soon?'<i style="flex:'+s.soon+';background:var(--amber)"></i>':"")+

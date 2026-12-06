@@ -444,8 +444,8 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc)}
 <div class="sheet-bg" id="sbg"><div class="sheet" id="sheet"></div></div>
 
 <script>
-var APP_VER="0.14.5";
-var APP_BUILD="22";
+var APP_VER="0.14.6";
+var APP_BUILD="23";
 var APP_FULL=APP_VER+" ("+APP_BUILD+")";
 var INBOX=(function(){
   var q={},m=/[?&](mi|d|v|scuid|scerr)=([^&]*)/g,r;
@@ -1661,7 +1661,7 @@ function loadExample(){
       if(k===vk){c.id=id;c.example=true;LS.map["veh__"+id]=c;}
       else LS.map[id+k.slice(oldId.length)]=c;
     }
-    LS.flush(); close();
+    migrateCosts(); LS.flush(); close();
     state.vid=""; state.exp={};
     state.settings.currentVehicle=id; saveSettings();
     refresh();

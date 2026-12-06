@@ -419,16 +419,14 @@ body.garaged .fab{display:none}
 .g-acts .gear{margin-left:0;display:flex;align-items:center;justify-content:center}
 .g-plus{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
 .g-plus:active{color:var(--on-acc);filter:brightness(1.1)}
-.g-edit{background:var(--card2);border:1px solid var(--line);color:var(--dim);
-  border-radius:8px;padding:9px 14px;font:inherit;font-size:13px;font-weight:650;cursor:pointer}
+.g-edit{background:transparent;border:1px solid rgba(var(--acc-rgb),.55);color:var(--acc);
+  border-radius:999px;height:38px;padding:0 16px;font:inherit;font-size:13px;font-weight:650;cursor:pointer}
+.g-edit:active{background:rgba(var(--acc-rgb),.12)}
 .g-edit.on{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
-.g-hi{margin:34px 0 4px;font-size:13px;color:var(--dim2);font-weight:600;letter-spacing:.02em}
-.g-head{display:flex;align-items:center;gap:12px}
-.g-ttl{flex:1;min-width:0}
-.g-head .g-edit{flex:none;margin-bottom:14px}
 .g-h1{margin:0;font-size:clamp(30px,8.5vw,40px);line-height:1.05;letter-spacing:-.03em;font-weight:800}
 .g-h1 em{font-style:normal;color:var(--acc)}
 .g-sub{margin:8px 0 22px;color:var(--dim);font-size:14px}
+.g-top+.g-list{margin-top:26px}
 .g-list{display:grid;gap:12px;grid-template-columns:1fr}
 @media(min-width:700px){.g-list{grid-template-columns:1fr 1fr}}
 .gcar{position:relative;display:block;width:100%;text-align:left;font:inherit;color:var(--txt);cursor:pointer;
@@ -609,8 +607,8 @@ body.rp-on{overflow:hidden}
 <div class="sheet-bg" id="sbg"><div class="sheet" id="sheet"></div></div>
 
 <script>
-var APP_VER="0.16.4";
-var APP_BUILD="32";
+var APP_VER="0.16.5";
+var APP_BUILD="33";
 var APP_FULL=APP_VER+" ("+APP_BUILD+")";
 var INBOX=(function(){
   var q={},m=/[?&](mi|d|v|scuid|scerr)=([^&]*)/g,r;
@@ -3249,10 +3247,6 @@ function vehStats(v){
   finally{state.veh=keep;}
   return s;
 }
-function greeting(){
-  var h=new Date().getHours();
-  return h<5?"Late night in the garage":h<12?"Good morning":h<18?"Good afternoon":"Good evening";
-}
 var GLOGO='<svg viewBox="64 34 92 150" width="WW" height="HH" aria-hidden="true"><polygon points="102,82 118,82 125,147 95,147" fill="#e5342f"/><circle cx="110" cy="156" r="18" fill="#e5342f"/><rect x="74" y="43" width="72" height="67" rx="2" fill="#e5342f"/><rect x="74" y="50" width="72" height="4" fill="BG"/><rect x="74" y="59" width="72" height="4" fill="BG"/><circle cx="110" cy="89" r="10" fill="BG"/><circle cx="110" cy="156" r="8" fill="BG"/></svg>';
 function gLogo(w,h,bg){return GLOGO.replace("WW",w).replace("HH",h).replace(/BG/g,bg);}
 var ARROW='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>';
@@ -3286,6 +3280,7 @@ function renderGarage(still){
   var vs=state.vehicles, h='<div class="g-in'+(gEditing&&vs.length?" g-editing":"")+(still?" g-still":"")+'">'+
     '<div class="g-top">'+gLogo(18,30,"var(--bg)")+'<span class="g-brand">Pit Lane</span>'+
     '<span class="g-acts">'+
+    (vs.length?'<button class="g-edit'+(gEditing?" on":"")+'" id="gEdit">'+(gEditing?"Done":"Edit")+'</button>':"")+
     '<button class="gear g-plus" id="gNew" title="Add a vehicle" aria-label="Add a vehicle">'+PLUS+'</button>'+
     '<button class="gear" id="gSet" title="Settings" aria-label="Settings">'+GEAR+'</button></span>'+
     '</div>';
@@ -3298,10 +3293,7 @@ function renderGarage(still){
       '<button class="g-alt" id="gEx">Or look around with an example vehicle</button>'+
       '<div class="g-feats"><span>Service reminders</span><span>Full history</span><span>Spend tracking</span></div></div>';
   }else{
-    h+='<div class="g-head"><div class="g-ttl"><div class="g-hi">'+greeting()+'</div>'+
-      '<h1 class="g-h1">'+(gEditing?"Edit garage":"Pick a ride")+'</h1>'+
-      '<p class="g-sub">'+vs.length+" vehicle"+(vs.length>1?"s":"")+" in your garage</p></div>"+
-      '<button class="g-edit'+(gEditing?" on":"")+'" id="gEdit">'+(gEditing?"Done":"Edit")+'</button></div>'+
+    h+=
       '<div class="g-list">'+vs.map(gCard).join("")+
       (gEditing?"":'<button class="g-add" id="gAdd" style="animation-delay:'+(60+vs.length*70)+'ms"><i>'+PLUS.replace(/18/g,"16")+'</i>Add a vehicle</button>')+'</div>';
   }

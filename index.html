@@ -178,6 +178,12 @@ body.nofab .fab{opacity:0;transform:translateY(140%) scale(.8);pointer-events:no
 @keyframes swr{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:none}}
 .sheet.swl>*{animation:swl .26s cubic-bezier(.32,.72,0,1) both}
 .sheet.swr>*{animation:swr .26s cubic-bezier(.32,.72,0,1) both}
+/* Folder-style push and pop inside a sheet, e.g. Filter history -> Engine. */
+@keyframes pushIn{from{transform:translateX(100%)}to{transform:none}}
+@keyframes popIn2{from{transform:translateX(-30%);opacity:.4}to{transform:none;opacity:1}}
+.sheet.push>*{animation:pushIn .24s cubic-bezier(.2,.8,.2,1) both}
+.sheet.pop>*{animation:popIn2 .22s cubic-bezier(.2,.8,.2,1) both}
+.sheet.push>.grab,.sheet.pop>.grab{animation:none}
 .btn{flex:1;border:none;border-radius:9px;padding:14px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit}
 .btn-p{background:var(--acc);color:var(--on-acc)}
 .btn-s{background:var(--card2);color:var(--txt);border:1px solid var(--line)}
@@ -190,7 +196,7 @@ body.nofab .fab{opacity:0;transform:translateY(140%) scale(.8);pointer-events:no
 .sheet{
   width:100%;max-width:760px;background:var(--bg2);border:1px solid var(--line);
   border-radius:14px 14px 0 0;padding:18px 16px 0;
-  max-height:92vh;max-height:92dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain
+  max-height:92vh;max-height:92dvh;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain
 }
 @media(min-width:620px){
   .sheet-bg{align-items:center;padding:24px}
@@ -1408,7 +1414,7 @@ function openFilter(){
   document.getElementById("x").onclick=close;
   wireFilterRows();
   sheet.querySelectorAll("[data-g]").forEach(function(el){
-    el.onclick=function(e){e.stopPropagation();openFilterGroup(el.getAttribute("data-g"));};});
+    el.onclick=function(e){e.stopPropagation();var g=el.getAttribute("data-g");sheetNav("push",function(){openFilterGroup(g);});};});
 }
 
 function openFilterGroup(mod){
@@ -1424,8 +1430,9 @@ function openFilterGroup(mod){
   h+='<div class="sheet-btns"><button class="btn btn-s" id="bk2">Back</button>'+
      '<button class="btn btn-p" id="x">Done</button></div>';
   open(h);
-  document.getElementById("bk").onclick=openFilter;
-  document.getElementById("bk2").onclick=openFilter;
+  var back=function(){sheetNav("pop",openFilter);};
+  document.getElementById("bk").onclick=back;
+  document.getElementById("bk2").onclick=back;
   document.getElementById("x").onclick=close;
   wireFilterRows();
 }
@@ -1542,6 +1549,20 @@ function switchEntry(t){
 }
 var entryTimer=null;
 var swapDir="";
+/* Swap the sheet's page with a slide (dir "push" or "pop") and ease its height. */
+function sheetNav(dir,fn){
+  if(entryTimer){clearTimeout(entryTimer);entryTimer=null;sheet.style.transition="";}
+  var h0=sheet.offsetHeight;
+  sheet.style.height="";
+  swapDir=dir; fn();
+  var h1=sheet.offsetHeight;
+  if(!h0||!h1||Math.abs(h1-h0)<4)return;
+  sheet.style.height=h0+"px";
+  void sheet.offsetWidth;
+  sheet.style.transition="height .24s cubic-bezier(.2,.8,.2,1)";
+  sheet.style.height=h1+"px";
+  entryTimer=setTimeout(function(){entryTimer=null;sheet.style.transition="";sheet.style.height="";},260);
+}
 var PBOX='<span class="pbox" aria-hidden="true"><svg viewBox="66 36 88 146"><path class="po" d="M74 45 H146 V110 L128 147 A19 19 0 1 1 92 147 L74 110 Z"/><g class="pk-k"><rect x="74" y="56" width="72" height="7"/><rect x="74" y="72" width="72" height="7"/><circle cx="110" cy="157" r="7.5"/></g></svg></span>';
 var REFRESH='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>';
 function delRow(label){
@@ -1569,7 +1590,7 @@ function open(html){
   sheet.innerHTML='<span class="grab"></span>'+html;
   sbg.classList.add("on");
   if(!entryTimer){sheet.style.height="";sheet.style.transition="";}
-  sheet.classList.remove("swl","swr","entry");
+  sheet.classList.remove("swl","swr","push","pop","entry");
   if(swapDir){ void sheet.offsetWidth; sheet.classList.add(swapDir); swapDir=""; }
   sheet.scrollTop=0;
   lockPage();

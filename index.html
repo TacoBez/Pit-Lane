@@ -299,6 +299,21 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc)}
   display:flex;align-items:center;justify-content:center}
 .gear:active{color:var(--acc);border-color:var(--acc)}
 .hdr .gear+.gear{margin-left:-3px} /* .hdr gap is 11px; the pair sits 8px apart like the garage buttons */
+.tourbtn{color:var(--acc);border-color:rgba(var(--acc-rgb),.55)}
+.tourbtn[hidden]{display:none}
+.hdr .tourbtn[hidden]+.gear{margin-left:auto}
+.tr-ov{position:fixed;inset:0;z-index:85}
+.tr-hole{position:fixed;border-radius:12px;box-shadow:0 0 0 2px var(--acc),0 0 0 9999px rgba(0,0,0,.68);
+  transition:top .28s ease,left .28s ease,width .28s ease,height .28s ease;pointer-events:none}
+.tr-tip{position:fixed;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 15px 12px;
+  box-shadow:0 14px 34px rgba(0,0,0,.5);transition:top .28s ease,left .28s ease,opacity .2s ease}
+.tr-tip h4{margin:0 0 5px;font-size:16px;color:var(--txt)}
+.tr-tip p{margin:0;font-size:14px;line-height:1.4;color:var(--dim)}
+.tr-ft{display:flex;align-items:center;gap:8px;margin-top:12px}
+.tr-n{font-size:12.5px;color:var(--dim);margin-right:auto}
+.tr-ft button{border:none;border-radius:8px;padding:8px 14px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.tr-skip{background:none;color:var(--dim)}
+.tr-next{background:var(--acc);color:var(--on-acc)}
 .seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:3px;gap:3px;flex:0 0 auto}
 .seg button{border:none;background:none;color:var(--dim);font-size:12.5px;font-weight:650;
   padding:8px 13px;border-radius:7px;cursor:pointer;font-family:inherit}
@@ -954,8 +969,8 @@ button.ql-bk{position:absolute;left:0;top:0;width:34px;height:34px}
 .lg-c:active{transform:scale(.95)}
 .lg-ring .ring{position:relative;display:block}
 .lg-ring .ring>svg{width:100%;height:100%;display:block}
-.lg-ring .r-tr{fill:none;stroke:var(--card2);stroke-width:2.6}
-.lg-ring .r-v{fill:none;stroke:var(--gc);stroke-width:2.6;stroke-linecap:round}
+.lg-ring .r-tr{fill:none;stroke:var(--card2);stroke-width:3;stroke-linecap:round}
+.lg-ring .r-v{fill:none;stroke:var(--gc);stroke-width:3;stroke-linecap:round;filter:drop-shadow(0 0 3px var(--gc))}
 .lg-ring .ring i{position:absolute;inset:7px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--ic,var(--gc));
   background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--ic,var(--gc)) 30%,transparent),color-mix(in srgb,var(--ic,var(--gc)) 7%,transparent))}
 .lg-nm{font-size:12.5px;font-weight:650;line-height:1.25;min-height:31px;display:flex;align-items:center;justify-content:center}
@@ -974,11 +989,6 @@ button.ql-bk{position:absolute;left:0;top:0;width:34px;height:34px}
 .sheet .sg-t:nth-child(5),.sheet .lrow2:nth-child(5){animation-delay:.12s}
 .sheet .sg-t:nth-child(6),.sheet .lrow2:nth-child(6){animation-delay:.15s}
 .sheet .sg-t:nth-child(n+7),.sheet .lrow2:nth-child(n+7){animation-delay:.18s}
-body.anim-in .vtile,body.anim-in .lg-c,body.anim-in .item,body.anim-in .hrow{animation:popUp .45s cubic-bezier(.32,.72,0,1) both}
-body.anim-in .vtile:nth-child(2),body.anim-in .lg-c:nth-child(2),body.anim-in .item:nth-child(2),body.anim-in .hrow:nth-child(2){animation-delay:.04s}
-body.anim-in .vtile:nth-child(3),body.anim-in .lg-c:nth-child(3),body.anim-in .item:nth-child(3),body.anim-in .hrow:nth-child(3){animation-delay:.08s}
-body.anim-in .vtile:nth-child(4),body.anim-in .lg-c:nth-child(4),body.anim-in .item:nth-child(4),body.anim-in .hrow:nth-child(4){animation-delay:.12s}
-body.anim-in .lg-c:nth-child(n+5),body.anim-in .item:nth-child(n+5),body.anim-in .hrow:nth-child(n+5){animation-delay:.16s}
 body.anim-in .lg-ring .r-v,body.anim-in .bar i,body.anim-in .gc-bar i{animation:ringFill 1s .15s cubic-bezier(.32,.72,0,1) both}
 body.anim-in .bar i,body.anim-in .gc-bar i{animation-name:barGrow;transform-origin:left}
 @keyframes barGrow{from{transform:scaleX(0)}}
@@ -991,13 +1001,67 @@ body.anim-in .bar i,body.anim-in .gc-bar i{animation-name:barGrow;transform-orig
 .lg-c:active .lg-ring,.sg-t:active .sg-ic{transform:scale(.9);transition:transform .12s}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 .ibd[style*="--ic"]{color:var(--ic);background:linear-gradient(150deg,color-mix(in srgb,var(--ic) 30%,transparent),color-mix(in srgb,var(--ic) 7%,transparent));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ic) 34%,transparent)}
+/* ---- Floating glass tab bar ---- */
+.navbar{margin:0;padding:5px;gap:2px;border-radius:999px;background:var(--glass,rgba(28,28,30,.6));
+  -webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);
+  border:1px solid var(--glass-hi,rgba(255,255,255,.12));box-shadow:0 12px 32px rgba(0,0,0,.42),inset 0 1px 0 var(--glass-hi,rgba(255,255,255,.12))}
+.navbar .tab,.navbar .tab-main{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  min-width:78px;height:56px;padding:0 12px;border-radius:999px;font-size:11px;font-weight:650;letter-spacing:0;color:var(--dim);position:relative;overflow:visible}
+.navbar .tab svg{display:block}
+.navbar .tab.on{color:var(--acc)}
+.navbar .tab-ind{top:5px;bottom:5px;border-radius:999px;background:var(--glass-hi,rgba(255,255,255,.12));box-shadow:none}
+.navbar .tab .pill{position:absolute;top:3px;left:calc(50% + 6px);margin:0;min-width:17px;line-height:17px}
+.fab-in{display:flex;align-items:center;gap:10px}
+.fabplus{width:58px;height:58px;border-radius:50%;flex:0 0 auto;
+  transition:transform .3s cubic-bezier(.32,.72,0,1),opacity .2s ease,width .3s cubic-bezier(.32,.72,0,1),margin .3s cubic-bezier(.32,.72,0,1)}
+body.nofab .fab{opacity:1;transform:none}
+body.nofab .fabplus{width:0;margin-left:-10px;opacity:0;transform:scale(.4);pointer-events:none}
+/* ---- Vehicle overview ---- */
+.vtiles{display:block;margin-top:8px}
+.vdet{display:block;width:100%;text-align:left;font:inherit;color:var(--txt);background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:13px 15px;cursor:pointer}
+.vdet:active{transform:scale(.985)}
+.vdet-h{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:var(--dim);font-weight:650}
+.vdet-h i{color:var(--acc);display:flex}
+.vdet-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:8px;margin-top:9px}
+.vdet-g span{min-width:0}
+.vdet-g em{display:flex;align-items:center;gap:4px;font-style:normal;font-size:11px;color:var(--dim2);font-weight:600}
+.vdet-g b{display:block;font-size:14.5px;font-weight:700;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vt-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.vtiles .vtile{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:12px 14px 13px;min-height:96px;border-radius:var(--r);
+  border:1px solid color-mix(in srgb,var(--ic) 22%,var(--line));
+  background:radial-gradient(120% 90% at 100% 0%,color-mix(in srgb,var(--ic) 20%,transparent),transparent 60%),var(--card)}
+.vt-top{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:650;color:var(--dim)}
+.vtiles .vt-ic{width:auto;height:auto;margin:0;background:none!important;box-shadow:none!important;color:var(--ic)}
+.vtiles .vtile b{font-size:26px;font-weight:800;letter-spacing:-.02em;margin-top:6px;line-height:1.05}
+.vt-sub{font-size:12px;color:var(--dim);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vt-badge{position:absolute;right:12px;bottom:12px;min-width:24px;height:24px;padding:0 6px;border-radius:8px;background:var(--amber);color:#1a1205;
+  font-style:normal;font-size:12.5px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 0 16px rgba(232,169,43,.55)}
+/* ---- Split dial ---- */
+.sg2 .gg-tr{stroke:var(--card2)}
+.sg2 .gg-trx{opacity:.35}
+.sg2 .gg-v{filter:drop-shadow(0 0 5px currentColor)}
+.gg-va{color:inherit}
+.ih{background:radial-gradient(80% 60% at 50% 28%,color-mix(in srgb,var(--hc) 16%,transparent),transparent 70%)}
+.ih .gauge{filter:drop-shadow(0 0 22px color-mix(in srgb,var(--hc) 22%,transparent))}
+.ih-st{gap:0;margin-top:-6px}
+.ih-st div{padding:0 22px}
+.ih-st div+div{box-shadow:inset 1px 0 0 var(--line)}
+.ih-st b{font-size:28px}
+.ih-st span{font-weight:600}
+.ih-k{justify-content:space-between;font-size:14px}
+.ih-k i{display:flex}
+.ih-done .ih-k i{color:#2dd4bf}
+.ih-next .ih-k i{color:#a3e635}
+.ih-c b small{font-size:14px;color:var(--dim);font-weight:600}
+.ih-c{padding:14px 16px}
+.ih-c b{font-size:22px}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
     <div class="hdr"><button class="logobtn" id="logoBtn" aria-label="Back to your garage"><svg class="logo" viewBox="64 34 92 150" width="22" height="36" role="img" aria-label="App logo"><polygon points="102,82 118,82 125,147 95,147" fill="#e5342f"/><circle cx="110" cy="156" r="18" fill="#e5342f"/><rect x="74" y="43" width="72" height="67" rx="2" fill="#e5342f"/><rect x="74" y="50" width="72" height="4" fill="var(--bg)"/><rect x="74" y="59" width="72" height="4" fill="var(--bg)"/><circle cx="110" cy="89" r="10" fill="var(--bg)"/><circle cx="110" cy="156" r="8" fill="var(--bg)"/></svg><span class="ttl" id="vehBtn">Vehicle</span></button>
-    <button class="gear" id="btnHome" title="Garage" aria-label="Back to your garage"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.2 12 3.8l8.5 6.4V20a1 1 0 0 1-1 1h-4.2v-6.2H8.7V21H4.5a1 1 0 0 1-1-1z"/></svg></button><button class="gear" id="btnSet" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.1"/><path d="M19.1 14.6a1.6 1.6 0 0 0 .32 1.77l.06.06a1.94 1.94 0 1 1-2.74 2.74l-.06-.06a1.6 1.6 0 0 0-1.77-.32 1.6 1.6 0 0 0-.97 1.47v.17a1.94 1.94 0 1 1-3.88 0v-.09a1.6 1.6 0 0 0-1.05-1.47 1.6 1.6 0 0 0-1.77.32l-.06.06a1.94 1.94 0 1 1-2.74-2.74l.06-.06a1.6 1.6 0 0 0 .32-1.77 1.6 1.6 0 0 0-1.47-.97H2.9a1.94 1.94 0 1 1 0-3.88h.09a1.6 1.6 0 0 0 1.47-1.05 1.6 1.6 0 0 0-.32-1.77l-.06-.06A1.94 1.94 0 1 1 6.82 3.3l.06.06a1.6 1.6 0 0 0 1.77.32h.08a1.6 1.6 0 0 0 .97-1.47V2.1a1.94 1.94 0 1 1 3.88 0v.09a1.6 1.6 0 0 0 .97 1.47 1.6 1.6 0 0 0 1.77-.32l.06-.06a1.94 1.94 0 1 1 2.74 2.74l-.06.06a1.6 1.6 0 0 0-.32 1.77v.08a1.6 1.6 0 0 0 1.47.97h.17a1.94 1.94 0 1 1 0 3.88h-.09a1.6 1.6 0 0 0-1.47.97z"/></svg></button></div>
+    <button class="gear tourbtn" id="btnTour" hidden title="How the app works" aria-label="Show how the app works"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.2 9.2a2.9 2.9 0 0 1 5.6 1c0 1.9-2.8 2.6-2.8 4.3"/><circle cx="12" cy="18.3" r=".6" fill="currentColor"/></svg></button><button class="gear" id="btnHome" title="Garage" aria-label="Back to your garage"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.2 12 3.8l8.5 6.4V20a1 1 0 0 1-1 1h-4.2v-6.2H8.7V21H4.5a1 1 0 0 1-1-1z"/></svg></button><button class="gear" id="btnSet" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.1"/><path d="M19.1 14.6a1.6 1.6 0 0 0 .32 1.77l.06.06a1.94 1.94 0 1 1-2.74 2.74l-.06-.06a1.6 1.6 0 0 0-1.77-.32 1.6 1.6 0 0 0-.97 1.47v.17a1.94 1.94 0 1 1-3.88 0v-.09a1.6 1.6 0 0 0-1.05-1.47 1.6 1.6 0 0 0-1.77.32l-.06.06a1.94 1.94 0 1 1-2.74-2.74l.06-.06a1.6 1.6 0 0 0 .32-1.77 1.6 1.6 0 0 0-1.47-.97H2.9a1.94 1.94 0 1 1 0-3.88h.09a1.6 1.6 0 0 0 1.47-1.05 1.6 1.6 0 0 0-.32-1.77l-.06-.06A1.94 1.94 0 1 1 6.82 3.3l.06.06a1.6 1.6 0 0 0 1.77.32h.08a1.6 1.6 0 0 0 .97-1.47V2.1a1.94 1.94 0 1 1 3.88 0v.09a1.6 1.6 0 0 0 .97 1.47 1.6 1.6 0 0 0 1.77-.32l.06-.06a1.94 1.94 0 1 1 2.74 2.74l-.06.06a1.6 1.6 0 0 0-.32 1.77v.08a1.6 1.6 0 0 0 1.47.97h.17a1.94 1.94 0 1 1 0 3.88h-.09a1.6 1.6 0 0 0-1.47.97z"/></svg></button></div>
     <div class="odo-card">
       <div>
         <div class="odo-num" id="odo">—</div>
@@ -1006,17 +1070,17 @@ body.anim-in .bar i,body.anim-in .gc-bar i{animation-name:barGrow;transform-orig
       <button class="odo-edit" id="btnOdo">Update</button>
     </div>
     <div class="vtiles" id="vtiles"></div>
-    <div class="tabs">
-      <span class="tab-ind" id="tabInd"></span>
-      <button class="tab" data-t="hist">History</button>
-      <button class="tab tab-main on" data-t="due" id="tabDue">Service Bay</button>
-      <button class="tab" data-t="all">Ledger</button>
-    </div>
   </header>
   <div id="view"><div class="ld"><span class="sp"></span></div></div>
 </div>
 
 <div class="fab"><div class="fab-in">
+  <nav class="tabs navbar" aria-label="Sections">
+    <span class="tab-ind" id="tabInd"></span>
+    <button class="tab" data-t="hist"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6"/><path d="M3.5 4v4h4"/><path d="M12 7.5V12l3 2"/></svg><span>History</span></button>
+    <button class="tab tab-main on" data-t="due"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.1L3 17.7 6.3 21l6.3-6.3a4 4 0 0 0 5.1-5.4l-2.6 2.6-2.5-.6-.6-2.5z"/></svg><span id="tabDue">Service Bay</span></button>
+    <button class="tab" data-t="all"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/></svg><span>Ledger</span></button>
+  </nav>
   <button class="fabplus" id="btnLog" aria-label="Add a service or an issue">
     <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor"
       stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
@@ -1065,9 +1129,12 @@ var ICON_PICK=["wrench","oil","filter","fluid","brake","tire","rotate","align","
 function iconKey(it){
   if(it&&it.icon&&ICP[it.icon])return it.icon;
   var n=String(it&&it.component||"").toLowerCase();
-  var R=[[/cabin/,"cabin"],[/air filter|fuel filter|filter/,"filter"],[/oil/,"oil"],[/coolant|antifreeze/,"coolant"],
-    [/spark|plug/,"plug"],[/belt/,"belt"],[/battery/,"battery"],[/brake fluid/,"fluid"],[/diff|transfer|trans|gear/,"gear"],
-    [/fluid/,"fluid"],[/brake|pad|rotor/,"brake"],[/rotation/,"rotate"],[/align/,"align"],[/tire|tyre|balance|wheel/,"tire"],
+  var R=[[/cabin/,"cabin"],[/oil filter/,"oilfilter"],[/fuel filter/,"fuelfilter"],[/air filter|filter/,"filter"],
+    [/brake fluid/,"brakefluid"],[/power steering|steering/,"steer"],[/oil/,"oil"],[/coolant|antifreeze/,"coolant"],
+    [/spark|plug/,"plug"],[/belt/,"belt"],[/battery/,"battery"],[/front diff/,"diffF"],[/rear diff|diff/,"diffR"],
+    [/transfer/,"tcase"],[/transmission|trans\b/,"trans"],[/gear/,"gear"],
+    [/fluid/,"fluid"],[/rear brake|rear pad|rear rotor/,"brakeR"],[/brake|pad|rotor/,"brakeF"],[/rotation/,"rotate"],[/balanc/,"balance"],
+    [/align/,"align"],[/tire|tyre|wheel/,"tire"],
     [/shock|strut|spring|suspension/,"shock"],[/bushing|bearing|joint/,"bushing"],[/wiper/,"wiper"],[/chain|sprocket/,"chain"],
     [/wash|detail|wax/,"wash"],[/bulb|light/,"light"]];
   for(var i=0;i<R.length;i++)if(R[i][0].test(n))return R[i][1];
@@ -1086,10 +1153,27 @@ ICP.check='<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9.5"/>';
 ICP.pump='<path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h14M7 8h6"/><path d="M15 10h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V8l-3-3"/>';
 ICP.coins='<ellipse cx="9" cy="7" rx="6" ry="2.5"/><path d="M3 7v4c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5V7"/><path d="M9 16.5c-3.3 0-6-1.1-6-2.5v4c0 1.4 2.7 2.5 6 2.5 1.6 0 3-.3 4.1-.7"/><ellipse cx="17" cy="14.5" rx="4" ry="2"/><path d="M13 14.5v3.5c0 1.1 1.8 2 4 2s4-.9 4-2v-3.5"/>';
 ICON_PICK=ICON_PICK.concat(["exhaust","audio","shield","chip","seat","lift"]);
+/* True-to-life details: front calipers are bigger than rear ones, the rear diff is bigger than the front,
+   and each filter, fluid and gearbox has its own shape. */
+ICP.brakeF='<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.4"/><path d="M4.3 8.6A8.8 8.8 0 0 1 15.4 3.9" stroke-width="4.6"/>';
+ICP.brakeR='<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.4"/><path d="M5.6 6.2A8.6 8.6 0 0 1 11 3.5" stroke-width="2.8"/>';
+ICP.brake=ICP.brakeF;
+ICP.oilfilter='<path d="M6 4.5h12V7H6z"/><path d="M7 7h10v11.5a2.5 2.5 0 0 1-2.5 2.5h-5A2.5 2.5 0 0 1 7 18.5z"/><path d="M10 7v14M14 7v14"/><path d="M12 4.5V2.5"/>';
+ICP.fuelfilter='<rect x="6.5" y="8" width="11" height="8" rx="2.5"/><path d="M2.5 12h4M17.5 12h4M10 8v8M14 8v8"/><path d="M20 10l1.5 2-1.5 2"/>';
+ICP.brakefluid='<path d="M7.5 7h9v11a2.5 2.5 0 0 1-2.5 2.5h-4A2.5 2.5 0 0 1 7.5 18z"/><path d="M9.5 3.5h5V7h-5z"/><path d="M7.5 11h3M12 13.5s1.8 2 1.8 3.1a1.8 1.8 0 0 1-3.6 0c0-1.1 1.8-3.1 1.8-3.1z"/>';
+ICP.steer='<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.4"/><path d="M3.2 10.6 9.6 11.6M14.4 11.6l6.4-1M12 14.4V21"/>';
+ICP.diffR='<circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2.2"/><path d="M1.5 12H6M18 12h4.5M12 6V2.5"/>';
+ICP.diffF='<circle cx="12" cy="12" r="4.2"/><circle cx="12" cy="12" r="1.5"/><path d="M2.5 12h5.3M16.2 12h5.3M12 7.8V4"/>';
+ICP.tcase='<rect x="6.5" y="6.5" width="11" height="11" rx="2.5"/><path d="M12 2v4.5M3 9.5h3.5M17.5 14.5H21"/><circle cx="12" cy="12" r="2.2"/>';
+ICP.trans='<circle cx="5" cy="5" r="1.7"/><circle cx="12" cy="5" r="1.7"/><circle cx="19" cy="5" r="1.7"/><circle cx="5" cy="19" r="1.7"/><circle cx="12" cy="19" r="1.7"/><path d="M5 6.7v10.6M12 6.7v10.6M19 6.7V12H5"/>';
+ICP.balance='<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M12 3v5.5M12 15.5V21M3 12h5.5M15.5 12H21"/><rect x="16.2" y="16.2" width="3.4" height="2.4" rx=".6" transform="rotate(45 17.9 17.4)"/>';
+ICON_PICK=ICON_PICK.concat(["brakeF","brakeR","oilfilter","fuelfilter","brakefluid","steer","diffF","diffR","tcase","trans","balance"]);
+NOFILL[ICP.trans]=1;
 NOFILL[ICP.plus]=NOFILL[ICP.many]=NOFILL[ICP.wiper]=NOFILL[ICP.belt]=NOFILL[ICP.shock]=NOFILL[ICP.align]=1;
 
 /* Each kind of part has its own colour, so grids read at a glance. */
-var ICOL={oil:"#f2a93b",filter:"#4aa3ff",cabin:"#38bdf8",coolant:"#22d3ee",plug:"#facc15",belt:"#a78bfa",battery:"#4ade80",
+var ICOL={oilfilter:"#f59e0b",fuelfilter:"#fb923c",brakefluid:"#f87171",steer:"#60a5fa",diffF:"#c084fc",diffR:"#a78bfa",
+  tcase:"#818cf8",trans:"#a78bfa",balance:"#e2e8f0",brakeF:"#ff6b6b",brakeR:"#fca5a5",oil:"#f2a93b",filter:"#4aa3ff",cabin:"#38bdf8",coolant:"#22d3ee",plug:"#facc15",belt:"#a78bfa",battery:"#4ade80",
   brake:"#ff6b6b",fluid:"#fb923c",gear:"#a78bfa",tire:"#cbd5e1",rotate:"#94a3b8",align:"#60a5fa",shock:"#f472b6",bushing:"#e879f9",
   wiper:"#22d3ee",chain:"#94a3b8",wash:"#38bdf8",light:"#facc15",key:"#fbbf24",exhaust:"#fb923c",audio:"#a78bfa",shield:"#4ade80",
   chip:"#22d3ee",seat:"#f472b6",lift:"#60a5fa",doc:"#60a5fa",card:"#4ade80",check:"#4ade80",pump:"#f2a93b",coins:"#4ade80"};
@@ -1118,30 +1202,53 @@ function gauge(frac,col,inner,size){
     '</svg><div class="gg-in">'+inner+'</div></div>';
 }
 function ring(frac,col,size,inner){
-  var C=2*Math.PI*15, v=Math.max(0,Math.min(1,frac));
+  /* Small version of the item gauge: an open dial with the gap at the bottom. */
+  var L=2*Math.PI*15*0.75, v=Math.max(0,Math.min(1,frac));
   return '<span class="ring" style="width:'+size+'px;height:'+size+'px;--gc:'+col+'"><svg viewBox="0 0 36 36" aria-hidden="true">'+
-    '<circle cx="18" cy="18" r="15" class="r-tr"/><circle cx="18" cy="18" r="15" class="r-v" stroke-dasharray="'+(C*v).toFixed(2)+' 999" transform="rotate(-90 18 18)"/></svg>'+
+    '<circle cx="18" cy="18" r="15" class="r-tr" stroke-dasharray="'+L.toFixed(2)+' 999" transform="rotate(135 18 18)"/>'+
+    (v>0?'<circle cx="18" cy="18" r="15" class="r-v" stroke-dasharray="'+(L*v).toFixed(2)+' 999" transform="rotate(135 18 18)"/>':"")+'</svg>'+
     (inner?'<i>'+inner+'</i>':"")+'</span>';
 }
 /* Life left for one item, as the big gauge on its page. */
 function itemHero(it){
-  var c=calc(it), dd=dueDateOf(it), none=(c.next==null&&!dd);
+  var c=calc(it), dd=dueDateOf(it), none=(c.next==null&&!dd), bas=itemBasis(it);
   var left=1-c.pct, col=none?"var(--dim2)":stCol(c.status), od=c.status==="overdue";
-  var inner='<span class="gg-ic" style="color:'+col+'">'+itemIcon(it,30)+'</span>'+
-    '<b class="gg-pct">'+(none?"—":od?"Due":'<span data-count="'+Math.round(left*100)+'">'+Math.round(left*100)+'</span><small>%</small>')+'</b>'+
-    '<span class="gg-lbl">'+(none?"as needed":od?"overdue":"life left")+'</span>';
-  var st=[];
-  if(c.remain!=null)st.push([nf(Math.abs(c.remain)),U()+(c.remain<0?" over":" left"),c.remain<0]);
+  /* Miles on the left arc, time on the right, each with its own life left. */
+  var iv=Number(it.intervalMi)||0, im=Number(it.intervalMonths)||0, mi=Number(state.veh.mileage)||0;
+  var fMi=iv>0?1-(mi-(Number(bas.mi)||0))/iv:null;
+  var el=im>0&&bas.date?monthsSince(bas.date):null, fT=el!=null?1-el/im:null;
   var dl=dd?daysTo(dd):null;
-  if(dl!=null){var ad=Math.abs(dl);st.push(ad>=60?[Math.round(ad/30.4),"months "+(dl<0?"over":"left"),dl<0]:[ad,"day"+(ad===1?"":"s")+" "+(dl<0?"over":"left"),dl<0]);}
-  var nx=[]; if(c.next!=null)nx.push(nf(c.next)+" "+U()); if(dd)nx.push(fdate(dd));
-  var lm=Number(itemBasis(it).mi)||0, ld=it.lastDate;
-  return '<div class="ih">'+gauge(none?1:od?0.02:Math.max(left,0.02),col,inner,196)+
-    (st.length?'<div class="ih-st">'+st.map(function(x){return '<div><b'+(x[2]?' style="color:var(--red)"':"")+'>'+x[0]+'</b><span>'+esc(x[1])+'</span></div>';}).join("")+'</div>':"")+
-    '<div class="ih-cards"><div class="ih-c"><span class="ih-k"><i class="ih-dot" style="background:var(--green)"></i>'+(c.fromStart?"Tracked from":"Done")+'</span>'+
-      '<b>'+(lm?nf(lm)+" "+U():(ld?fdate(ld):"Never"))+'</b><span>'+(lm&&ld?esc(fdate(ld)):"&nbsp;")+'</span></div>'+
-    '<div class="ih-c"><span class="ih-k"><i class="ih-dot" style="background:'+col+'"></i>Next due</span>'+
-      '<b>'+(nx[0]?esc(nx[0]):"As needed")+'</b><span>'+(nx[1]?esc(nx[1]):"&nbsp;")+'</span></div></div></div>';
+  var miCol=c.remain==null?"var(--dim2)":(c.remain<=0?"var(--red)":(c.driver==="mi"&&c.status==="soon"?"var(--amber)":"var(--green)"));
+  var tCol=dl!=null&&dl<0?"var(--red)":"var(--blue)";
+  var inner='<span class="gg-ic" style="color:'+col+'">'+itemIcon(it,34)+'</span>'+
+    '<b class="gg-pct" style="color:'+(od?"var(--red)":"var(--txt)")+'">'+(none?"—":od?"0<small>%</small>":'<span data-count="'+Math.round(left*100)+'">'+Math.round(left*100)+'</span><small>%</small>')+'</b>'+
+    '<span class="gg-lbl">'+(none?"as needed":"life left")+'</span>';
+  var dial;
+  if(fMi!=null&&fT!=null)dial=splitGauge(fMi,miCol,fT,tCol,inner,212,col);
+  else dial=gauge(none?1:od?0.02:Math.max(left,0.02),col,inner,212);
+  var st=[];
+  if(c.remain!=null)st.push([nf(Math.abs(c.remain)),U()+(c.remain<0?" overdue":" left"),miCol]);
+  if(dl!=null){var ad=Math.abs(dl);st.push(ad>=548?[(Math.round(ad/36.5)/10),"years "+(dl<0?"overdue":"left"),tCol]:ad>=60?[Math.round(ad/30.4),"months "+(dl<0?"overdue":"left"),tCol]:[ad,"day"+(ad===1?"":"s")+" "+(dl<0?"overdue":"left"),tCol]);}
+  var nx=[]; if(c.next!=null)nx.push(nf(c.next)); if(dd)nx.push(fdate(dd));
+  var lm=Number(bas.mi)||0, ld=it.lastDate;
+  return '<div class="ih" style="--hc:'+col+'">'+dial+
+    (st.length?'<div class="ih-st">'+st.map(function(x){return '<div><b style="color:'+x[2]+'">'+x[0]+'</b><span style="color:'+x[2]+'">'+esc(x[1])+'</span></div>';}).join("")+'</div>':"")+
+    '<div class="ih-cards"><div class="ih-c ih-done"><span class="ih-k">'+(c.fromStart?"Tracked from":"Done")+'<i>'+ic(ICP.check,20,1)+'</i></span>'+
+      '<b>'+(lm?nf(lm)+'<small> '+U()+'</small>':(ld?fdate(ld):"Never"))+'</b><span>'+(lm&&ld?esc(fdate(ld)):"&nbsp;")+'</span></div>'+
+    '<div class="ih-c ih-next"><span class="ih-k">Next due<i>'+ic(ICP.rotate,20,1)+'</i></span>'+
+      '<b>'+(nx[0]&&c.next!=null?esc(nx[0])+'<small> '+U()+'</small>':(nx[0]?esc(nx[0]):"As needed"))+'</b><span>'+(c.next!=null&&nx[1]?esc(nx[1]):"&nbsp;")+'</span></div></div></div>';
+}
+function splitGauge(fa,ca,fb,cb,inner,size,glow){
+  var R=42, H=2*Math.PI*R*(132/360), A=function(f){return Math.max(0,Math.min(1,f));};
+  function arc(rot,frac,cls,col,rev){
+    var L=(H*frac).toFixed(2);
+    return '<circle cx="50" cy="50" r="'+R+'" class="'+cls+'" style="'+(col?"stroke:"+col:"")+'" stroke-dasharray="'+(rev?"0 "+(H-H*frac).toFixed(2)+" "+L+" 999":L+" 999")+'" transform="rotate('+rot+' 50 50)"/>';
+  }
+  var a=A(fa), b=A(fb);
+  return '<div class="gauge sg2" style="width:'+size+'px;height:'+size+'px;--gc:'+glow+'"><svg viewBox="0 0 100 100" aria-hidden="true">'+
+    arc(135,1,"gg-tr"+(a<=0?" gg-trx":""),a<=0?ca:"")+arc(273,1,"gg-tr"+(b<=0?" gg-trx":""),b<=0?cb:"")+
+    (a>0?arc(135,a,"gg-v gg-va",ca):"")+(b>0?arc(273,b,"gg-v gg-vb",cb,1):"")+
+    '</svg><div class="gg-in">'+inner+'</div></div>';
 }
 /* Side views of each kind of vehicle, drawn for Pit Lane. */
 
@@ -1151,8 +1258,9 @@ function emptyArt(p,t,d){
 /* Ring chart: parts = [[label, value, colour], ...] */
 function donut(parts,center,sub){
   var tot=parts.reduce(function(a,p){return a+p[1];},0), C=2*Math.PI*40, off=0, h="";
-  if(tot>0)parts.forEach(function(p){if(!p[1])return;var L=p[1]/tot*C, g=Math.min(2,L/3);
-    h+='<circle cx="50" cy="50" r="40" class="dn-s" style="stroke:'+p[2]+'" stroke-dasharray="'+Math.max(0.01,L-g).toFixed(2)+' '+C.toFixed(2)+'" stroke-dashoffset="'+(-off).toFixed(2)+'" transform="rotate(-90 50 50)"/>';off+=L;});
+  var nz=parts.filter(function(p){return p[1]>0;}).length;
+  if(tot>0)parts.forEach(function(p){if(!p[1])return;var L=p[1]/tot*C, g=nz>1?Math.min(2,L/3):0;
+    h+='<circle cx="50" cy="50" r="40" class="dn-s" style="stroke:'+p[2]+'" stroke-dasharray="'+(nz>1?Math.max(0.01,L-g).toFixed(2)+' '+C.toFixed(2):(C+1).toFixed(2)+' 0')+'" stroke-dashoffset="'+(-off).toFixed(2)+'" transform="rotate(-90 50 50)"/>';off+=L;});
   return '<div class="dn"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" class="dn-tr"/>'+h+'</svg>'+
     '<div class="dn-in"><b>'+center+'</b><span>'+esc(sub)+'</span></div></div>';
 }
@@ -1204,8 +1312,8 @@ function vehArt(k,cls){
 }
 /* No zooming anywhere (Bez): stop iOS pinch zoom; html touch-action:manipulation stops double-tap zoom. */
 ["gesturestart","gesturechange","gestureend"].forEach(function(e){document.addEventListener(e,function(ev){ev.preventDefault();},{passive:false});});
-var APP_VER="0.20.0";
-var APP_BUILD="45";
+var APP_VER="0.22.0";
+var APP_BUILD="48";
 var APP_FULL=APP_VER+" ("+APP_BUILD+")";
 var INBOX=(function(){
   var q={},m=/[?&](mi|d|v|scuid|scerr)=([^&]*)/g,r;
@@ -1293,6 +1401,8 @@ function applyAppearance(){
   r.setProperty("--card",t.card); r.setProperty("--card2",t.card2);
   r.setProperty("--line",t.line); r.setProperty("--txt",t.txt);
   r.setProperty("--dim",t.dim); r.setProperty("--dim2",t.dim2);
+  var cc=hexRgb(t.card); r.setProperty("--glass","rgba("+cc[0]+","+cc[1]+","+cc[2]+",.62)");
+  r.setProperty("--glass-hi",(0.299*cc[0]+0.587*cc[1]+0.114*cc[2])>150?"rgba(0,0,0,.07)":"rgba(255,255,255,.13)");
   var b=hexRgb(t.bg);
   r.setProperty("--bg-t","rgba("+b[0]+","+b[1]+","+b[2]+",0)");
   var a=state.settings.accent||"#e5484d", c=hexRgb(a);
@@ -1437,6 +1547,7 @@ function render(){
   var mi=Number(state.veh.mileage)||0;
   var nm=((state.veh&&state.veh.name)||"").trim()||"My vehicle";
   document.getElementById("vehBtn").innerHTML='<span>'+esc(nm)+'</span>';
+  document.getElementById("btnTour").hidden=!state.veh.example;
   document.getElementById("odo").textContent=mi?nf(mi)+" "+U():"— "+U();
   var _ao=document.getElementById("odoAsOf");
   if(!state.veh.asOf)_ao.textContent="Odometer";
@@ -1448,7 +1559,7 @@ function render(){
   }
   var due=state.items.filter(function(it){return calc(it).status!=="ok";}).length
     +state.issues.filter(function(i){return i.status!=="resolved";}).length;
-  document.getElementById("tabDue").innerHTML="Service Bay"+(due?' <span class="pill">'+due+"</span>":"");
+  document.getElementById("tabDue").innerHTML="Service Bay"+(due?'<span class="pill">'+due+"</span>":"");
 
   document.body.classList.toggle("nofab",state.tab!=="due");
   var v=document.getElementById("view");
@@ -1536,7 +1647,7 @@ function itemCardSmall(it){
   var c=calc(it), none=(c.next==null&&!dueDateOf(it)), col=none?"var(--dim2)":stCol(c.status);
   var left=c.remain!=null?(c.remain<0?"Over "+nf(-c.remain)+" "+U():nf(c.remain)+" "+U()+" left"):(c.why||"As needed");
   return '<button class="lg-c st-'+c.status+'" style="--ic:'+icol(iconKey(it))+'" data-due="'+esc(it.id)+'">'+
-    '<span class="lg-ring">'+ring(none?0:(c.status==="overdue"?1:1-c.pct),col,60,itemIcon(it,24))+'</span>'+
+    '<span class="lg-ring">'+ring(none?1:(c.status==="overdue"?0.03:Math.max(1-c.pct,0.03)),col,64,itemIcon(it,24))+'</span>'+
     '<b class="lg-nm">'+esc(it.component)+'</b>'+
     '<span class="lg-left" style="color:'+(none?"var(--dim2)":col)+'">'+esc(left)+'</span></button>';
 }
@@ -2434,11 +2545,55 @@ function pullOdometer(manual,cb,vid){
     render(); if(cb)cb(true,nf(mi)+" "+U()+" from "+nm);
   })["catch"](function(){ if(cb)cb(false,"Could not reach the vehicle"); });
 }
+/* Everything the setup asked can be changed later. */
+function vehSpecFields(v){
+  var y=v.year||(/\b(19|20)\d{2}\b/.exec(v.yearModel||"")||[""])[0], mk=v.make||"", md=v.model||"";
+  if(!md&&v.yearModel)md=String(v.yearModel).replace(y,"").replace(mk,"").trim();
+  var ty=vtypeOf(v);
+  function sel(id,opts,cur){return '<select id="'+id+'">'+opts.map(function(o){var k=o[0],n=o[1];return '<option value="'+esc(k)+'"'+(k===cur?" selected":"")+'>'+esc(n)+'</option>';}).join("")+'</select>';}
+  return '<div class="grid2"><div><label>Type</label>'+sel("vTy",VTYPES.map(function(t){return [t.k,t.n];}),ty)+'</div>'+
+      '<div><label>Year</label><input id="vYr" type="number" inputmode="numeric" placeholder="Year" value="'+esc(y)+'"></div></div>'+
+    '<div class="grid2"><div><label>Make</label><input id="vMk" placeholder="Make" value="'+esc(mk)+'"></div>'+
+      '<div><label>Model</label><input id="vMd" placeholder="Model" value="'+esc(md)+'"></div></div>'+
+    '<div class="grid2"><div><label>Engine</label>'+sel("vEn",ENGINES.map(function(e){return [e,e];}),v.engine||"Gas")+'</div>'+
+      '<div id="vDrW"'+(ty==="moto"?' style="display:none"':"")+'><label>Drive</label>'+sel("vDr",DRIVES.map(function(e){return [e,e];}),v.drive||({car:"FWD",suv:"AWD",truck:"4WD",van:"FWD"}[ty]||"FWD"))+'</div></div>'+
+    '<label>How it is driven</label>'+sel("vUs",[["norm","Everyday driving"],["hwy","Mostly highway"],["hard","Towing or off-road"]],v.use||"norm");
+}
+function readVehSpec(v){
+  var y=val("vYr"), mk=val("vMk"), md=val("vMd"), ty=val("vTy")||vtypeOf(v);
+  var ym=[y,mk,md].filter(Boolean).join(" ");
+  merge(v,{vtype:ty,year:y,make:mk,model:md,engine:val("vEn")||"Gas",drive:ty==="moto"?"":(val("vDr")||""),use:val("vUs")||"norm"});
+  if(ym)v.yearModel=ym;
+}
+/* After type, engine or drive changes: add the items the new setup needs, and offer to drop
+   ones it doesn't. Anything with a logged service is kept. */
+function offerPlanUpdate(v){
+  var keep=FW;
+  FW={type:v.vtype,engine:v.engine,drive:v.drive,use:v.use,unit:v.unit==="km"?"km":"mi",mi:Number(v.mileage)||0};
+  var want; try{want=planItems();}finally{FW=keep;}
+  var wantIds={}; want.forEach(function(it){wantIds[it.id]=1;});
+  var known={}; defaultItems().forEach(function(it){known[it.id]=1;}); known["fuel-filter"]=known.chain=1;
+  var have={}; state.items.forEach(function(it){have[it.id]=1;});
+  var add=want.filter(function(it){return !have[it.id];});
+  var used={}; state.history.forEach(function(r){(r.itemIds||[]).forEach(function(id){used[id]=1;});});
+  var gone=state.items.filter(function(it){return known[it.id]&&!wantIds[it.id];});
+  var drop=gone.filter(function(it){return !used[it.id];}), kept=gone.filter(function(it){return used[it.id];});
+  if(!add.length&&!drop.length)return;
+  var msg=(add.length?"Add: "+add.map(function(x){return x.component;}).join(", ")+". ":"")+
+    (drop.length?"Remove: "+drop.map(function(x){return x.component;}).join(", ")+". ":"")+
+    (kept.length?"Kept because they have service records: "+kept.map(function(x){return x.component;}).join(", ")+".":"");
+  askConfirm("Update the service plan?",msg,"Update plan",function(){
+    add.forEach(function(it){var c={};for(var k in it)c[k]=it[k];c.lastMi=0;c.lastDate="";save("items/"+c.id,c);state.items.push(c);});
+    drop.forEach(function(it){del("items/"+it.id);});
+    state.items=state.items.filter(function(it){return drop.indexOf(it)<0;});
+    render(); toast("Service plan updated");
+  });
+}
 function setVehicle(){
   var v=state.veh||{};
   panel("Vehicle","",
     '<label>Name</label><input id="vNm" placeholder="Vehicle name" value="'+esc(v.name||"")+'">'+
-    '<label>Year, make and model</label><input id="vYm" placeholder="2024 Toyota Tacoma" value="'+esc(v.yearModel||"")+'">'+
+    vehSpecFields(v)+
     '<label>VIN</label><input id="vVn" value="'+esc(v.vin||"")+'">'+
     '<label>License plate</label><input id="vPl" value="'+esc(v.plate||"")+'">'+
     '<div class="grid2"><div><label>Units</label><select id="vUn"><option value="mi"'+(v.unit!=="km"?" selected":"")+'>Miles</option><option value="km"'+(v.unit==="km"?" selected":"")+'>Kilometers</option></select></div>'+
@@ -2452,11 +2607,16 @@ function setVehicle(){
     '<button class="btn btn-s wide" id="mgVeh">Back to the garage ('+state.vehicles.length+')</button>'+
     '<button class="delbtn" id="delVeh">'+TRASH+'<span>Delete this vehicle</span></button>',
     function(){
-      merge(v,{name:val("vNm"),yearModel:val("vYm"),vin:val("vVn"),plate:val("vPl"),unit:val("vUn")||"mi",purchased:val("vPd"),
+      var was={vtype:vtypeOf(v),engine:v.engine||"Gas",drive:v.drive||"",use:v.use||"norm"};
+      readVehSpec(v);
+      merge(v,{name:val("vNm"),vin:val("vVn"),plate:val("vPl"),unit:val("vUn")||"mi",purchased:val("vPd"),
         startMi:num("vSt")||0,startDate:val("vSd")||""});
       save("vehicles/"+state.vid,v);
+      var now={vtype:v.vtype,engine:v.engine,drive:v.drive,use:v.use};
+      if(was.vtype!==now.vtype||was.engine!==now.engine||was.drive!==now.drive||was.use!==now.use)setTimeout(function(){offerPlanUpdate(v);},350);
     });
   document.getElementById("mgVeh").onclick=function(){showGarage();};
+  var vt=document.getElementById("vTy"); if(vt)vt.onchange=function(){document.getElementById("vDrW").style.display=vt.value==="moto"?"none":"";};
   var dv=document.getElementById("delVeh");
   if(dv)dv.onclick=function(){deleteVehicle(state.vid);};
 }
@@ -2685,19 +2845,41 @@ function loadExample(){
     var oldId=st[vk].id||vk.slice(5), id="v"+uid();
     var p=String(st[vk].asOf||"").split("-"), n=today().split("-");
     var days=p.length===3?Math.round((new Date(+n[0],+n[1]-1,+n[2])-new Date(+p[0],+p[1]-1,+p[2]))/864e5):0;
-    var DF=["date","lastDate","opened","resolved","asOf","created","startDate"];
+    var DF=["date","lastDate","opened","resolved","asOf","created","startDate","start","expires"];
     for(var k in st){
       if(k!==vk&&k.indexOf(oldId+"__")!==0)continue;
       var c=JSON.parse(JSON.stringify(st[k]));
       DF.forEach(function(f){if(c[f])c[f]=shiftDate(c[f],days);});
       if(c.lastMeasure&&c.lastMeasure.date)c.lastMeasure.date=shiftDate(c.lastMeasure.date,days);
-      if(k===vk){c.id=id;c.example=true;LS.map["veh__"+id]=c;}
+      if(k===vk){c.id=id;c.example=true;c.exExtra=1;LS.map["veh__"+id]=c;}
       else LS.map[id+k.slice(oldId.length)]=c;
     }
     migrateCosts(); LS.flush();
     refresh(); pickVehicle(id);
     toast("Example vehicle loaded");
   }).catch(function(){toast("Couldn\u2019t load the example \u2014 check the connection");});
+}
+/* An example loaded before fuel, mods and documents existed gets those filled in once. */
+function topUpExample(){
+  state.vehicles.forEach(function(x){if(x.example&&x.name==="Example Tacoma"){x.name="Example vehicle";var r=LS.map["veh__"+x.id];if(r)r.name=x.name;LS.flush();if(state.veh&&state.veh.id===x.id)render();if(typeof renderGarage==="function")renderGarage(true);}});
+  var v=state.vehicles.filter(function(x){return x.example&&!x.exExtra;})[0]; if(!v)return;
+  fetch("example/tacoma.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(obj){
+    var st=obj&&obj.store; if(!st)return;
+    var vk=Object.keys(st).filter(function(k){return k.indexOf("veh__")===0;})[0]; if(!vk)return;
+    var oldId=st[vk].id||vk.slice(5), p=String(st[vk].asOf||"").split("-"), n=String(v.asOf||today()).split("-");
+    var days=p.length===3&&n.length===3?Math.round((new Date(+n[0],+n[1]-1,+n[2])-new Date(+p[0],+p[1]-1,+p[2]))/864e5):0;
+    var add=0;
+    for(var k in st){
+      var m=/__(fuel|mod|doc)__/.exec(k); if(!m||k.indexOf(oldId+"__")!==0)continue;
+      var nk=v.id+k.slice(oldId.length); if(LS.map[nk])continue;
+      var c=JSON.parse(JSON.stringify(st[k]));
+      ["date","start","expires"].forEach(function(f){if(c[f])c[f]=shiftDate(c[f],days);});
+      LS.map[nk]=c; add++;
+    }
+    var vr=LS.map["veh__"+v.id], sv=st[vk];
+    if(vr){vr.exExtra=1;["vtype","year","make","model","engine","drive","use"].forEach(function(f){if(sv[f]&&!vr[f]){vr[f]=sv[f];add++;}});} v.exExtra=1;
+    LS.flush(); if(add)refresh();
+  }).catch(function(){});
 }
 function openAddVehicle(){startSetup();}
 
@@ -3694,6 +3876,62 @@ function applyUpdate(){
 }
 
 document.getElementById("btnHome").onclick=showGarage;
+document.getElementById("btnTour").onclick=function(){if(guard())startTour();};
+
+/* Guided tour, only on the example vehicle: a spotlight on one part of the
+   screen with a short note, and Next to move on. */
+var TOUR=[
+  {t:"due",el:".odo-card",h:"Odometer",p:"Your current mileage. Tap Update after a drive so due dates stay right."},
+  {t:"due",el:"#vDet",h:"Vehicle details",p:"Make, model, engine and drive. Tap to change them."},
+  {t:"due",el:".vt-grid",h:"Quick tiles",p:"Fuel, mods, documents and costs, one tap away."},
+  {t:"due",el:'.tab[data-t="due"]',h:"Service Bay",p:"What is due now or coming up. Tap an item to log it or see its dial."},
+  {t:"all",el:'.tab[data-t="all"]',h:"Ledger",p:"Every item you track, with the miles left on each dial."},
+  {t:"hist",el:'.tab[data-t="hist"]',h:"History",p:"Every service you have logged, with spending and a printable report."},
+  {t:"due",el:"#btnLog",h:"Log a service",p:"Tap + to record a service or report an issue."},
+  {t:"due",el:"#btnSet",h:"Settings",p:"Units, theme, colours and backups."},
+  {t:"due",el:"#btnHome",h:"Your garage",p:"All your vehicles. Add your own from there to get started."}
+];
+function startTour(){
+  var i=0, ov=document.createElement("div");
+  ov.className="tr-ov";
+  ov.innerHTML='<div class="tr-hole"></div><div class="tr-tip" role="dialog" aria-live="polite"><h4></h4><p></p>'+
+    '<div class="tr-ft"><span class="tr-n"></span><button class="tr-skip">Skip</button><button class="tr-next">Next</button></div></div>';
+  document.body.appendChild(ov);
+  var hole=ov.querySelector(".tr-hole"), tip=ov.querySelector(".tr-tip");
+  function place(){
+    var s=TOUR[i], el=document.querySelector(s.el); if(!el)return;
+    var r=el.getBoundingClientRect(), pad=6, vw=window.innerWidth, vh=window.innerHeight;
+    hole.style.top=(r.top-pad)+"px"; hole.style.left=(r.left-pad)+"px";
+    hole.style.width=(r.width+pad*2)+"px"; hole.style.height=(r.height+pad*2)+"px";
+    var w=Math.min(320,vw-24); tip.style.width=w+"px";
+    var th=tip.offsetHeight, top=r.bottom+pad+12;
+    if(top+th>vh-12)top=r.top-pad-12-th;
+    tip.style.top=Math.max(12,top)+"px";
+    tip.style.left=Math.max(12,Math.min(vw-w-12,r.left+r.width/2-w/2))+"px";
+  }
+  function show(){
+    var s=TOUR[i];
+    var moved=state.tab!==s.t;
+    if(moved){state.tab=s.t;setTab();render();}
+    var el=document.querySelector(s.el);
+    if(!el){return next();}
+    if(!el.closest(".fab")){var r=el.getBoundingClientRect();if(r.top<70||r.bottom>window.innerHeight-120)window.scrollTo(0,Math.max(0,window.scrollY+r.top-110));}
+    tip.querySelector("h4").textContent=s.h; tip.querySelector("p").textContent=s.p;
+    tip.querySelector(".tr-n").textContent=(i+1)+" of "+TOUR.length;
+    tip.querySelector(".tr-next").textContent=i===TOUR.length-1?"Done":"Next";
+    tip.querySelector(".tr-skip").style.display=i===TOUR.length-1?"none":"";
+    requestAnimationFrame(place); if(moved)setTimeout(place,420);
+  }
+  function next(){i++; if(i>=TOUR.length)return end(); show();}
+  function end(){
+    window.removeEventListener("resize",place); ov.remove();
+    if(state.tab!=="due"){state.tab="due";setTab();render();} window.scrollTo(0,0);
+  }
+  tip.querySelector(".tr-next").onclick=next;
+  tip.querySelector(".tr-skip").onclick=end;
+  window.addEventListener("resize",place);
+  window.scrollTo(0,0); show();
+}
 document.getElementById("logoBtn").onclick=showGarage;
 
 function applyInbox(){
@@ -4351,9 +4589,7 @@ function openQuickLog(id,carry){
       '<div><label>Date</label><input id="lDt" type="date" value="'+esc(carry.dt||today())+'"></div></div>'+
     '<label>Done by</label><div class="ql-seg" id="qlBy"><button data-v="me"'+(by==="me"?' class="on"':"")+'>Myself</button><button data-v="shop"'+(by==="shop"?' class="on"':"")+'>A shop</button></div>'+
     '<div id="qlShop"'+(by==="shop"?"":' style="display:none"')+'><input id="lSh" placeholder="Shop or dealership" value="'+esc(carry.sh!=null?carry.sh:shop)+'" style="margin-top:10px"></div>'+
-    '<div class="ql-lrow"><label>Cost</label><div class="seg" id="qlCm"><button data-v="total"'+(cm==="total"?' class="on"':"")+'>Total</button><button data-v="split"'+(cm==="split"?' class="on"':"")+'>Parts and labor</button></div></div>'+
-    '<div id="qlTot"'+(cm==="total"?"":' style="display:none"')+'><input id="lTc" type="number" inputmode="decimal" placeholder="0.00"></div>'+
-    '<div id="qlSplit"'+(cm==="split"?"":' style="display:none"')+'>'+costFields("l")+'</div>'+
+    costFields("l")+
     '<label>Remind me every</label>'+ivControl("q",it)+
     (it.measure?'<label>Brake pad thickness (mm)</label><div class="grid2">'+
       '<div><input id="m1" type="number" inputmode="decimal" placeholder="'+(it.measure==="rear"?"Left rear":"Left front")+'"></div>'+
@@ -4366,8 +4602,6 @@ function openQuickLog(id,carry){
   function seg(wid,fn){var w=document.getElementById(wid);w.querySelectorAll("button").forEach(function(b){b.onclick=function(){
     w.querySelectorAll("button").forEach(function(x){x.classList.remove("on");});b.classList.add("on");fn(b.getAttribute("data-v"));};});}
   seg("qlBy",function(v){by=v;document.getElementById("qlShop").style.display=v==="shop"?"":"none";});
-  seg("qlCm",function(v){cm=v;document.getElementById("qlTot").style.display=v==="total"?"":"none";
-    document.getElementById("qlSplit").style.display=v==="split"?"":"none";});
   bindCost("l");
   document.getElementById("qlMore").onclick=function(){var b=document.getElementById("qlMoreB"),o=b.style.display==="none";
     b.style.display=o?"":"none";this.classList.toggle("open",o);if(o)growAll();};
@@ -4382,7 +4616,7 @@ function openQuickLog(id,carry){
       if(it.measure==="front"){meas.lf=a;meas.rf=b;}else{meas.lr=a;meas.rr=b;}
     }
     var iv=readIv("q"); if(iv){merge(it,iv);save("items/"+it.id,it);}
-    var pc,lc; if(cm==="total"){pc=num("lTc");lc=0;}else{pc=num("lPc");lc=num("lLc");}
+    var pc=num("lPc"),lc=num("lLc");
     var res=commitService({ids:[it.id],dt:dt,mi:mi,shop:by==="shop"?val("lSh"):"Myself",parts:val("lPt"),notes:val("lNo"),pc:pc,lc:lc,meas:meas});
     if(next&&!res.flagged.length){
       render(); toast(it.component+" saved");
@@ -4464,23 +4698,35 @@ function fuelStats(list){
 function ecoTxt(e){return e==null?"—":(Math.round(e*10)/10).toFixed(1);}
 
 /* Tiles under the odometer: mods, fuel, documents, costs. */
+function vehDetails(v){
+  var y=v.year||(/\b(19|20)\d{2}\b/.exec(v.yearModel||"")||[""])[0], mk=v.make||"", md=v.model||"";
+  if(!md&&v.yearModel){md=String(v.yearModel).replace(y,"").replace(mk,"").trim();}
+  var f=[["Make",mk,ICP.key],["Model",md,ICP.wrench],["Year",y,ICP.card],["Engine",v.engine||"",ICP.plug]].filter(function(x){return x[1];});
+  if(v.drive&&f.length<4)f.push(["Drive",v.drive,ICP.gear]);
+  if(!f.length)return "";
+  return '<button class="vdet" id="vDet"><span class="vdet-h">Vehicle details<i>'+ic('<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/>',16,1)+'</i></span>'+
+    '<span class="vdet-g">'+f.map(function(x){return '<span><em>'+ic(x[2],13,1)+esc(x[0])+'</em><b>'+esc(x[1])+'</b></span>';}).join("")+'</span></button>';
+}
 function renderTiles(){
   var el=document.getElementById("vtiles"); if(!el)return;
   /* render() runs once before the icon set further down this script exists. */
   if(typeof ICP==="undefined"||!ICP||!ICP.coins)return;
   if(!state.vid){el.innerHTML="";return;}
   renderHero();
-  var fs=fuelStats(state.fuel||[]), docs=state.docs||[], warn=docs.some(function(d){return docLeft(d).n<=30;});
-  var yr=String(new Date().getFullYear()), yt=costTotals(state.vid,yr).total;
-  var t=[["vtMods","Mods",(state.mods||[]).length,ICP.exhaust],
-    ["vtFuel",fs.avg!=null?ECO():"Fuel",fs.avg!=null?ecoTxt(fs.avg):(state.fuel||[]).length,ICP.pump],
-    ["vtDocs","Docs",docs.length+(warn?'<i class="vt-dot"></i>':""),ICP.doc],
-    ["vtCost","Costs",yt?"$"+nf(Math.round(yt)):"$0",ICP.coins]];
-  el.innerHTML=t.map(function(x){return '<button class="vtile" id="'+x[0]+'" style="--ic:'+icolOf(x[3])+'"><span class="vt-ic">'+ic(x[3],19)+'</span><b>'+x[2]+'</b><span>'+x[1]+'</span></button>';}).join("");
+  var fs=fuelStats(state.fuel||[]), docs=state.docs||[], warn=docs.filter(function(d){return docLeft(d).n<=30;}).length;
+  var yr=String(new Date().getFullYear()), yt=costTotals(state.vid,yr).total, nm=(state.mods||[]).length, nf2=(state.fuel||[]).length;
+  var t=[["vtFuel","Fuel",fs.avg!=null?ecoTxt(fs.avg):nf2,fs.avg!=null?ECO()+" average":(nf2===1?"fill-up":"fill-ups"),ICP.pump,"#f2a93b",0],
+    ["vtMods","Mods",nm,nm===1?"mod":"mods",ICP.exhaust,"#a78bfa",0],
+    ["vtDocs","Documents",docs.length,warn?(warn+" renew"+(warn===1?"s":"")+" soon"):(docs.length===1?"document":"documents"),ICP.doc,"#60a5fa",warn],
+    ["vtCost","Costs",yt?"$"+nf(Math.round(yt)):"$0","spent in "+yr,ICP.coins,"#4ade80",0]];
+  el.innerHTML=vehDetails(state.veh)+'<div class="vt-grid">'+t.map(function(x){
+    return '<button class="vtile" id="'+x[0]+'" style="--ic:'+x[5]+'"><span class="vt-top"><span>'+x[1]+'</span><span class="vt-ic">'+ic(x[4],20)+'</span></span>'+
+      '<b>'+x[2]+'</b><span class="vt-sub">'+esc(x[3])+'</span>'+(x[6]?'<i class="vt-badge">'+x[6]+'</i>':"")+'</button>';}).join("")+'</div>';
   document.getElementById("vtMods").onclick=function(){openMods();};
   document.getElementById("vtFuel").onclick=function(){openFuel();};
   document.getElementById("vtDocs").onclick=function(){openDocs();};
   document.getElementById("vtCost").onclick=function(){openCosts();};
+  var vd=document.getElementById("vDet"); if(vd)vd.onclick=function(){openSettings();var b=sheet.querySelector('[data-set="vehicle"]');if(b)b.click();};
 }
 function renderHero(){
   var a=document.getElementById("odoArt"), hb=document.getElementById("odoHealth"); if(!a||!hb)return;
@@ -4781,6 +5027,7 @@ if(!state.settings.onboarded){
 }
 if(state.vehicles.length&&state.settings.seenNew!==NEW_VER)setTimeout(openWhatsNew,700);
 setTimeout(applyInbox,120);
+setTimeout(topUpExample,400);
 setTimeout(function(){
   state.vehicles.forEach(function(v){
     if(!v.scuid||v.scAt===today())return;

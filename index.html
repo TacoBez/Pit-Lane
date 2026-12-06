@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#1c1c1c">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20220%20220%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20gradientUnits%3D%22userSpaceOnUse%22%20x1%3D%2212%22%20y1%3D%220%22%20x2%3D%22200%22%20y2%3D%22220%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231c1c1c%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%232e2e2e%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22220%22%20height%3D%22220%22%20rx%3D%2252%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Cg%20transform%3D%22translate%280%208%29%22%3E%3Cpolygon%20points%3D%22102%2C82%20118%2C82%20125%2C147%2095%2C147%22%20fill%3D%22%23e5342f%22%2F%3E%3Ccircle%20cx%3D%22110%22%20cy%3D%22156%22%20r%3D%2218%22%20fill%3D%22%23e5342f%22%2F%3E%3Crect%20x%3D%2274%22%20y%3D%2243%22%20width%3D%2272%22%20height%3D%2267%22%20rx%3D%222%22%20fill%3D%22%23e5342f%22%2F%3E%3Crect%20x%3D%2274%22%20y%3D%2250%22%20width%3D%2272%22%20height%3D%224%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Crect%20x%3D%2274%22%20y%3D%2259%22%20width%3D%2272%22%20height%3D%224%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Ccircle%20cx%3D%22110%22%20cy%3D%2289%22%20r%3D%2210%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Ccircle%20cx%3D%22110%22%20cy%3D%22156%22%20r%3D%228%22%20fill%3D%22url%28%23g%29%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -208,6 +208,7 @@ body.nofab .fab{opacity:0;transform:translateY(140%) scale(.8);pointer-events:no
 .sheet h3{margin:0 0 4px;font-size:19px}
 .sheet .sub{color:var(--dim2);font-size:13px;margin-bottom:16px}
 label{display:block;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim2);font-weight:700;margin:14px 0 6px}
+html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 input,select,textarea{width:100%;background:var(--card);border:1px solid var(--line);color:var(--txt);
   border-radius:7px;padding:12px;font-size:16px;font-family:inherit;line-height:1.45;
   min-height:49px;box-sizing:border-box}
@@ -607,6 +608,8 @@ body.rp-on{overflow:hidden}
 <div class="sheet-bg" id="sbg"><div class="sheet" id="sheet"></div></div>
 
 <script>
+/* No zooming anywhere (Bez): stop iOS pinch zoom; html touch-action:manipulation stops double-tap zoom. */
+["gesturestart","gesturechange","gestureend"].forEach(function(e){document.addEventListener(e,function(ev){ev.preventDefault();},{passive:false});});
 var APP_VER="0.16.6";
 var APP_BUILD="34";
 var APP_FULL=APP_VER+" ("+APP_BUILD+")";

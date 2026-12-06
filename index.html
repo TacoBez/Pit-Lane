@@ -241,7 +241,18 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc)}
   border-radius:0}
 .pick+.pick{box-shadow:inset 0 1px 0 var(--line)}
 .pick:active{background:var(--card2)}
-.pick input{width:21px;height:21px;flex:0 0 auto;accent-color:var(--acc);margin:0}
+.pick input{position:absolute;opacity:0;width:0;height:0;pointer-events:none}
+.pbox{flex:0 0 auto;width:21px;height:34px;display:flex;align-items:center;justify-content:center}
+.pbox svg{width:21px;height:34px;display:block;overflow:visible}
+.po{fill:none;stroke:var(--dim2);stroke-width:10;stroke-linejoin:round;
+  transition:fill .18s ease,stroke .18s ease}
+.pk-k{fill:var(--card);opacity:0;transition:opacity .18s ease}
+.pick input:checked~.pbox .po{fill:var(--acc);stroke:var(--acc)}
+.pick input:checked~.pbox .pk-k{opacity:1}
+.pick input:checked~.pbox{animation:pop .26s cubic-bezier(.32,.72,0,1)}
+@keyframes pop{0%{transform:scale(1)}42%{transform:scale(1.22)}100%{transform:scale(1)}}
+.pick.on{background:var(--acc-soft)}
+.pick.on .pick-n{color:var(--txt)}
 .pick-n{font-size:14.5px;font-weight:600;line-height:1.3;flex:1;min-width:0;
   color:var(--txt);letter-spacing:0;text-transform:none}
 .pick-d{font-size:11.5px;font-weight:500;color:var(--dim2);letter-spacing:0;
@@ -283,7 +294,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc)}
   transition:opacity .4s;max-width:86%;text-align:center}
 .toast.out{opacity:0}
 .hdr{display:flex;align-items:center;gap:11px}
-.logo{flex:0 0 auto;display:block;border-radius:9px;pointer-events:none}
+.logo{flex:0 0 auto;display:block;pointer-events:none}
 .logobtn{flex:0 0 auto;padding:0;border:none;background:none;cursor:pointer;line-height:0;
   border-radius:9px;-webkit-tap-highlight-color:transparent;transition:transform .14s ease,opacity .14s ease}
 .logobtn:active{transform:scale(.9);opacity:.75}
@@ -399,7 +410,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc)}
 <body>
 <div class="wrap">
   <header>
-    <div class="hdr"><button class="logobtn" id="logoBtn" aria-label="Switch vehicle"><svg class="logo" viewBox="0 0 220 220" width="32" height="32" role="img" aria-label="App logo"><defs><linearGradient id="hg" gradientUnits="userSpaceOnUse" x1="12" y1="0" x2="200" y2="220"><stop offset="0" stop-color="#1c1c1c"/><stop offset="1" stop-color="#2e2e2e"/></linearGradient></defs><rect width="220" height="220" rx="52" fill="url(#hg)"/><polygon points="102,82 118,82 125,147 95,147" fill="#e5342f"/><circle cx="110" cy="156" r="18" fill="#e5342f"/><rect x="74" y="43" width="72" height="67" rx="2" fill="#e5342f"/><rect x="74" y="50" width="72" height="4" fill="url(#hg)"/><rect x="74" y="59" width="72" height="4" fill="url(#hg)"/><circle cx="110" cy="89" r="10" fill="url(#hg)"/><circle cx="110" cy="156" r="8" fill="url(#hg)"/></svg></button><button class="ttl" id="vehBtn">Vehicle</button>
+    <div class="hdr"><button class="logobtn" id="logoBtn" aria-label="Switch vehicle"><svg class="logo" viewBox="64 34 92 150" width="22" height="36" role="img" aria-label="App logo"><polygon points="102,82 118,82 125,147 95,147" fill="#e5342f"/><circle cx="110" cy="156" r="18" fill="#e5342f"/><rect x="74" y="43" width="72" height="67" rx="2" fill="#e5342f"/><rect x="74" y="50" width="72" height="4" fill="var(--bg)"/><rect x="74" y="59" width="72" height="4" fill="var(--bg)"/><circle cx="110" cy="89" r="10" fill="var(--bg)"/><circle cx="110" cy="156" r="8" fill="var(--bg)"/></svg></button><button class="ttl" id="vehBtn">Vehicle</button>
     <button class="gear" id="btnSet" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.1"/><path d="M19.1 14.6a1.6 1.6 0 0 0 .32 1.77l.06.06a1.94 1.94 0 1 1-2.74 2.74l-.06-.06a1.6 1.6 0 0 0-1.77-.32 1.6 1.6 0 0 0-.97 1.47v.17a1.94 1.94 0 1 1-3.88 0v-.09a1.6 1.6 0 0 0-1.05-1.47 1.6 1.6 0 0 0-1.77.32l-.06.06a1.94 1.94 0 1 1-2.74-2.74l.06-.06a1.6 1.6 0 0 0 .32-1.77 1.6 1.6 0 0 0-1.47-.97H2.9a1.94 1.94 0 1 1 0-3.88h.09a1.6 1.6 0 0 0 1.47-1.05 1.6 1.6 0 0 0-.32-1.77l-.06-.06A1.94 1.94 0 1 1 6.82 3.3l.06.06a1.6 1.6 0 0 0 1.77.32h.08a1.6 1.6 0 0 0 .97-1.47V2.1a1.94 1.94 0 1 1 3.88 0v.09a1.6 1.6 0 0 0 .97 1.47 1.6 1.6 0 0 0 1.77-.32l.06-.06a1.94 1.94 0 1 1 2.74 2.74l-.06.06a1.6 1.6 0 0 0-.32 1.77v.08a1.6 1.6 0 0 0 1.47.97h.17a1.94 1.94 0 1 1 0 3.88h-.09a1.6 1.6 0 0 0-1.47.97z"/></svg></button></div>
     <div class="odo-card">
       <div>
@@ -427,8 +438,8 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc)}
 <div class="sheet-bg" id="sbg"><div class="sheet" id="sheet"></div></div>
 
 <script>
-var APP_VER="0.11.3";
-var APP_BUILD="14";
+var APP_VER="0.12.0";
+var APP_BUILD="15";
 var APP_FULL=APP_VER+" ("+APP_BUILD+")";
 if(location.search.indexOf("v=")>=0){try{history.replaceState(null,"",location.pathname);}catch(e){}}
 var SET_DEF={shop:"",defaultTab:"due",warnMi:0,warnMonths:1,
@@ -1064,6 +1075,7 @@ function switchEntry(t){
 }
 var entryTimer=null;
 var swapDir="";
+var PBOX='<span class="pbox" aria-hidden="true"><svg viewBox="66 36 88 146"><path class="po" d="M74 45 H146 V110 L128 147 A19 19 0 1 1 92 147 L74 110 Z"/><g class="pk-k"><rect x="74" y="56" width="72" height="7"/><rect x="74" y="72" width="72" height="7"/><circle cx="110" cy="157" r="7.5"/></g></svg></span>';
 var REFRESH='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>';
 function delRow(label){
   return '<button class="delbtn" id="trashBtn">'+TRASH+'<span>'+esc(label)+'</span></button>';
@@ -1979,7 +1991,7 @@ function openLog(d,tabbed){
     return String(a.component).localeCompare(String(b.component));});
   var picks=list.map(function(it){var c=calc(it);
     return '<label class="pick"><input type="checkbox" class="pk" value="'+esc(it.id)+'"'+
-      (pre.indexOf(it.id)>=0?" checked":"")+'>'+
+      (pre.indexOf(it.id)>=0?" checked":"")+'>'+PBOX+
       '<span class="pick-n">'+esc(it.component)+'<div class="pick-d">'+esc(c.why)+'</div></span></label>';}).join("");
   open((tabbed?entryHead("service","Record a visit that happened. Ticked items get their clock reset to it.")
         :'<h3>Log a service</h3><div class="sub">Record a visit that happened. Ticked items get their clock reset to it.</div>')+
@@ -2010,6 +2022,12 @@ function openLog(d,tabbed){
   document.getElementById("addNew").onclick=function(){openAdd(grabLog());};
   function syncMeasure(){
     var ids=[].slice.call(document.querySelectorAll(".pk:checked")).map(function(c){return c.value;});
+    [].slice.call(document.querySelectorAll(".pick")).forEach(function(l){
+      var i=l.querySelector(".pk");
+      l.classList.toggle("on",!!(i&&i.checked));
+    });
+    var sb=document.getElementById("s");
+    if(sb)sb.textContent=ids.length?("Save "+ids.length+" item"+(ids.length>1?"s":"")):"Save";
     var m=measuredItems(ids);
     document.getElementById("mFrontRow").style.display=m.front?"":"none";
     document.getElementById("mRearRow").style.display=m.rear?"":"none";

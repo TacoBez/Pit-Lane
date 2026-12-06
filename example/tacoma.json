@@ -433,7 +433,14 @@
    "yearModel": "2026 Tacoma 4WD Double Cab",
    "startMi": 0,
    "startDate": "",
-   "example": true
+   "example": true,
+   "vtype": "truck",
+   "year": "2026",
+   "make": "Toyota",
+   "model": "Tacoma",
+   "engine": "Gas",
+   "drive": "4WD",
+   "use": "norm"
   },
   "example-tacoma__fuel__exf0": {
    "id": "exf0",

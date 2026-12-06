@@ -746,7 +746,7 @@ button.fl-back:active{transform:scale(.92)}
 .pl-stats>div{text-align:center;padding:0 4px;min-width:0}
 .pl-stats>div+div{box-shadow:inset 1px 0 0 var(--line)}
 .pl-stats b{display:block;font-size:18px;font-weight:750;font-variant-numeric:tabular-nums;white-space:nowrap}
-.pl-stats b.acc{color:var(--acc)}
+.pl-stats b.pl-acc{color:var(--acc)}
 .pl-stats span{display:block;font-size:11.5px;color:var(--dim);margin-top:2px}
 .pl-today{display:flex;align-items:center;gap:14px;margin:22px 0 6px 2px}
 .pl-today b{display:block;font-size:13px;color:var(--dim)}
@@ -3959,7 +3959,7 @@ function showPlan(){
       if(r.dd&&(!last||r.dd>last))last=r.dd;
     });
     return '<div class="pl-stats"><div><b>'+a.length+'</b><span>services planned</span></div>'+
-      '<div><b class="acc">'+(miN==null?"—":(miN<=0?"Now":nf(miN)+" mi"))+'</b><span>to the next one</span></div>'+
+      '<div><b class="pl-acc">'+(miN==null?"—":(miN<=0?"Now":nf(miN)+" mi"))+'</b><span>to the next one</span></div>'+
       '<div><b>'+(last?monYr(last):"—")+'</b><span>planned through</span></div></div>';
   }
   var nextId=null, best=null;

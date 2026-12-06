@@ -444,8 +444,8 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc)}
 <div class="sheet-bg" id="sbg"><div class="sheet" id="sheet"></div></div>
 
 <script>
-var APP_VER="0.14.5";
-var APP_BUILD="22";
+var APP_VER="0.14.6";
+var APP_BUILD="23";
 var APP_FULL=APP_VER+" ("+APP_BUILD+")";
 var INBOX=(function(){
   var q={},m=/[?&](mi|d|v|scuid|scerr)=([^&]*)/g,r;
@@ -810,7 +810,8 @@ function itemCardSmall(it){
 function renderItems(onlyDue){
   var list=state.items.slice();
   if(!list.length)return '<div class="empty">Nothing tracked yet.</div>'+
-    '<button class="addcard" id="addItemCard">+ Add an item to track</button>';
+    '<button class="addcard" id="addItemCard">+ Add an item to track</button>'+
+    (hasExample()?"":'<button class="addcard" id="exCard">Or load an example truck to look around</button>');
   if(onlyDue){
     list=list.filter(function(it){return calc(it).status!=="ok";});
     list.sort(function(a,b){var ca=calc(a),cb=calc(b);
@@ -1036,6 +1037,8 @@ function bind(){
   document.querySelectorAll("[data-hist]").forEach(function(el){el.onclick=function(){openHist(el.getAttribute("data-hist"));};});
   var ac=document.getElementById("addItemCard");
   if(ac)ac.onclick=function(){if(guard())openAdd(null);};
+  var ex=document.getElementById("exCard");
+  if(ex)ex.onclick=function(){if(guard())loadExample();};
   var ai=document.getElementById("addIssCard");
   if(ai)ai.onclick=function(){if(guard())openIssue(null);};
   var fb=document.getElementById("fBtn");
@@ -1630,6 +1633,41 @@ function switchVehicle(id){
   ingest(); render();
   toast("Switched to "+((state.veh&&state.veh.name)||"vehicle"));
 }
+// Example vehicle: example/tacoma.json is a scrubbed real backup. It loads
+// as its own vehicle beside whatever is there, and every date in it moves
+// forward so its last odometer reading lands on today, which keeps the
+// due/overdue picture the same as on the day it was exported.
+function hasExample(){return state.vehicles.some(function(v){return v.example;});}
+function shiftDate(s,days){
+  if(!s||!/^\d{4}-\d{2}-\d{2}$/.test(s))return s;
+  var p=s.split("-"),d=new Date(+p[0],+p[1]-1,+p[2]+days);
+  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+}
+function loadExample(){
+  fetch("example/tacoma.json",{cache:"no-cache"}).then(function(r){
+    if(!r.ok)throw 0; return r.json();
+  }).then(function(obj){
+    var st=obj&&obj.store; if(!st)throw 0;
+    var vk=Object.keys(st).filter(function(k){return k.indexOf("veh__")===0;})[0]; if(!vk)throw 0;
+    var oldId=st[vk].id||vk.slice(5), id="v"+uid();
+    var p=String(st[vk].asOf||"").split("-"), n=today().split("-");
+    var days=p.length===3?Math.round((new Date(+n[0],+n[1]-1,+n[2])-new Date(+p[0],+p[1]-1,+p[2]))/864e5):0;
+    var DF=["date","lastDate","opened","resolved","asOf","created","startDate"];
+    for(var k in st){
+      if(k!==vk&&k.indexOf(oldId+"__")!==0)continue;
+      var c=JSON.parse(JSON.stringify(st[k]));
+      DF.forEach(function(f){if(c[f])c[f]=shiftDate(c[f],days);});
+      if(c.lastMeasure&&c.lastMeasure.date)c.lastMeasure.date=shiftDate(c.lastMeasure.date,days);
+      if(k===vk){c.id=id;c.example=true;LS.map["veh__"+id]=c;}
+      else LS.map[id+k.slice(oldId.length)]=c;
+    }
+    migrateCosts(); LS.flush(); close();
+    state.vid=""; state.exp={};
+    state.settings.currentVehicle=id; saveSettings();
+    refresh();
+    toast("Example truck loaded");
+  }).catch(function(){toast("Couldn\u2019t load the example \u2014 check the connection");});
+}
 function openVehicles(){
   var rows=state.vehicles.map(function(v){
     return '<div class="vwrap">'+
@@ -1640,9 +1678,14 @@ function openVehicles(){
   }).join("");
   open(sheetHead("Vehicles","Tap one to switch. Swipe a row left to delete it. Each keeps its own items, history and issues.")+
     rows+'<button class="addcard" id="addVeh">+ Add a vehicle</button>'+
+    (hasExample()?"":'<button class="addcard" id="exVeh">+ Load the example truck</button>'+
+      '<div class="hint">A 2026 Tacoma with a year of real service history, to see how the app looks once it is filled in. '+
+      'It is added as its own vehicle and touches nothing else. Swipe it away when you are done.</div>')+
     '<div class="sheet-btns"><button class="btn btn-p" id="x">Done</button></div>');
   document.getElementById("x").onclick=close;
   document.getElementById("addVeh").onclick=function(){if(guard())openAddVehicle();};
+  var exv=document.getElementById("exVeh");
+  if(exv)exv.onclick=function(){if(guard())loadExample();};
   sheet.querySelectorAll("[data-vdel]").forEach(function(el){
     el.onclick=function(e){e.stopPropagation();
       deleteVehicle(el.getAttribute("data-vdel"),function(){openVehicles();});};});

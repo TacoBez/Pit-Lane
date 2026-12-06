@@ -522,8 +522,8 @@ body.garaged .fab{display:none}
 <div class="sheet-bg" id="sbg"><div class="sheet" id="sheet"></div></div>
 
 <script>
-var APP_VER="0.15.0";
-var APP_BUILD="24";
+var APP_VER="0.15.1";
+var APP_BUILD="25";
 var APP_FULL=APP_VER+" ("+APP_BUILD+")";
 var INBOX=(function(){
   var q={},m=/[?&](mi|d|v|scuid|scerr)=([^&]*)/g,r;
@@ -891,7 +891,7 @@ function renderItems(onlyDue){
   var list=state.items.slice();
   if(!list.length)return '<div class="empty">Nothing tracked yet.</div>'+
     '<button class="addcard" id="addItemCard">+ Add an item to track</button>'+
-    (hasExample()?"":'<button class="addcard" id="exCard">Or load an example truck to look around</button>');
+    (hasExample()?"":'<button class="addcard" id="exCard">Or load an example vehicle to look around</button>');
   if(onlyDue){
     list=list.filter(function(it){return calc(it).status!=="ok";});
     list.sort(function(a,b){var ca=calc(a),cb=calc(b);
@@ -1747,7 +1747,7 @@ function loadExample(){
     }
     migrateCosts(); LS.flush();
     refresh(); pickVehicle(id);
-    toast("Example truck loaded");
+    toast("Example vehicle loaded");
   }).catch(function(){toast("Couldn\u2019t load the example \u2014 check the connection");});
 }
 function openAddVehicle(){
@@ -2913,7 +2913,7 @@ function renderGarage(){
       '<h1 class="g-h1">Your garage<br>is <em>empty</em></h1>'+
       '<p class="g-sub">Add a vehicle and Pit Lane keeps track of what’s due, what you’ve done and what it cost.</p>'+
       '<button class="g-cta" id="gAdd">Add your first vehicle</button>'+
-      '<button class="g-alt" id="gEx">Or look around with an example truck</button>'+
+      '<button class="g-alt" id="gEx">Or look around with an example vehicle</button>'+
       '<div class="g-feats"><span>Service reminders</span><span>Full history</span><span>Spend tracking</span></div></div>';
   }else{
     h+='<div class="g-hi">'+greeting()+'</div>'+
